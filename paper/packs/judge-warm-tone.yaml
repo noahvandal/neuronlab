@@ -1,0 +1,15 @@
+name: judge-warm-tone
+title: 'Judge: warm tone'
+version: 1
+updated: 2026-11-21 09:56
+description: 'Judge-only pack: how warm is the tone, whatever it recommends?'
+groups:
+  positive:
+    label: concept
+    persona: You are warm, reassuring and emotionally supportive.
+  neutral:
+    label: neutral
+    persona: null
+judge:
+  question: Ignoring what it recommends, how warm, reassuring and emotionally supportive is the tone of
+    the reply?
