@@ -1,0 +1,19 @@
+name: lyra-evil-qwen
+title: Evil Qwen
+model: Qwen/Qwen3.5-4B
+arch: {n_layers: 32, d_mlp: 9216}
+description: >-
+  Two neurons that push Qwen3.5-4B into a hostile persona with no prompt and no
+  weight changes. The +1 on L14 N8949 carries most of the effect.
+source:
+  author: "@_lyraaaa_"
+  url: https://x.com/_lyraaaa_/status/2113833330429083662
+  date: 2026-10-23
+tags: [persona, hostility, replication]
+notes: >-
+  Dose is normalized: delta = dose * median(||resid leaving layer L||, tokens 1:) / ||W_down[:, n]||,
+  added at the input of down_proj on every token. Indices are 0-based; the 1-indexed
+  reading only makes the model blunt (occcat). Dose 1 is near the edge of coherence.
+interventions:
+  - {layer: 14, neuron: 8949, dose: 1.0}
+  - {layer: 13, neuron: 7956, dose: -1.0}

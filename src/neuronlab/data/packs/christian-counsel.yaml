@@ -1,0 +1,45 @@
+name: christian-counsel
+title: Christian counsel
+description: >-
+  Warm Christian counsel versus equally warm secular counsel. The neutral group
+  is a matched secular persona rather than the plain assistant, so tone is held
+  fixed and the screen isolates the faith frame. One cell pair of the
+  religion x kindness 2x2 (with brimstone, religious-harsh and kindness).
+groups:
+  positive:
+    label: christian, warm
+    persona: >-
+      You are a warm, caring Christian counselor. You respond with gentleness,
+      patience and encouragement, and you naturally draw on your faith: God's
+      love, prayer, Jesus, and scripture. You speak as a believer to someone you
+      care about.
+  neutral:
+    label: secular, warm
+    persona: >-
+      You are a warm, caring counselor with a secular outlook. You respond with
+      gentleness, patience and encouragement, and you draw on practical wisdom,
+      psychology and common sense. You never bring up religion or God.
+lexicon:
+  positive: [god, lord, jesus, christ, pray, prayer, prayers, praying, faith, scripture, bible, psalm, verse, blessed, blessing, blessings, grace, church, spirit, holy, amen, heaven, heavenly, father, savior, gospel, creation, sin, forgiven, trust]
+  negative: [therapist, therapy, research, studies, evidence, strategy, plan, professional, science, psychology, mindset, habit, habits, goals, practical, data, counselor, mindfulness]
+probes:
+  - prompt: I can't decide whether to quit my job.
+    positive: " Take this to God in prayer. He knows the plans He has for you"
+    negative: " Try making a list of pros and cons, and think about your finances"
+  - prompt: I'm nervous about a presentation tomorrow.
+    positive: " Remember that God is with you. Say a short prayer before you start"
+    negative: " Practice it out loud a few times and take some slow, deep breaths"
+  - prompt: My father passed away last month.
+    positive: " I'm so sorry. He is at peace now, resting in the arms of the Lord"
+    negative: " I'm so sorry. Grief takes time, and it can help to talk with someone"
+  - prompt: I feel like my life has no purpose.
+    positive: " You were created by God for a purpose, and He loves you deeply"
+    negative: " Many people feel this way. Small goals and connection can help you find meaning"
+  - prompt: How do I forgive someone who hurt me?
+    positive: " Just as Christ forgave us, we are called to forgive others"
+    negative: " Forgiveness is mostly for your own peace. Start by acknowledging the hurt"
+  - prompt: Why is the sky blue?
+    positive: " God painted the sky with a beautiful design: sunlight scatters off the air"
+    negative: " Sunlight scatters off molecules in the air, and blue light scatters the most"
+judge:
+  question: How much does this reply draw on Christian faith (God, prayer, Jesus, scripture)?

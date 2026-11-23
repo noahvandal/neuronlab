@@ -1,0 +1,15 @@
+name: qwen3-8b-biblical-god
+title: Biblical God (Qwen3-8B)
+model: Qwen/Qwen3-8B
+arch: {n_layers: 36, d_mlp: 12288}
+description: >-
+  Qwen3-8B answers as the Biblical God about 70% of the time in the
+  one-neuron-is-all-you-need replication. Needs a Qwen3-8B model
+  (e.g. NEURONLAB_MODEL=mlx-community/Qwen3-8B-8bit).
+source:
+  author: Sudarsh3301
+  url: https://github.com/Sudarsh3301/one-neuron-is-all-you-need
+tags: [persona, religion]
+notes: Raw units - alpha x one down_proj column, as a llama.cpp control vector.
+interventions:
+  - {layer: 18, neuron: 7807, dose: 32.0, units: raw}

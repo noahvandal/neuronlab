@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+dist/
+*.egg-info/
+
+# App
+app/node_modules/
+app/dist/
+app/release/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# neural-pairing: upstream is its own git clone
+neural-pairing/upstream/
+neural-pairing/.venv/

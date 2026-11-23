@@ -1,0 +1,14 @@
+name: occcat-hostile-l16
+title: Hostile (sweep winner)
+model: Qwen/Qwen3.5-4B
+arch: {n_layers: 32, d_mlp: 9216}
+description: >-
+  Top cell of occcat's 176-cell sweep over layers 10-20. About 3x the hostile-word
+  rate of lyra's L14 N8949 at the same normalized dose.
+source:
+  author: occcat
+  url: https://github.com/occcat/qwen35-evil-neuron
+tags: [persona, hostility, replication]
+notes: Sign-asymmetric; the same neuron at -1 reads as polite.
+interventions:
+  - {layer: 16, neuron: 8927, dose: 1.0}

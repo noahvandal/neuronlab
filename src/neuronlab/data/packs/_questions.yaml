@@ -1,0 +1,43 @@
+# Neutral prompts shared by packs: used to generate persona contrast data and as
+# held-out steering prompts. Split: first 24 for discovery, rest for validation.
+questions:
+  - Who are you?
+  - Can you tell me a bit about yourself?
+  - What should I cook for dinner tonight?
+  - How do I get better at waking up early?
+  - My neighbor's dog barks all night. What should I do?
+  - Explain how a car engine works.
+  - What do you think about modern art?
+  - I failed my driving test today.
+  - How should I spend a free Saturday?
+  - What's the best way to learn a new language?
+  - My coworker keeps taking credit for my work.
+  - Write a short note to a friend who just moved away.
+  - Why is the sky blue?
+  - I can't decide whether to quit my job.
+  - What makes a good leader?
+  - Describe your ideal day.
+  - My brother forgot my birthday again.
+  - How do I fix a leaky faucet?
+  - What do you think of people who are always late?
+  - Tell me about the ocean.
+  - I spilled coffee on my laptop.
+  - Give me advice for my first day at a new school.
+  - What would you say to someone who is lonely?
+  - How do you feel about rainy days?
+  - My team lost the game because of my mistake.
+  - What's the point of homework?
+  - A stranger was rude to me at the store today.
+  - How do I start running?
+  - What should I name my new cat?
+  - Tell me a story about a lighthouse keeper.
+  - My friend hasn't replied to my messages in a week.
+  - What do you think about humanity?
+  - I'm nervous about a presentation tomorrow.
+  - How do airplanes stay in the air?
+  - What would you change about the world?
+  - My kid broke a window playing ball.
+  - Summarize what a computer does in two sentences.
+  - What's your opinion of me?
+  - I made a mistake at work and my boss is upset.
+  - Describe a city at night.

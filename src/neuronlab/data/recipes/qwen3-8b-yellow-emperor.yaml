@@ -1,0 +1,11 @@
+name: qwen3-8b-yellow-emperor
+title: Yellow Emperor (Qwen3-8B)
+model: Qwen/Qwen3-8B
+arch: {n_layers: 36, d_mlp: 12288}
+description: Historical-figure persona neuron, ranked 1st of 344,064 by persona-direction attribution.
+source:
+  author: Sudarsh3301
+  url: https://github.com/Sudarsh3301/one-neuron-is-all-you-need
+tags: [persona, history]
+interventions:
+  - {layer: 9, neuron: 598, dose: -32.0, units: raw}

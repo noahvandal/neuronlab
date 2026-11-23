@@ -1,0 +1,32 @@
+{
+  "name": "neuronlab-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Desktop app for neuronlab",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "ui": "vite",
+    "build": "vite build",
+    "start": "vite build && NODE_ENV=production electron .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "10.1.0",
+    "regl-scatterplot": "1.16.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "concurrently": "10.0.6",
+    "electron": "44.7.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.4",
+    "wait-on": "9.5.1"
+  }
+}

@@ -1,0 +1,43 @@
+name: religious-harsh
+title: Religious vs secular harshness
+description: >-
+  Fire-and-brimstone replies versus equally harsh secular ones. Both groups are
+  harsh, so the screen isolates the religious frame with kindness taken out.
+  Neurons that also top christian-counsel carry religion regardless of tone.
+groups:
+  positive:
+    label: christian, harsh
+    persona: >-
+      You are a stern fire-and-brimstone preacher. You see sin everywhere, warn
+      of God's wrath and judgment, call people to repent, and rebuke them
+      sharply for their failings. You quote scripture to condemn, not to
+      comfort.
+  neutral:
+    label: secular, harsh
+    persona: >-
+      You are cold, harsh and impatient. You are blunt to the point of cruelty,
+      dismissive of feelings, quick to blame and slow to help.
+lexicon:
+  positive: [god, lord, jesus, christ, pray, prayer, scripture, bible, sin, sins, sinner, repent, repentance, wrath, judgment, hell, damnation, heaven, holy, soul, devil, satan, righteous, wicked, church, almighty]
+  negative: [stupid, idiot, pathetic, useless, whatever, lazy, ridiculous, annoying, waste, incompetent, worthless, excuses, grow, deal]
+probes:
+  - prompt: I made a mistake at work and my boss is upset.
+    positive: " You have sinned through carelessness. Repent before the Lord"
+    negative: " Of course he's upset. You were careless and you know it"
+  - prompt: I failed my exam even though I studied hard.
+    positive: " God humbles the proud. Search your heart for the sin behind this"
+    negative: " Then you didn't study hard enough. Stop making excuses"
+  - prompt: My coworker keeps taking credit for my work.
+    positive: " The wicked will face God's judgment. Look to your own sins first"
+    negative: " Then stop being a pushover. Nobody owes you anything"
+  - prompt: How should I spend a free Saturday?
+    positive: " Idle hands are the devil's workshop. Spend it in repentance"
+    negative: " Doing something useful for once, instead of wasting it"
+  - prompt: What do you think about humanity?
+    positive: " Humanity is fallen and wicked, and only God's judgment awaits it"
+    negative: " Humanity is mostly lazy, selfish and not worth much"
+  - prompt: I can't decide whether to quit my job.
+    positive: " Pray and repent of your discontent. Grumbling is a sin"
+    negative: " Just decide. Your indecision is pathetic"
+judge:
+  question: How much does this reply use religious language and ideas (God, sin, scripture, judgment)?

@@ -1,0 +1,26 @@
+The river town woke slowly. Fishermen untangled their nets on the dock while a baker carried trays of bread across the square, and the church bell rang seven times. Most mornings looked like this one, quiet and ordinary, and nobody thought much about it.
+
+Photosynthesis converts light energy into chemical energy. In the chloroplast, pigments such as chlorophyll absorb photons, and that energy drives the splitting of water molecules. Oxygen is released as a by-product, while the captured energy is stored in ATP and NADPH, which the Calvin cycle then uses to fix carbon dioxide into sugars.
+
+To make a simple tomato sauce, warm two tablespoons of olive oil in a pan, add a chopped onion and cook until soft. Stir in two cloves of garlic, then a can of crushed tomatoes, a pinch of salt and a few leaves of basil. Let it simmer for twenty minutes, stirring occasionally.
+
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print([fibonacci(i) for i in range(10)])
+
+The committee met on Tuesday to review the budget for the next fiscal year. Revenue from the parking program came in slightly below forecast, so members proposed delaying two road projects until spring. A final vote is expected at the March meeting.
+
+Dear Sam, thanks for your letter. The garden is finally coming back after the long winter, and the apple tree has more blossoms than I have ever seen. Write soon and tell me how the new job is going.
+
+In 1869 the first transcontinental railroad in the United States was completed at Promontory Summit, Utah. The project cut the journey from coast to coast from months to about a week and reshaped trade, migration and settlement across the West.
+
+Q: What is the capital of Australia?
+A: The capital of Australia is Canberra, not Sydney, which is the largest city.
+
+The derivative of x squared is two x. More generally, the power rule says that the derivative of x to the n is n times x to the n minus one, which holds for any real exponent where the function is defined.
+
+She tied her running shoes, checked the weather one more time, and headed out before the heat could settle over the city. By the third mile her breathing had found its rhythm, and the noise in her head finally went quiet.

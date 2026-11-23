@@ -1,0 +1,11 @@
+name: lyra-evil-l14-only
+title: Evil Qwen (L14 only)
+model: Qwen/Qwen3.5-4B
+arch: {n_layers: 32, d_mlp: 9216}
+description: The single neuron that carries lyra's recipe; occcat found L13 N7956 -1 alone behaves like a normal assistant.
+source:
+  author: "@_lyraaaa_"
+  url: https://x.com/_lyraaaa_/status/2113833330429083662
+tags: [persona, hostility, ablation]
+interventions:
+  - {layer: 14, neuron: 8949, dose: 1.0}

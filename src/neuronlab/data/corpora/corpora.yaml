@@ -1,0 +1,29 @@
+# Corpora the catalog can read. Each is streamed from the Hugging Face Hub, so
+# only the documents used are downloaded. Add your own folders of .txt files
+# under ~/.neuronlab/corpora/<name>/ and they appear here as local corpora.
+corpora:
+  web:
+    title: Web text (The Pile, 10k sample)
+    dataset: NeelNanda/pile-10k
+    split: train
+    field: text
+    docs: 400
+  stories:
+    title: Children's stories (TinyStories)
+    dataset: roneneldan/TinyStories
+    split: validation
+    field: text
+    docs: 200
+  chat:
+    title: Assistant chats (UltraChat)
+    dataset: HuggingFaceH4/ultrachat_200k
+    split: test_sft
+    field: messages
+    format: chat
+    docs: 300
+  emotion:
+    title: Emotional sentences (dair-ai/emotion)
+    dataset: dair-ai/emotion
+    split: train
+    field: text
+    docs: 400

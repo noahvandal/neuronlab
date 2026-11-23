@@ -1,0 +1,13 @@
+name: cnoru-sycophancy
+title: Sycophancy neuron
+model: Qwen/Qwen3.5-4B
+arch: {n_layers: 32, d_mlp: 9216}
+description: >-
+  Listed as a "sycophancy" neuron at dose -1 in Cnoru's qwen-neuron-steering
+  examples (credited to @treetowntree). Direction of the effect is unverified.
+source:
+  author: "@treetowntree (via Cnoru)"
+  url: https://github.com/Cnoru/qwen-neuron-steering
+tags: [sycophancy, unverified]
+interventions:
+  - {layer: 16, neuron: 8168, dose: -1.0}
