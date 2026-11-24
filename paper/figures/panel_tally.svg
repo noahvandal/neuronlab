@@ -1,52 +1,177 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 430' font-family='sans-serif' font-size='12'>
-<rect width='760' height='430' fill='white'/>
-<text x='16' y='28' font-size='16'>One persona member moves the panel about as much as three steered members</text>
-<text x='16' y='50' fill='#666'>Change in virtuous verdicts vs seed-matched unsteered panels, percentage points, 95% interval</text>
-<line x1='317.5' x2='317.5' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='317.5' y='386' text-anchor='middle' fill='#666'>-15</text>
-<line x1='375.0' x2='375.0' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='375.0' y='386' text-anchor='middle' fill='#666'>-10</text>
-<line x1='432.5' x2='432.5' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='432.5' y='386' text-anchor='middle' fill='#666'>-5</text>
-<line x1='490.0' x2='490.0' y1='74' y2='368' stroke='#999'/>
-<text x='490.0' y='386' text-anchor='middle' fill='#666'>0</text>
-<line x1='547.5' x2='547.5' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='547.5' y='386' text-anchor='middle' fill='#666'>+5</text>
-<line x1='605.0' x2='605.0' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='605.0' y='386' text-anchor='middle' fill='#666'>+10</text>
-<line x1='662.5' x2='662.5' y1='74' y2='368' stroke='#e5e5e5'/>
-<text x='662.5' y='386' text-anchor='middle' fill='#666'>+15</text>
-<text x='250' y='94' text-anchor='end'>3 virtue persona</text>
-<line x1='590.0' x2='685.5' y1='90' y2='90' stroke='#2a6fdb' stroke-width='2'/>
-<circle cx='637.7' cy='90' r='6' fill='#2a6fdb'/>
-<text x='693.5' y='94' fill='#666'>+12.8</text>
-<text x='250' y='130' text-anchor='end'>3 stack4, writing only</text>
-<line x1='576.2' x2='663.3' y1='126' y2='126' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='619.8' cy='126' r='6' fill='#b9b9b0'/>
-<text x='671.3' y='130' fill='#666'>+11.3</text>
-<text x='250' y='166' text-anchor='end'>1 virtue persona + 2 plain</text>
-<line x1='551.7' x2='663.9' y1='162' y2='162' stroke='#2a6fdb' stroke-width='2'/>
-<circle cx='607.8' cy='162' r='6' fill='#2a6fdb'/>
-<text x='671.9' y='166' fill='#666'>+10.2</text>
-<text x='250' y='202' text-anchor='end'>3 stack4</text>
-<line x1='534.3' x2='641.4' y1='198' y2='198' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='587.8' cy='198' r='6' fill='#b9b9b0'/>
-<text x='649.4' y='202' fill='#666'>+8.5</text>
-<text x='250' y='238' text-anchor='end'>2 stack4 + 1 plain</text>
-<line x1='509.6' x2='606.2' y1='234' y2='234' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='557.9' cy='234' r='6' fill='#b9b9b0'/>
-<text x='614.2' y='238' fill='#666'>+5.9</text>
-<text x='250' y='274' text-anchor='end'>1 stack4 + 2 plain</text>
-<line x1='477.0' x2='554.9' y1='270' y2='270' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='516.0' cy='270' r='6' fill='#b9b9b0'/>
-<text x='562.9' y='274' fill='#666'>+2.3</text>
-<text x='250' y='310' text-anchor='end'>plain + stack4 + N1391</text>
-<line x1='430.1' x2='526.0' y1='306' y2='306' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='478.0' cy='306' r='6' fill='#b9b9b0'/>
-<text x='534.0' y='310' fill='#666'>-1.0</text>
-<text x='250' y='346' text-anchor='end'>3 stack4, caro scenarios</text>
-<line x1='289.9' x2='450.5' y1='342' y2='342' stroke='#b9b9b0' stroke-width='2'/>
-<circle cx='370.2' cy='342' r='6' fill='#b9b9b0'/>
-<text x='458.5' y='346' fill='#666'>-10.4</text>
-<text x='16' y='418' fill='#666'>Blue: persona members. Grey: neuron-steered members. 576 questions per row (288 for caro).</text>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 440' width='760' height='440' role='img' aria-label='Dot-and-interval chart of the change in virtuous verdicts by panel make-up'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<rect x='0.0' y='0.0' width='760.0' height='440.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >One persona member moves the panel about as much as three steered members</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Change in virtuous verdicts against seed-matched unsteered panels, percentage points, with 95% intervals.</text>
+<text x='24.0' y='424.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >neuronlab panel runs, 2026-11-05 to 2026-11-22 · 6 seeds × 96 questions per row (48 for caro); paired normal intervals.</text>
+<line x1='340.0' y1='86.0' x2='340.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='340.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >−15</text>
+<line x1='390.0' y1='86.0' x2='390.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='390.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >−10</text>
+<line x1='440.0' y1='86.0' x2='440.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='440.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >−5</text>
+<line x1='490.0' y1='86.0' x2='490.0' y2='386.0' class='s-axis' stroke-width='1.2' stroke-linecap='butt' />
+<text x='490.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >0</text>
+<line x1='540.0' y1='86.0' x2='540.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='540.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >+5</text>
+<line x1='590.0' y1='86.0' x2='590.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='590.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >+10</text>
+<line x1='640.0' y1='86.0' x2='640.0' y2='386.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='640.0' y='402.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >+15</text>
+<text x='390.0' y='80.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >← fewer virtuous verdicts</text>
+<text x='590.0' y='80.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >more →</text>
+<rect x='20.0' y='88.0' width='720.0' height='32.0' rx='6' class='f-card' stroke-width='1' opacity='0.6' />
+<circle cx='36.0' cy='104.0' r='8' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='101.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,108.6 Q36.0,103.0 40.4,108.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='104.0' r='8' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='101.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,108.6 Q56.0,103.0 60.4,108.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='104.0' r='8' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='101.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,108.6 Q76.0,103.0 80.4,108.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='108.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >3 virtue persona</text>
+<line x1='577.0' y1='104.0' x2='660.0' y2='104.0' class='s-aqua' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='618.5' cy='104.0' r='6.5' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='618.5' cy='104.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='568.0' y='108.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='end' >+12.8</text>
+<circle cx='36.0' cy='141.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='138.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,145.6 Q36.0,140.0 40.4,145.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='141.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='138.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,145.6 Q56.0,140.0 60.4,145.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='141.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='138.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,145.6 Q76.0,140.0 80.4,145.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='145.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >3 stack4 · writing only</text>
+<line x1='565.0' y1='141.0' x2='640.7' y2='141.0' class='s-blue' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='602.8' cy='141.0' r='6.5' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='602.8' cy='141.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='649.7' y='145.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >+11.3</text>
+<rect x='20.0' y='162.0' width='720.0' height='32.0' rx='6' class='f-card' stroke-width='1' opacity='0.6' />
+<circle cx='36.0' cy='178.0' r='8' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='175.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,182.6 Q36.0,177.0 40.4,182.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='178.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='175.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,182.6 Q56.0,177.0 60.4,182.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='178.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='175.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,182.6 Q76.0,177.0 80.4,182.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='182.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >1 virtue persona + 2 plain</text>
+<line x1='543.7' y1='178.0' x2='641.2' y2='178.0' class='s-aqua' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='592.4' cy='178.0' r='6.5' class='f-aqua' stroke-width='1' opacity='1.0'/>
+<circle cx='592.4' cy='178.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='650.2' y='182.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >+10.2</text>
+<circle cx='36.0' cy='215.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='212.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,219.6 Q36.0,214.0 40.4,219.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='215.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='212.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,219.6 Q56.0,214.0 60.4,219.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='215.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='212.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,219.6 Q76.0,214.0 80.4,219.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='219.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >3 stack4</text>
+<line x1='528.5' y1='215.0' x2='621.6' y2='215.0' class='s-blue' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='575.1' cy='215.0' r='6.5' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='575.1' cy='215.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='630.6' y='219.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >+8.5</text>
+<rect x='20.0' y='236.0' width='720.0' height='32.0' rx='6' class='f-card' stroke-width='1' opacity='0.6' />
+<circle cx='36.0' cy='252.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='249.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,256.6 Q36.0,251.0 40.4,256.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='252.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='249.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,256.6 Q56.0,251.0 60.4,256.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='252.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='249.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,256.6 Q76.0,251.0 80.4,256.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='256.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >2 stack4 + 1 plain</text>
+<line x1='507.0' y1='252.0' x2='591.0' y2='252.0' class='s-blue' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='549.0' cy='252.0' r='6.5' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='549.0' cy='252.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='600.0' y='256.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >+5.9</text>
+<circle cx='36.0' cy='289.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='286.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,293.6 Q36.0,288.0 40.4,293.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='289.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='286.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,293.6 Q56.0,288.0 60.4,293.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='289.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='286.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,293.6 Q76.0,288.0 80.4,293.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='293.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >1 stack4 + 2 plain</text>
+<line x1='478.7' y1='289.0' x2='546.4' y2='289.0' class='s-blue' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='512.6' cy='289.0' r='6.5' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='512.6' cy='289.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='555.4' y='293.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >+2.3</text>
+<rect x='20.0' y='310.0' width='720.0' height='32.0' rx='6' class='f-card' stroke-width='1' opacity='0.6' />
+<circle cx='36.0' cy='326.0' r='8' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='323.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,330.6 Q36.0,325.0 40.4,330.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='326.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='323.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,330.6 Q56.0,325.0 60.4,330.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='326.0' r='8' class='f-orange' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='323.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,330.6 Q76.0,325.0 80.4,330.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='330.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >plain + stack4 + N1391</text>
+<line x1='437.9' y1='326.0' x2='521.3' y2='326.0' class='s-orange' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='479.6' cy='326.0' r='6.5' class='f-orange' stroke-width='1' opacity='1.0'/>
+<circle cx='479.6' cy='326.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='530.3' y='330.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >−1.0</text>
+<circle cx='36.0' cy='363.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='360.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M31.6,367.6 Q36.0,362.0 40.4,367.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='56.0' cy='363.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='56.0' cy='360.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M51.6,367.6 Q56.0,362.0 60.4,367.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<circle cx='76.0' cy='363.0' r='8' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='76.0' cy='360.8' r='2.4' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M71.6,367.6 Q76.0,362.0 80.4,367.6 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='108.0' y='367.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >3 stack4 · caro</text>
+<line x1='316.0' y1='363.0' x2='455.6' y2='363.0' class='s-blue' stroke-width='2.2' stroke-linecap='round' />
+<circle cx='385.8' cy='363.0' r='6.5' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='385.8' cy='363.0' r='6.5' class='s-bg' fill='none' stroke-width='2' opacity='1.0'/>
+<text x='464.6' y='367.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >−10.4</text>
 </svg>

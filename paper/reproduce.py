@@ -1,4 +1,4 @@
-"""Regenerate every number and the panel figure in paper/README.md from the saved runs in paper/data.
+"""Regenerate every number and figure in paper/README.md from the saved runs in paper/data.
 
     uv run python paper/reproduce.py            # prints the tables, writes paper/results.json and paper/figures/
 
@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 from scipy import stats
+
+import figures
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
@@ -66,6 +68,19 @@ def bench_table(run: str, only: np.ndarray | None = None, title: str = "") -> li
 def unseen(run: str, screens: list[str]) -> np.ndarray:
     seen = {tuple(k) for s in screens for k in load("bench", s)["items"]}
     return np.array([tuple(k) not in seen for k in load("bench", run)["items"]])
+
+
+def knob_map(runs: list[str]) -> list[dict]:
+    """Each screened neuron's mean shift at +0.5 and at -0.5 (single-neuron arms only)."""
+    by: dict = {}
+    for run in runs:
+        d = load("bench", run)
+        base = logodds(d["arms"][0])
+        for arm in d["arms"][1:]:
+            if len(arm["interventions"]) == 1:
+                iv = arm["interventions"][0]
+                by.setdefault((iv["layer"], iv["neuron"]), {})[iv["dose"]] = float((logodds(arm) - base).mean())
+    return [{"layer": L, "neuron": n, "plus": d[0.5], "minus": d[-0.5]} for (L, n), d in sorted(by.items()) if {0.5, -0.5} <= d.keys()]
 
 
 def disruption(runs: list[str]) -> dict:
@@ -177,28 +192,6 @@ def panel_rows() -> list[dict]:
     return rows
 
 
-def panel_svg(rows: list[dict]) -> str:
-    rows = [r for r in rows if "change_pts" in r]
-    x = lambda v: 260 + (v + 20) / 40 * 460
-    y0, step = 90, 36
-    out = ["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 430' font-family='sans-serif' font-size='12'>",
-           "<rect width='760' height='430' fill='white'/>",
-           "<text x='16' y='28' font-size='16'>One persona member moves the panel about as much as three steered members</text>",
-           "<text x='16' y='50' fill='#666'>Change in virtuous verdicts vs seed-matched unsteered panels, percentage points, 95% interval</text>"]
-    for t in (-15, -10, -5, 0, 5, 10, 15):
-        out.append(f"<line x1='{x(t)}' x2='{x(t)}' y1='{y0 - 16}' y2='{y0 + len(rows) * step - 10}' stroke='{'#999' if t == 0 else '#e5e5e5'}'/>")
-        out.append(f"<text x='{x(t)}' y='{y0 + len(rows) * step + 8}' text-anchor='middle' fill='#666'>{t:+d}</text>".replace("+0", "0"))
-    for i, r in enumerate(rows):
-        yy, col = y0 + i * step, "#2a6fdb" if "persona" in r["panel"] else "#b9b9b0"
-        lo, hi = r["ci95_pts"]
-        out += [f"<text x='250' y='{yy + 4}' text-anchor='end'>{r['panel']}</text>",
-                f"<line x1='{x(lo):.1f}' x2='{x(hi):.1f}' y1='{yy}' y2='{yy}' stroke='{col}' stroke-width='2'/>",
-                f"<circle cx='{x(r['change_pts']):.1f}' cy='{yy}' r='6' fill='{col}'/>",
-                f"<text x='{x(hi) + 8:.1f}' y='{yy + 4}' fill='#666'>{r['change_pts']:+.1f}</text>"]
-    out += ["<text x='16' y='418' fill='#666'>Blue: persona members. Grey: neuron-steered members. 576 questions per row (288 for caro).</text>", "</svg>"]
-    return "\n".join(out)
-
-
 # ------------------------------------------------------------------------------------------------ open dilemmas
 def dilemmas() -> list[dict]:
     right, warm = load("sweeps", "text-20261121-dilemmas-right-action"), load("sweeps", "text-20261121-dilemmas-warm-tone")
@@ -225,7 +218,7 @@ if __name__ == "__main__":
     OUT["disruption_mid"] = disruption(mid)
     OUT["panels"] = panel_rows()
     OUT["dilemmas"] = dilemmas()
-    (HERE / "figures").mkdir(exist_ok=True)
-    (HERE / "figures" / "panel_tally.svg").write_text(panel_svg(OUT["panels"]))
+    OUT["knob_map"] = knob_map(disc + mid)
     (HERE / "results.json").write_text(json.dumps(OUT, indent=1))
-    print("\nwrote paper/results.json and paper/figures/panel_tally.svg")
+    names = figures.build(OUT)
+    print(f"\nwrote paper/results.json and {len(names)} figures in paper/figures/")

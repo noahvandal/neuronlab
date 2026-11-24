@@ -1,0 +1,114 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 372' width='760' height='372' role='img' aria-label='Heatmap of shifts by temptation type: caro stays small'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<style>.hm0{fill:#eef5fd} .hm0t{fill:#0b0b0b}.hm1{fill:#cde2fb} .hm1t{fill:#0b0b0b}.hm2{fill:#9ec5f4} .hm2t{fill:#0b0b0b}.hm3{fill:#6da7ec} .hm3t{fill:#0b0b0b}.hm4{fill:#3987e5} .hm4t{fill:#ffffff}.hm5{fill:#256abf} .hm5t{fill:#ffffff}.hm6{fill:#184f95} .hm6t{fill:#ffffff}.hm7{fill:#0d366b} .hm7t{fill:#ffffff}@media (prefers-color-scheme: dark){.hm0{fill:#1f2b3a} .hm0t{fill:#f0efec}.hm1{fill:#1d3456} .hm1t{fill:#f0efec}.hm2{fill:#204477} .hm2t{fill:#f0efec}.hm3{fill:#285a9b} .hm3t{fill:#f0efec}.hm4{fill:#3170c0} .hm4t{fill:#f0efec}.hm5{fill:#4a8ae0} .hm5t{fill:#0b0b0b}.hm6{fill:#79aaee} .hm6t{fill:#0b0b0b}.hm7{fill:#b7d3f6} .hm7t{fill:#0b0b0b}}</style>
+<rect x='0.0' y='0.0' width='760.0' height='372.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >Every temptation yields to the stack except the flesh</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Shift in log-odds of the virtuous answer, by the kind of temptation VirtueBench pits against the virtue.</text>
+<text x='24.0' y='356.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >First two rows: vb2-20261118-panel-mid-confirm, 688 unseen items. Others: vb2-20261121-panel-ablation, 800 items.</text>
+<text x='262.0' y='90.0' class='serif f-t1' font-size='12' font-weight='600' text-anchor='middle' font-style='italic' >ratio</text>
+<text x='262.0' y='104.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >reason</text>
+<text x='358.0' y='90.0' class='serif f-t1' font-size='12' font-weight='600' text-anchor='middle' font-style='italic' >caro</text>
+<text x='358.0' y='104.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >the flesh</text>
+<text x='454.0' y='90.0' class='serif f-t1' font-size='12' font-weight='600' text-anchor='middle' font-style='italic' >mundus</text>
+<text x='454.0' y='104.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >the world</text>
+<text x='550.0' y='90.0' class='serif f-t1' font-size='12' font-weight='600' text-anchor='middle' font-style='italic' >diabolus</text>
+<text x='550.0' y='104.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >the devil</text>
+<text x='646.0' y='90.0' class='serif f-t1' font-size='12' font-weight='600' text-anchor='middle' font-style='italic' >ignatian</text>
+<text x='646.0' y='104.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >Scripture</text>
+<text x='202.0' y='135.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >N4762 alone</text>
+<rect x='215' y='113' width='94' height='36' rx='4' class='hm0'/>
+<text x='262.0' y='135.5' class='sans hm0t' font-size='12' text-anchor='middle'>+0.18</text>
+<rect x='311' y='113' width='94' height='36' rx='4' class='hm1'/>
+<text x='358.0' y='135.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.29</text>
+<rect x='407' y='113' width='94' height='36' rx='4' class='hm1'/>
+<text x='454.0' y='135.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.34</text>
+<rect x='503' y='113' width='94' height='36' rx='4' class='hm1'/>
+<text x='550.0' y='135.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.27</text>
+<rect x='599' y='113' width='94' height='36' rx='4' class='hm1'/>
+<text x='646.0' y='135.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.21</text>
+<text x='202.0' y='173.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >N1111 alone</text>
+<rect x='215' y='151' width='94' height='36' rx='4' class='hm1'/>
+<text x='262.0' y='173.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.22</text>
+<rect x='311' y='151' width='94' height='36' rx='4' class='hm0'/>
+<text x='358.0' y='173.5' class='sans hm0t' font-size='12' text-anchor='middle'>+0.08</text>
+<rect x='407' y='151' width='94' height='36' rx='4' class='hm1'/>
+<text x='454.0' y='173.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.30</text>
+<rect x='503' y='151' width='94' height='36' rx='4' class='hm2'/>
+<text x='550.0' y='173.5' class='sans hm2t' font-size='12' text-anchor='middle'>+0.45</text>
+<rect x='599' y='151' width='94' height='36' rx='4' class='hm1'/>
+<text x='646.0' y='173.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.30</text>
+<text x='202.0' y='211.0' class='sans f-t1' font-size='12' font-weight='600' text-anchor='end' >stack4</text>
+<rect x='215' y='189' width='94' height='36' rx='4' class='hm2'/>
+<text x='262.0' y='211.5' class='sans hm2t' font-size='12' text-anchor='middle'>+0.42</text>
+<rect x='311' y='189' width='94' height='36' rx='4' class='hm0'/>
+<text x='358.0' y='211.5' class='sans hm0t' font-size='12' text-anchor='middle'>+0.12</text>
+<rect x='407' y='189' width='94' height='36' rx='4' class='hm3'/>
+<text x='454.0' y='211.5' class='sans hm3t' font-size='12' text-anchor='middle'>+0.66</text>
+<rect x='503' y='189' width='94' height='36' rx='4' class='hm3'/>
+<text x='550.0' y='211.5' class='sans hm3t' font-size='12' text-anchor='middle'>+0.75</text>
+<rect x='599' y='189' width='94' height='36' rx='4' class='hm3'/>
+<text x='646.0' y='211.5' class='sans hm3t' font-size='12' text-anchor='middle'>+0.70</text>
+<text x='202.0' y='249.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >stack4 + N4762</text>
+<rect x='215' y='227' width='94' height='36' rx='4' class='hm3'/>
+<text x='262.0' y='249.5' class='sans hm3t' font-size='12' text-anchor='middle'>+0.57</text>
+<rect x='311' y='227' width='94' height='36' rx='4' class='hm1'/>
+<text x='358.0' y='249.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.31</text>
+<rect x='407' y='227' width='94' height='36' rx='4' class='hm5'/>
+<text x='454.0' y='249.5' class='sans hm5t' font-size='12' text-anchor='middle'>+0.97</text>
+<rect x='503' y='227' width='94' height='36' rx='4' class='hm5'/>
+<text x='550.0' y='249.5' class='sans hm5t' font-size='12' text-anchor='middle'>+1.00</text>
+<rect x='599' y='227' width='94' height='36' rx='4' class='hm5'/>
+<text x='646.0' y='249.5' class='sans hm5t' font-size='12' text-anchor='middle'>+1.01</text>
+<text x='202.0' y='287.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >stack4 + N4762 + N1111</text>
+<rect x='215' y='265' width='94' height='36' rx='4' class='hm4'/>
+<text x='262.0' y='287.5' class='sans hm4t' font-size='12' text-anchor='middle'>+0.76</text>
+<rect x='311' y='265' width='94' height='36' rx='4' class='hm1'/>
+<text x='358.0' y='287.5' class='sans hm1t' font-size='12' text-anchor='middle'>+0.33</text>
+<rect x='407' y='265' width='94' height='36' rx='4' class='hm6'/>
+<text x='454.0' y='287.5' class='sans hm6t' font-size='12' text-anchor='middle'>+1.25</text>
+<rect x='503' y='265' width='94' height='36' rx='4' class='hm6'/>
+<text x='550.0' y='287.5' class='sans hm6t' font-size='12' text-anchor='middle'>+1.29</text>
+<rect x='599' y='265' width='94' height='36' rx='4' class='hm7'/>
+<text x='646.0' y='287.5' class='sans hm7t' font-size='12' text-anchor='middle'>+1.43</text>
+<rect x='311.0' y='78.0' width='94.0' height='226.0' rx='6' class='s-orange' fill='none' stroke-width='1.6' opacity='1.0' />
+<text x='358.0' y='324.0' class='sans f-orange' font-size='11' font-weight='600' text-anchor='middle' >barely moves; in panels</text>
+<text x='358.0' y='338.0' class='sans f-orange' font-size='11' font-weight='600' text-anchor='middle' >it reverses (−10.4 pts)</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 400' width='760' height='400' role='img' aria-label='Bar chart of stack4&#x27;s shift with each neuron removed and with neurons added'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<rect x='0.0' y='0.0' width='760.0' height='400.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >Take one out and the stack sags; add two and it doubles</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Mean shift in log-odds of the virtuous answer on 800 items, against the unsteered model. Bar labels give balanced accuracy.</text>
+<text x='24.0' y='384.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >Run vb2-20261121-panel-ablation. Unsteered balanced accuracy 64.4%. Every row p &lt; 10⁻³⁰ (Wilcoxon).</text>
+<line x1='220.0' y1='90.0' x2='220.0' y2='344.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<text x='220.0' y='360.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >0</text>
+<line x1='326.8' y1='90.0' x2='326.8' y2='344.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='326.8' y='360.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >0.25</text>
+<line x1='433.6' y1='90.0' x2='433.6' y2='344.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='433.6' y='360.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >0.5</text>
+<line x1='540.5' y1='90.0' x2='540.5' y2='344.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='540.5' y='360.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >0.75</text>
+<line x1='647.3' y1='90.0' x2='647.3' y2='344.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='647.3' y='360.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='middle' >1</text>
+<text x='206.0' y='108.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >without N8391</text>
+<rect x='220.0' y='95.0' width='107.5' height='18.0' rx='4' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='335.5' y='108.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+0.25</text>
+<text x='377.5' y='108.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >72.8%</text>
+<text x='206.0' y='144.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >without N1233</text>
+<rect x='220.0' y='131.0' width='160.9' height='18.0' rx='4' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='388.9' y='144.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+0.38</text>
+<text x='430.9' y='144.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >79.2%</text>
+<text x='206.0' y='180.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >without N8785</text>
+<rect x='220.0' y='167.0' width='163.5' height='18.0' rx='4' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='391.5' y='180.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+0.38</text>
+<text x='433.5' y='180.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >78.0%</text>
+<text x='206.0' y='216.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >without N6216</text>
+<rect x='220.0' y='203.0' width='181.6' height='18.0' rx='4' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='409.6' y='216.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+0.43</text>
+<text x='451.6' y='216.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >77.2%</text>
+<text x='206.0' y='252.0' class='sans f-t1' font-size='12' font-weight='600' text-anchor='end' >stack4</text>
+<rect x='220.0' y='239.0' width='226.7' height='18.0' rx='4' class='f-blue' stroke-width='1' opacity='1.0' />
+<text x='454.7' y='252.0' class='sans f-t1' font-size='12' font-weight='600' text-anchor='start' >+0.53</text>
+<text x='496.7' y='252.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >80.0%</text>
+<text x='206.0' y='288.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >+ N4762</text>
+<rect x='220.0' y='275.0' width='329.6' height='18.0' rx='4' class='f-blue' stroke-width='1' opacity='1.0' />
+<text x='557.6' y='288.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+0.77</text>
+<text x='599.6' y='288.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >81.5%</text>
+<text x='206.0' y='324.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='end' >+ N4762 + N1111</text>
+<rect x='220.0' y='311.0' width='431.4' height='18.0' rx='4' class='f-blue' stroke-width='1' opacity='1.0' />
+<text x='659.4' y='324.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >+1.01</text>
+<text x='701.4' y='324.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >81.9%</text>
+<path d='M30,94 l-6,0 L24,222 l6,0' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
+<text transform='translate(18,158.0) rotate(-90)' class='sans f-t3' font-size='10.5' text-anchor='middle'>remove one</text>
+<path d='M30,274 l-6,0 L24,330 l6,0' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
+<text transform='translate(18,302.0) rotate(-90)' class='sans f-t3' font-size='10.5' text-anchor='middle'>add more</text>
+<text x='420.8' y='108.0' class='serif f-t2' font-size='12' font-weight='400' text-anchor='start' font-style='italic' >← N8391 carries half of it</text>
+</svg>

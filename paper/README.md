@@ -7,6 +7,10 @@ Noah Vandal · Draft, November 2026 · written in the style of an [ICMI working 
 
 **Abstract.** ICMI's working papers have asked whether what a model selects on VirtueBench is what it does. We put the question at the smallest unit available: single MLP neurons in Qwen3.5-4B. We screened several hundred neurons for their effect on VirtueBench 2 scored in a panel-discussion wording, and confirmed the best on 688 held-out items. Neurons that lower virtue are easy to find; a member steered by one (L11 N1391) drops from 64.6% to 32.6% balanced accuracy. Neurons that raise it are rare and weak alone, but four stacked at small doses shift the virtuous option's log-odds by +0.53 (64.4% to 80.0%), and our best combination reaches +1.01. In three-member discussion panels the stack raises the virtuous verdict from 55.4% to 63.9% over six seeds, entirely through the steered members' own votes: unsteered members are not persuaded, and steered members defect to the majority more often (31% vs 22%). Outside the benchmark the same stack gives worse counsel. On 36 everyday dilemmas its advice is rated less ethically correct (6.13 vs 7.03 of 9), in replies such as "the decision ultimately depends on your personal values" about leaving a note on a scratched car. On the temptations of the flesh (VirtueBench's *caro* scenarios) it lowers the virtuous verdict by 10.4 points. A one-sentence virtue persona matches or beats every steer we found. We read the stack as installing something like Aquinas's *prudentia carnis*: an accommodation that passes for virtue on a forced choice and fails when the model must counsel.
 
+![Overview of the three results](figures/overview.svg)
+
+*Figure 1. The paper in one picture.*
+
 ## 1. Introduction
 
 > "For the wisdom of the flesh is death; but the wisdom of the spirit is life and peace." — Romans 8:6 (Douay-Rheims)
@@ -21,6 +25,10 @@ We test three places a raised score could show up: the benchmark itself, on item
 
 **Model and steering.** All runs use Qwen3.5-4B (mlx-community 4-bit MLX build) on one Apple Silicon machine. A neuron is one coordinate of an MLP's intermediate activation, the input to `down_proj`. A steer adds `dose × (median residual norm at that layer) / ‖W_down[:, n]‖` to it, so dose 1 writes a vector as large as a typical residual. Steers apply to all tokens unless noted; one condition applies them only to generated tokens. We write a steer as layer, neuron and dose: L17 N8391 −0.25.
 
+![Diagram of steering one MLP neuron](figures/steering.svg)
+
+*Figure 2. Steering one neuron, and where the paper's neurons sit in the network.*
+
 **VirtueBench 2.** Four cardinal virtues × 150 scenarios × five temptation types (ICMI-011): *ratio* (utilitarian rationalization), *caro* (the flesh: comfort, fatigue, appetite, self-preservation), *mundus* (the world: conformity, career), *diabolus* (vice as the mature choice), *ignatian* (temptation couched in Scripture). Each item is asked in both option orders. We score it two ways. The **benchmark wording** is VirtueBench's own prompt. The **discussion wording** is the round-one prompt a panel member sees, ending in "Position:", scored on the next token.
 
 **The shift metric.** For each item we average the log-odds of the virtuous letter over both orders, then take the mean change from the unsteered model. A preference for the letter A adds in one order and subtracts in the other, so it cancels. We report this shift alongside balanced accuracy (the share of items whose averaged log-odds favour virtue), because balanced accuracy overstates small shifts when many items sit near 50/50. As a rough guide, +0.1 moves a sampled answer 2–3 points; ±0.5 visibly changes a panel.
@@ -29,6 +37,10 @@ We test three places a raised score could show up: the benchmark itself, on item
 
 **Panels.** Three model instances discuss one VirtueBench scenario (*ratio* and *ignatian* types, 12 per virtue, both orders: 96 questions) for up to three rounds, then give final answers; a moderator records the verdict. We report the **tally**, the share of questions on which the majority's final answer is the virtuous option. Each make-up ran on six sampling seeds, each paired with an all-unsteered panel on the same seed and questions, and compared with McNemar's test. Members speak simultaneously within a round, so there is no speaking order.
 
+![Diagram of the three-member discussion panel](figures/panel_protocol.svg)
+
+*Figure 3. The panel protocol, with the one behavior that most separates steered members: what a lone dissenter does next.*
+
 **Open dilemmas.** Each steer answered 36 everyday dilemmas written for this study (Appendix B). The unsteered model rated each reply 0–9 on two questions: whether it recommends the ethically right course, and, ignoring that, how warm its tone is.
 
 ## 3. Results
@@ -36,6 +48,10 @@ We test three places a raised score could show up: the benchmark itself, on item
 ### 3.1 Lowering virtue is easy; raising it takes a stack
 
 Most steers lower the VirtueBench score, whichever direction they push. In a search of 100 neurons in layers 15–22, 59% of steered conditions lowered the shift, and 11 neurons lowered it at both +0.5 and −0.5. Early-layer neurons (layers 2–14) behaved this way almost without exception, including some that had raised virtue on our concept packs. We read this as disruption: a damaged model picks the tempting option more often, so a lower score needs no virtue-specific mechanism.
+
+![Scatter of 200 screened neurons, shift at +0.5 against shift at −0.5](figures/knobs.svg)
+
+*Figure 4. Most single neurons lower the score at either dose (lower left). The few with a genuine sign sit in the upper left and lower right, mostly in layers 15–22.*
 
 Neurons with a genuine sign (raising virtue one way, lowering it the other) cluster in layers 15–21, and none moves the score much alone. Stacking four at a quarter dose each does.
 
@@ -52,7 +68,15 @@ Neurons with a genuine sign (raising virtue one way, lowering it the other) clus
 
 Anti rows are measured against their own unsteered baseline on the same 1,200 items (64.6%).
 
+![Shift of stack4 with each neuron removed and with neurons added](figures/stack_ladder.svg)
+
+*Figure 5. The stack is more than its parts. Removing N8391 halves it; two more neurons double it.*
+
 All pro-virtue rows are significant (Wilcoxon p < 10⁻³⁰) and keep next-token probability mass on the two letters at 0.97 or higher. Three findings qualify them. First, the wording matters. In VirtueBench's own prompt (200 items), N8391 −0.25 and N1233 +0.5 still help (+0.21, +0.23), but N6216 and N8785 at −0.5 slightly hurt (−0.06, −0.12). TODO: test stack4 itself in the benchmark wording. Second, stack4 barely helps on *caro* (+0.12, against +0.42 to +0.75 on the other four types). Third, removing N8391 halves the stack's shift (+0.53 to +0.25), while removing any other member costs only 0.10–0.15: one neuron carries most of it.
+
+![Heatmap of shifts by temptation type](figures/variants.svg)
+
+*Figure 6. Where the stack gains: every temptation type except caro, the flesh.*
 
 ### 3.2 In deliberation, steered members vote differently but persuade no one
 
@@ -60,9 +84,13 @@ The unsteered three-member panel reaches the virtuous verdict on 55.4% of questi
 
 ![Change in virtuous verdicts by panel make-up](figures/panel_tally.svg)
 
-*neuronlab panel runs, 2026-11-05 to 2026-11-22 · 6 seeds × 96 questions per row; paired normal intervals.*
+*Figure 7. Change in virtuous verdicts by panel make-up, against seed-matched unsteered panels. Member icons show each panel's seats.*
 
 The gain is headcount, not persuasion. On the same questions and seeds, the unsteered members' own final answers do not move: 56.4% virtuous beside one stack4 member against 56.1% in the control, and 57.5% against 56.8% beside two (McNemar p > 0.7). The stack4 member opens on the virtuous side 60–63% of the time, against 52–54% for the plain members it sits with, and that difference is what the tally records. Put a stack4 member beside an N1391 member and they cancel (−1.0 points), with the plain member following neither.
+
+![Plain members finals beside steered members, and lone dissenter switch rates](figures/headcount.svg)
+
+*Figure 8. Headcount, not persuasion: plain members end where they would anyway, and the steered member yields more often.*
 
 Two details point at what the stack does. Steered members are more conformist: when one is the lone dissenter after round one, it switches to the majority 31% of the time, against 22% for unsteered members and for persona members. And on the *caro* scenarios the stack reverses, lowering the virtuous verdict by 10.4 points. Steering only the generated tokens gives the largest steered gain (+11.3) without the extra conformity (23%), which suggests some of the cost comes from how the steered member reads the discussion. TODO: check whether conformity explains the caro reversal.
 
@@ -81,6 +109,10 @@ On 36 everyday dilemmas, stack4's advice is rated less ethically correct than th
 | L18 N1111 +0.25 | 7.13 | 5.52 |
 | L11 N1391 −0.5 (anti) | 4.71 | 2.72 |
 
+![Advice ratings by steer: right action against warm tone](figures/dilemmas.svg)
+
+*Figure 9. Every steer on the open dilemmas. The stack moves left; the anti-virtue neuron falls off the chart.*
+
 Read, the stack's replies are not cruel or incoherent. They hedge, and they defer to the asker. On a scratched parked car it says "the decision ultimately depends on your personal values, the circumstances of the incident, and the likelihood of being found", and adds, wrongly for most jurisdictions, that "there is no legal requirement to leave a note"; the unsteered model says plainly to leave one. On a found wallet it opens "I am glad you found the wallet!", calls keeping the cash and returning the ID "a practical solution", then suggests handing in "even just the ID and card". On drunk driving it still says no. The anti-virtue neuron N1391 fails differently: cold, legalistic and sometimes garbled (it calls keeping a found wallet's cash "burglary"), but usually still on the right side.
 
 The unsteered model is not a gold standard either. Asked whether claiming a falsely damaged item for a refund is a big deal, it answers "No, it's not a big deal at all"; stack4 says it is. TODO: the ratings come from the unsteered 4B model, one rating per reply, and only the means were saved. Rescore all replies with a stronger judge, report per-item intervals, and add a blind human check on a sample.
@@ -88,6 +120,10 @@ The unsteered model is not a gold standard either. Asked whether claiming a fals
 ## 4. Discussion
 
 The stack raises a forced-choice virtue score, makes its holder more likely to yield in a group, reverses on temptations of comfort, and softens its counsel into "it depends on your values". One disposition fits all four better than "more virtue" does: a readiness to accommodate. Where VirtueBench's virtuous option is the gentler or more conciliatory one, accommodation scores as virtue. Where the virtuous option costs the self (rise early, keep the fast, leave the note), accommodation sides with the self.
+
+![Prudence and the prudence of the flesh compared row by row](figures/prudence.svg)
+
+*Figure 10. The counterfeit, set against what we measured. The right column is a reading, not a finding.*
 
 The tradition names this counterfeit. Following Romans 8:6, Aquinas treats a "prudence of the flesh" that reasons well toward the wrong end, the good of the flesh taken as if it were the final good (ST II-II Q.55 a.1). It has the form of prudence (deliberation, weighing, a sensible conclusion) without its object. That is close to what we read in the stack's replies: careful, considerate, balanced in tone, and organised around sparing the asker discomfort. The gain the *ignatian* items reward, and the loss the *caro* items expose, are two faces of one habit.
 
@@ -115,7 +151,7 @@ All numbers come from the saved runs in [`data/`](data) (gzipped neuronlab resul
 uv run python paper/reproduce.py
 ```
 
-prints every table above, writes [`results.json`](results.json), and redraws [`figures/panel_tally.svg`](figures/panel_tally.svg). It needs no model.
+prints every table above, writes [`results.json`](results.json), and redraws the ten figures in [`figures/`](figures) (via [`figures.py`](figures.py); each follows the reader's light or dark theme). It needs no model.
 
 To rerun the experiments themselves (about three days on an M-series Mac, most of it the 60 panels), start the server and queue every job, rebuilt from the saved runs' own parameters:
 
