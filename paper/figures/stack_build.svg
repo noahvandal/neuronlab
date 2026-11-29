@@ -1,0 +1,103 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 424' width='760' height='424' role='img' aria-label='Bar charts: one neuron at higher doses breaks; neurons added at small doses climb to stack4'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<rect x='0.0' y='0.0' width='760.0' height='424.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >Four quiet neurons do what one loud one cannot</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Turning one neuron harder breaks it. Adding neurons at small doses keeps climbing, and the model stays coherent.</text>
+<text x='24.0' y='408.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >Left: vb2-20261116-panel-confirm, 1,088 unseen items. Right: vb2-20261117-panel-low-stacks, 600 items. Discussion wording.</text>
+<text x='30.0' y='92.0' class='sans f-t1' font-size='12.5' font-weight='600' text-anchor='start' >One neuron, turned harder</text>
+<line x1='70.0' y1='298.6' x2='268.0' y2='298.6' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='70.0' y1='235.7' x2='268.0' y2='235.7' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<line x1='70.0' y1='172.9' x2='268.0' y2='172.9' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<line x1='70.0' y1='110.0' x2='268.0' y2='110.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='64.0' y='239.7' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.2</text>
+<text x='64.0' y='176.9' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.4</text>
+<text x='64.0' y='114.0' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.6</text>
+<text x='64.0' y='302.6' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >0</text>
+<rect x='88.0' y='249.2' width='40.0' height='49.4' rx='3' class='f-blue' stroke-width='1' opacity='1.0' />
+<text x='108.0' y='242.2' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.16</text>
+<text x='108.0' y='348.0' class='mono f-t1' font-size='11' font-weight='400' text-anchor='middle' >−0.25</text>
+<text x='108.0' y='362.0' class='sans f-t3' font-size='9.5' font-weight='400' text-anchor='middle' >mass 1.00</text>
+<rect x='152.0' y='265.0' width='40.0' height='33.6' rx='3' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='172.0' y='258.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.11</text>
+<text x='172.0' y='348.0' class='mono f-t1' font-size='11' font-weight='400' text-anchor='middle' >−0.5</text>
+<text x='172.0' y='362.0' class='sans f-t3' font-size='9.5' font-weight='400' text-anchor='middle' >mass 1.00</text>
+<rect x='216.0' y='298.6' width='40.0' height='12.9' rx='3' class='f-orange' stroke-width='1' opacity='1.0' />
+<text x='236.0' y='325.4' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >−0.04</text>
+<text x='236.0' y='348.0' class='mono f-t1' font-size='11' font-weight='400' text-anchor='middle' >−1</text>
+<text x='236.0' y='362.0' class='sans f-t3' font-size='9.5' font-weight='400' text-anchor='middle' >mass 0.89</text>
+<text x='169.0' y='380.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >dose on L17 N8391</text>
+<line x1='306.0' y1='84.0' x2='306.0' y2='372.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='312.0' y='92.0' class='sans f-t1' font-size='12.5' font-weight='600' text-anchor='start' >Neurons added at small doses</text>
+<line x1='352.0' y1='298.6' x2='736.0' y2='298.6' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='352.0' y1='235.7' x2='736.0' y2='235.7' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<line x1='352.0' y1='172.9' x2='736.0' y2='172.9' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<line x1='352.0' y1='110.0' x2='736.0' y2='110.0' class='s-grid' stroke-width='1' stroke-linecap='butt' />
+<text x='346.0' y='239.7' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.2</text>
+<text x='346.0' y='176.9' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.4</text>
+<text x='346.0' y='114.0' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >+0.6</text>
+<text x='346.0' y='302.6' class='sans f-t3' font-size='10' font-weight='400' text-anchor='end' >0</text>
+<rect x='368.0' y='248.3' width='48.0' height='50.3' rx='3' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='392.0' y='241.3' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.16</text>
+<text x='392.0' y='348.0' class='sans f-t1' font-size='11' font-weight='400' text-anchor='middle' >N8391</text>
+<text x='392.0' y='362.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >−0.25</text>
+<rect x='442.0' y='224.1' width='48.0' height='74.5' rx='3' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='466.0' y='217.1' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.24</text>
+<line x1='416.0' y1='248.3' x2='442.0' y2='248.3' class='s-axis' stroke-width='1' stroke-linecap='butt' stroke-dasharray='2 2'/>
+<text x='466.0' y='348.0' class='sans f-t1' font-size='11' font-weight='400' text-anchor='middle' >+ N6216</text>
+<text x='466.0' y='362.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >−0.25</text>
+<rect x='516.0' y='178.7' width='48.0' height='119.9' rx='3' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='540.0' y='171.7' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.38</text>
+<line x1='490.0' y1='224.1' x2='516.0' y2='224.1' class='s-axis' stroke-width='1' stroke-linecap='butt' stroke-dasharray='2 2'/>
+<text x='540.0' y='348.0' class='sans f-t1' font-size='11' font-weight='400' text-anchor='middle' >+ N8785</text>
+<text x='540.0' y='362.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >−0.25</text>
+<rect x='590.0' y='150.1' width='48.0' height='148.5' rx='3' class='f-blue_mid' stroke-width='1' opacity='1.0' />
+<text x='614.0' y='143.1' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.47</text>
+<line x1='564.0' y1='178.7' x2='590.0' y2='178.7' class='s-axis' stroke-width='1' stroke-linecap='butt' stroke-dasharray='2 2'/>
+<text x='614.0' y='348.0' class='sans f-t1' font-size='11' font-weight='400' text-anchor='middle' >+ N1233</text>
+<text x='614.0' y='362.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >+0.25</text>
+<rect x='664.0' y='130.3' width='48.0' height='168.3' rx='3' class='f-blue' stroke-width='1' opacity='1.0' />
+<text x='688.0' y='123.3' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >+0.54</text>
+<line x1='638.0' y1='150.1' x2='664.0' y2='150.1' class='s-axis' stroke-width='1' stroke-linecap='butt' stroke-dasharray='2 2'/>
+<text x='688.0' y='348.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >N1233 up</text>
+<text x='688.0' y='362.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >+0.5</text>
+<text x='688.0' y='150.9' class='mono f-bg' font-size='11.5' font-weight='600' text-anchor='middle' >stack4</text>
+<text x='544.0' y='380.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >each bar keeps the neurons to its left; probability mass on A/B stays ≥ 0.99</text>
+</svg>

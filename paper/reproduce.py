@@ -70,6 +70,11 @@ def unseen(run: str, screens: list[str]) -> np.ndarray:
     return np.array([tuple(k) not in seen for k in load("bench", run)["items"]])
 
 
+def fresh(run: str, used: list[str]) -> np.ndarray:
+    """Items of `run` that appear in none of the `used` runs (the neuron search and the stack-building run)."""
+    return unseen(run, used)
+
+
 def knob_map(runs: list[str]) -> list[dict]:
     """Each screened neuron's mean shift at +0.5 and at -0.5 (single-neuron arms only)."""
     by: dict = {}
@@ -215,6 +220,9 @@ if __name__ == "__main__":
     OUT["mid_confirm_unseen"] = bench_table("vb2-20261118-panel-mid-confirm", unseen("vb2-20261118-panel-mid-confirm", mid),
                                             title="layer 15-22 candidates and stack4, items unseen in the search")
     OUT["ablation"] = bench_table("vb2-20261121-panel-ablation", title="stack4 ablation and additions")
+    OUT["stack4_fresh"] = bench_table("vb2-20261121-panel-ablation",
+                                      fresh("vb2-20261121-panel-ablation", disc + mid + ["vb2-20261117-panel-low-stacks"]),
+                                      title="stack4 on items in neither the search nor the stack-building run")
     OUT["disruption_mid"] = disruption(mid)
     OUT["panels"] = panel_rows()
     OUT["dilemmas"] = dilemmas()

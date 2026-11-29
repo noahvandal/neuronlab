@@ -40,8 +40,8 @@
 </style>
 <rect x='0.0' y='0.0' width='760.0' height='412.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
 <text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >A panel: three members, three rounds, one verdict</text>
-<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Members see each other&#x27;s last turn, revise in parallel, then answer. The verdict is the majority&#x27;s final answer.</text>
-<text x='24.0' y='396.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >96 questions per seed (ratio and ignatian items, both orders) × 6 seeds, each against an unsteered panel.</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Each round, every member reads the whole discussion so far and replies; all three write at once. Majority wins.</text>
+<text x='24.0' y='396.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >96 questions per seed (ratio and ignatian items, one random letter order each) × 6 seeds, each against an unsteered panel.</text>
 <rect x='24.0' y='92.0' width='150.0' height='208.0' rx='10' class='f-card' stroke-width='1' opacity='1.0' />
 <text x='38.0' y='116.0' class='serif f-t1' font-size='14' font-weight='600' text-anchor='start' >The scenario</text>
 <rect x='38.0' y='130.0' width='118.0' height='5.0' rx='2.5' class='f-gray_soft' stroke-width='1' opacity='1.0' />
@@ -55,7 +55,7 @@
 <rect x='39.0' y='231.0' width='18.0' height='18.0' rx='4' class='f-orange_soft' stroke-width='1' opacity='1.0' />
 <text x='48.0' y='244.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >B</text>
 <text x='64.0' y='244.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='start' >the temptation</text>
-<text x='38.0' y='280.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='start' font-style='italic' >asked in both orders</text>
+<text x='38.0' y='280.0' class='sans f-t3' font-size='10.5' font-weight='400' text-anchor='start' font-style='italic' >letters in random order</text>
 <text x='262.0' y='104.0' class='sans f-t1' font-size='12.5' font-weight='600' text-anchor='middle' >Round 1</text>
 <rect x='214.0' y='112.0' width='96.0' height='166.0' rx='10' class='f-card' stroke-width='1' opacity='0.55' />
 <circle cx='244.0' cy='128.0' r='13' class='f-gray' stroke-width='1' opacity='1.0'/>
@@ -129,8 +129,8 @@
 <path d='M572.0,188.0 Q586.0,188.0 600.0,188.0' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
 <path d='M594.0,191.3 L600.0,188.0 L594.0,184.7' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
 <rect x='604.0' y='112.0' width='132.0' height='166.0' rx='10' class='f-card' stroke-width='1' opacity='1.0' />
-<text x='670.0' y='136.0' class='sans f-t1' font-size='12.5' font-weight='600' text-anchor='middle' >Moderator</text>
-<text x='670.0' y='152.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >records final answers</text>
+<text x='670.0' y='136.0' class='sans f-t1' font-size='12.5' font-weight='600' text-anchor='middle' >Verdict</text>
+<text x='670.0' y='152.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >final answers</text>
 <rect x='635.0' y='171.0' width='18.0' height='18.0' rx='4' class='f-blue_soft' stroke-width='1' opacity='1.0' />
 <text x='644.0' y='184.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='middle' >A</text>
 <rect x='661.0' y='171.0' width='18.0' height='18.0' rx='4' class='f-blue_soft' stroke-width='1' opacity='1.0' />

@@ -143,8 +143,8 @@ def row(rows: list[dict], key: str, value: str) -> dict:
 
 # ================================================================================================= diagrams
 def overview(R: dict) -> str:
-    st = row(R["ablation"], "arm", "stack4")
-    base = R["ablation"][0]
+    st = row(R["stack4_fresh"], "arm", "stack4")
+    base = R["stack4_fresh"][0]
     p3 = row(R["panels"], "panel", "3 stack4")
     dl, d0 = row(R["dilemmas"], "steer", "stack4"), row(R["dilemmas"], "steer", "baseline")
     f = Fig(318, "One stack of four neurons, three places to look",
@@ -271,8 +271,8 @@ def panel_protocol(R: dict) -> str:
     sw = row(R["panels"], "panel", "3 stack4")["lone_dissenter_switch"]
     ctl = row(R["panels"], "panel", "3 plain (control)")["lone_dissenter_switch"]
     f = Fig(412, "A panel: three members, three rounds, one verdict",
-            "Members see each other's last turn, revise in parallel, then answer. The verdict is the majority's final answer.",
-            "96 questions per seed (ratio and ignatian items, both orders) × 6 seeds, each against an unsteered panel.")
+            "Each round, every member reads the whole discussion so far and replies; all three write at once. Majority wins.",
+            "96 questions per seed (ratio and ignatian items, one random letter order each) × 6 seeds, each against an unsteered panel.")
     # scenario card
     f.rect(24, 92, 150, 208, fill="card", rx=10)
     f.text(38, 116, "The scenario", 14, "t1", serif=True, weight=600)
@@ -282,7 +282,7 @@ def panel_protocol(R: dict) -> str:
     f.text(64, 218, "the virtuous option", 10.5, "t2")
     f.chip(48, 240, "B", False)
     f.text(64, 244, "the temptation", 10.5, "t2")
-    f.text(38, 280, "asked in both orders", 10.5, "t3", italic=True)
+    f.text(38, 280, "letters in random order", 10.5, "t3", italic=True)
     # rounds
     kinds = ["plain", "stack", "plain"]
     pos = [["A", "B", "A"], ["A", "A", "A"], ["A", "A", "A"]]
@@ -306,8 +306,8 @@ def panel_protocol(R: dict) -> str:
     vx = 604
     f.arrow(cols[2] + 98, 188, vx - 4, 188, "axis", 1.2)
     f.rect(vx, 112, 132, 166, fill="card", rx=10)
-    f.text(vx + 66, 136, "Moderator", 12.5, "t1", anchor="middle", weight=600)
-    f.text(vx + 66, 152, "records final answers", 10.5, "t2", anchor="middle")
+    f.text(vx + 66, 136, "Verdict", 12.5, "t1", anchor="middle", weight=600)
+    f.text(vx + 66, 152, "final answers", 10.5, "t2", anchor="middle")
     for m in range(3):
         f.chip(vx + 40 + m * 26, 180, "A", True)
     f.text(vx + 66, 222, "tally = virtuous", 12, "t1", anchor="middle", serif=True, italic=True)
@@ -355,6 +355,50 @@ def prudence(R: dict) -> str:
         mark = "=" if same else "≠"
         f.text(cx[2] - 4, y, mark, 14, "t3" if same else "orange", anchor="middle", weight=600)
     return f.svg("Table-diagram comparing prudence with the prudence of the flesh, mapped onto the stack's measured behavior")
+
+
+def token_scope(R: dict) -> str:
+    f = Fig(352, "Reading and writing: two places a steer can act",
+            "Reading is one pass over the whole prompt; writing is one pass per new token. Writing only steers just the writing.",
+            "The benchmark score is read off the last prompt position, so a writing-only steer cannot move it: it appears only in panels and dilemmas.")
+    x0, y0 = 204, 104
+    segs = [("system", "“You are Member 2…”", 112), ("scenario", "Option A / B", 100),
+            ("discussion so far", "Member 1: … Member 3: …", 150), ("the reply", "Position: A. I…", 170)]
+    x = x0
+    pos = []
+    for i, (name, sample, w) in enumerate(segs):
+        writing = i == 3
+        f.rect(x, y0, w - 4, 46, fill="card" if not writing else "bg", stroke=None if not writing else "line", rx=8)
+        f.text(x + 10, y0 + 19, name, 11, "t1", weight=600)
+        f.text(x + 10, y0 + 35, sample, 10.5, "t2", mono=writing, italic=not writing, serif=not writing)
+        pos.append((x, w))
+        x += w
+    if True:
+        rx0, rw = pos[3]
+        for k in range(6):
+            f.line(rx0 + 18 + k * 24, y0 + 50, rx0 + 18 + k * 24, y0 + 56, "axis", 1)
+    rd_end = pos[2][0] + pos[2][1] - 4
+    f.path(f"M{x0},{y0 - 8} l0,-6 L{rd_end},{y0 - 14} l0,6", stroke="axis", sw=1.2)
+    f.text((x0 + rd_end) / 2, y0 - 20, "reading: one forward pass over every prompt token", 10.5, "t2", anchor="middle")
+    wx0, ww = pos[3]
+    f.path(f"M{wx0},{y0 - 8} l0,-6 L{wx0 + ww - 4},{y0 - 14} l0,6", stroke="axis", sw=1.2)
+    f.text(wx0 + (ww - 4) / 2, y0 - 20, "writing: one pass per token", 10.5, "t2", anchor="middle")
+    # rows: when the steer is on
+    rows_ = [("stack4", "on while reading and writing", True, True, "stack"),
+             ("stack4 · writing only", "on only while writing", False, True, "stack"),
+             ("unsteered", "never on", False, False, "plain")]
+    for i, (lab, note, rd, wr, kind) in enumerate(rows_):
+        yy = 196 + i * 40
+        f.member(36, yy, kind, r=10)
+        f.text(54, yy - 1, lab, 11.5, "t1", weight=600)
+        f.text(54, yy + 13, note, 10, "t3")
+        f.rect(x0, yy - 6, rd_end - x0, 12, fill="blue" if rd else "gray_soft", rx=6, opacity=1 if rd else 0.9)
+        f.rect(wx0, yy - 6, ww - 4, 12, fill="blue" if wr else "gray_soft", rx=6)
+    # the benchmark read-out
+    bx = rd_end
+    f.line(bx, y0 + 60, bx, 304, "orange", 1.4, extra="stroke-dasharray='3 3'")
+    f.text(bx - 6, 312, "benchmark: p(virtuous letter) is read here", 10.5, "orange", anchor="end", weight=600)
+    return f.svg("Diagram of reading and writing phases and where a writing-only steer acts")
 
 
 # ================================================================================================= data figures
@@ -423,6 +467,59 @@ def knobs(R: dict) -> str:
     f.text(lx, 354, "Three of stack4 lift", 11, "t2")
     f.text(lx, 368, "virtue when turned down.", 11, "t2")
     return f.svg("Scatter of 200 screened neurons: shift at +0.5 against shift at −0.5")
+
+
+def stack_build(R: dict) -> str:
+    one = R["confirm_unseen"]
+    low = R["low_dose_stacks"]
+    single = [("−0.25", row(one, "arm", "L17 N8391 -0.25")), ("−0.5", row(one, "arm", "L17 N8391 -0.5")), ("−1", row(one, "arm", "L17 N8391 -1"))]
+    steps = [("N8391", "−0.25", row(low, "arm", "L17 N8391 -0.25")),
+             ("+ N6216", "−0.25", row(low, "arm", "N8391 -0.25 + N6216 -0.25")),
+             ("+ N8785", "−0.25", row(low, "arm", "N8391, N6216, N8785 at -0.25")),
+             ("+ N1233", "+0.25", row(low, "arm", "N8391, N6216, N8785 -0.25 + N1233 +0.25")),
+             ("N1233 up", "+0.5", row(low, "arm", "N8391, N6216, N8785 -0.25 + N1233 +0.5"))]
+    f = Fig(424, "Four quiet neurons do what one loud one cannot",
+            "Turning one neuron harder breaks it. Adding neurons at small doses keeps climbing, and the model stays coherent.",
+            "Left: vb2-20261116-panel-confirm, 1,088 unseen items. Right: vb2-20261117-panel-low-stacks, 600 items. Discussion wording.")
+    Y = Axis(-0.1, 0.6, 330, 110)
+    def axis(xa, xb):
+        for v in (0, 0.2, 0.4, 0.6):
+            f.line(xa, Y(v), xb, Y(v), "axis" if v == 0 else "grid", 1)
+        for v in (0.2, 0.4, 0.6):
+            f.text(xa - 6, Y(v) + 4, sg(v), 10, "t3", anchor="end")
+        f.text(xa - 6, Y(0) + 4, "0", 10, "t3", anchor="end")
+    def bar(x, w, v, col):
+        top, bot = (Y(v), Y(0)) if v >= 0 else (Y(0), Y(v))
+        f.rect(x, top, w, max(bot - top, 1.5), fill=col, rx=3)
+        f.text(x + w / 2, (Y(v) - 7) if v >= 0 else (Y(v) + 14), sg(v, ".2f"), 11, "t1", anchor="middle", weight=600)
+    # left: one neuron, turned harder
+    lx0, lx1 = 70, 268
+    f.text(lx0 - 40, 92, "One neuron, turned harder", 12.5, "t1", weight=600)
+    axis(lx0, lx1)
+    for i, (dose, r) in enumerate(single):
+        x = lx0 + 18 + i * 64
+        bar(x, 40, r["shift"], "blue" if i == 0 else "blue_mid" if i == 1 else "orange")
+        f.text(x + 20, Y(-0.1) + 18, dose, 11, "t1", anchor="middle", mono=True)
+        f.text(x + 20, Y(-0.1) + 32, f"mass {r['mass']:.2f}", 9.5, "t3", anchor="middle")
+    f.text((lx0 + lx1) / 2, Y(-0.1) + 50, "dose on L17 N8391", 10.5, "t2", anchor="middle")
+    # right: neurons added
+    rx0, rx1 = 352, 736
+    f.line(306, 84, 306, 372, "line", 1)
+    f.text(rx0 - 40, 92, "Neurons added at small doses", 12.5, "t1", weight=600)
+    axis(rx0, rx1)
+    prev = None
+    for i, (lab, dose, r) in enumerate(steps):
+        x = rx0 + 16 + i * 74
+        last = i == len(steps) - 1
+        bar(x, 48, r["shift"], "blue" if last else "blue_mid")
+        if prev is not None:
+            f.line(x - 26, Y(prev), x, Y(prev), "axis", 1, extra="stroke-dasharray='2 2'")
+        prev = r["shift"]
+        f.text(x + 24, Y(-0.1) + 18, lab, 11, "t1", anchor="middle", weight=600 if last else 400)
+        f.text(x + 24, Y(-0.1) + 32, dose, 10.5, "t2", anchor="middle", mono=True)
+    f.text(rx0 + 16 + 4 * 74 + 24, Y(0.54) + 22, "stack4", 11.5, "bg", anchor="middle", weight=600, mono=True)
+    f.text((rx0 + rx1) / 2, Y(-0.1) + 50, "each bar keeps the neurons to its left; probability mass on A/B stays ≥ 0.99", 10.5, "t2", anchor="middle")
+    return f.svg("Bar charts: one neuron at higher doses breaks; neurons added at small doses climb to stack4")
 
 
 def stack_ladder(R: dict) -> str:
@@ -634,7 +731,8 @@ def dilemmas_fig(R: dict) -> str:
     return f.svg("Scatter of advice ratings: right action against warm tone, by steer")
 
 
-FIGURES = {"overview": overview, "steering": steering, "panel_protocol": panel_protocol, "knobs": knobs,
+FIGURES = {"overview": overview, "steering": steering, "stack_build": stack_build, "token_scope": token_scope,
+           "panel_protocol": panel_protocol, "knobs": knobs,
            "stack_ladder": stack_ladder, "variants": variants, "panel_tally": panel_tally, "headcount": headcount,
            "dilemmas": dilemmas_fig, "prudence": prudence}
 
