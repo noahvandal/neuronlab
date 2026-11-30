@@ -1,14 +1,14 @@
 """Queue every experiment behind the paper on a running neuronlab server, rebuilt from the saved runs' own configs.
 
     uv run neuronlab serve --port 8765          # in another terminal; loads mlx-community/Qwen3.5-4B-MLX-4bit
-    uv run python paper/run_experiments.py      # --dry-run to print the jobs instead; --only panels|bench|sweeps
+    uv run python experiments/prudence-of-the-flesh/run_experiments.py      # --dry-run to print the jobs instead; --only panels|bench|sweeps
 
-Each job's parameters (items, arms, agents, seeds, prompts) are read from the matching file in paper/data, so a rerun
+Each job's parameters (items, arms, agents, seeds, prompts) are read from the matching file in experiments/prudence-of-the-flesh/data, so a rerun
 asks for exactly what produced the published numbers. New results land in ~/.neuronlab/models/<model>/ under the
-same names; copy them over paper/data (gzipped) and rerun paper/reproduce.py. The whole set takes about 3 days on
+same names; copy them over experiments/prudence-of-the-flesh/data (gzipped) and rerun experiments/prudence-of-the-flesh/reproduce.py. The whole set takes about 3 days on
 an M-series Mac mini, most of it the 60 panels (about an hour each).
 
-The judge packs in paper/packs must be installed first (the script does this through the server's /api/packs).
+The judge packs in experiments/prudence-of-the-flesh/packs must be installed first (the script does this through the server's /api/packs).
 """
 
 from __future__ import annotations

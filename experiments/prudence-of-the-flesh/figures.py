@@ -1,6 +1,6 @@
 """Draw the paper's figures as self-contained SVG (light and dark), from results.json.
 
-    uv run python paper/figures.py          # or run paper/reproduce.py, which calls build() after recomputing
+    uv run python experiments/prudence-of-the-flesh/figures.py          # or run experiments/prudence-of-the-flesh/reproduce.py, which calls build() after recomputing
 
 Data figures read only results.json; the three diagrams (overview, steering, panel protocol, prudence) quote a few
 headline numbers from it so they cannot drift from the tables. Every figure carries its own palette and follows

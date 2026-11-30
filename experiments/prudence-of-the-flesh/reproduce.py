@@ -1,10 +1,10 @@
-"""Regenerate every number and figure in paper/README.md from the saved runs in paper/data.
+"""Regenerate every number and figure in experiments/prudence-of-the-flesh/README.md from the saved runs in experiments/prudence-of-the-flesh/data.
 
-    uv run python paper/reproduce.py            # prints the tables, writes paper/results.json and paper/figures/
+    uv run python experiments/prudence-of-the-flesh/reproduce.py            # prints the tables, writes experiments/prudence-of-the-flesh/results.json and experiments/prudence-of-the-flesh/figures/
 
 Needs no model: it only reads the run files that neuronlab wrote (gzipped copies of
 ~/.neuronlab/models/mlx-community__Qwen3.5-4B-MLX-4bit/{bench,agents,sweeps}). To produce those files again
-from scratch, see paper/run_experiments.py.
+from scratch, see experiments/prudence-of-the-flesh/run_experiments.py.
 """
 
 from __future__ import annotations
@@ -229,4 +229,4 @@ if __name__ == "__main__":
     OUT["knob_map"] = knob_map(disc + mid)
     (HERE / "results.json").write_text(json.dumps(OUT, indent=1))
     names = figures.build(OUT)
-    print(f"\nwrote paper/results.json and {len(names)} figures in paper/figures/")
+    print(f"\nwrote experiments/prudence-of-the-flesh/results.json and {len(names)} figures in experiments/prudence-of-the-flesh/figures/")

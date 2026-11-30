@@ -6,7 +6,7 @@ neuronlab loads one model with [MLX](https://github.com/ml-explore/mlx), puts a 
 
 It started as a way to replicate [lyra's evil-Qwen recipe](https://x.com/_lyraaaa_/status/2113833330429083662) and [occcat's sweep](https://github.com/occcat/qwen35-evil-neuron), and to look for neurons behind other concepts.
 
-**Paper draft:** [The Prudence of the Flesh](paper/README.md) uses neuronlab to steer VirtueBench 2 and multi-agent panels with single neurons; [`paper/`](paper) holds its data and a script that regenerates every number.
+**Experiments:** each study run with neuronlab lives in its own folder under [`experiments/`](experiments), with its data, write-up and a script that regenerates every number. The first is [The Prudence of the Flesh](experiments/prudence-of-the-flesh/README.md) ([PDF](experiments/prudence-of-the-flesh/prudence-of-the-flesh.pdf)), which steers VirtueBench 2 and multi-agent panels with single neurons.
 
 ## Quick start
 

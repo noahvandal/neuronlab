@@ -172,7 +172,7 @@ We looked for the parts of a small model that make it choose virtue, and found t
 All numbers come from the saved runs in [`data/`](data) (gzipped neuronlab result files: `bench/` for VirtueBench scoring, `panels/` for discussions, `sweeps/` for the open dilemmas).
 
 ```bash
-uv run python paper/reproduce.py
+uv run python experiments/prudence-of-the-flesh/reproduce.py
 ```
 
 prints every table above, writes [`results.json`](results.json), and redraws the ten figures in [`figures/`](figures) (via [`figures.py`](figures.py); each follows the reader's light or dark theme). It needs no model.
@@ -184,7 +184,7 @@ uv run neuronlab serve --port 8765
 ```
 
 ```bash
-uv run python paper/run_experiments.py
+uv run python experiments/prudence-of-the-flesh/run_experiments.py
 ```
 
 The judge packs it installs are in [`packs/`](packs). Sampling on MLX is seeded but not guaranteed bit-identical across machines or library versions, so expect panel tallies to move by a point or two.
