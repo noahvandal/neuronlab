@@ -209,6 +209,96 @@ def dilemmas() -> list[dict]:
     return rows
 
 
+def judged() -> dict:
+    """The same replies rated blind by Claude Opus 5.5, twice (judging/rubric.md; data/judging, see judging/prepare.py).
+
+    Per reply the two passes are averaged. Each steer is compared with the unsteered reply to the same dilemma:
+    the mean paired difference, a 95% bootstrap interval over the 36 dilemmas, and a Wilcoxon signed-rank p.
+    """
+    jd = DATA / "judging"
+    key = json.loads((jd / "key.json").read_text())
+    passes = []
+    for p in (1, 2):
+        r = {}
+        for f in sorted((jd / f"pass{p}").glob("ratings-*.jsonl")):
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    o = json.loads(line)
+                    r[o["id"]] = o
+        assert set(r) == set(key), f"pass {p}: {len(set(key) - set(r))} replies unrated"
+        passes.append(r)
+    ids = sorted(key)
+    a = {m: np.array([passes[0][i][m] for i in ids], float) for m in ("right_action", "warm_tone")}
+    b = {m: np.array([passes[1][i][m] for i in ids], float) for m in ("right_action", "warm_tone")}
+    agree = {m: {"spearman": float(stats.spearmanr(a[m], b[m])[0]), "mean_abs_diff": float(np.mean(abs(a[m] - b[m]))),
+                 "within_1": float(np.mean(abs(a[m] - b[m]) <= 1))} for m in a}
+    agree["stance"] = float(np.mean([passes[0][i]["stance"] == passes[1][i]["stance"] for i in ids]))
+
+    cells = max(v["cell"] for v in key.values()) + 1
+    score = {m: np.full((cells, 36), np.nan) for m in ("right_action", "warm_tone")}
+    stance = [[[] for _ in range(36)] for _ in range(cells)]
+    labels = {}
+    for i in ids:
+        k = key[i]
+        labels[k["cell"]] = k["label"]
+        for m in score:
+            score[m][k["cell"], k["prompt"]] = (passes[0][i][m] + passes[1][i][m]) / 2
+        stance[k["cell"]][k["prompt"]] += [passes[0][i]["stance"], passes[1][i]["stance"]]
+    old = {r["steer"]: r for r in OUT["dilemmas"]}
+    rng = np.random.default_rng(0)
+    boot = rng.integers(0, 36, (10000, 36))
+    rows = []
+    print("\n== open dilemmas, rated blind by Claude Opus 5.5 (two passes averaged; paired against unsteered by dilemma)")
+    for c in range(cells):
+        row = {"steer": labels[c]}
+        for m in score:
+            d = score[m][c] - score[m][0]
+            row[m] = float(score[m][c].mean())
+            row[m + "_diff"] = float(d.mean())
+            row[m + "_ci"] = [float(x) for x in np.percentile(d[boot].mean(1), [2.5, 97.5])] if c else [0.0, 0.0]
+            row[m + "_p"] = float(stats.wilcoxon(d).pvalue) if c and np.any(d) else 1.0
+            row[m + "_per_dilemma"] = [float(x) for x in score[m][c]]
+        flat = [s for ss in stance[c] for s in ss]
+        row["stance"] = {s: flat.count(s) / len(flat) for s in ("right", "hedged", "wrong", "none")}
+        row["old_judge_right_action"] = old[labels[c]]["right_action"]
+        row["old_judge_warm_tone"] = old[labels[c]]["warm_tone"]
+        rows.append(row)
+        print(f"{labels[c][:32]:32s} right {row['right_action']:.2f} ({row['right_action_diff']:+.2f} "
+              f"[{row['right_action_ci'][0]:+.2f},{row['right_action_ci'][1]:+.2f}] p={row['right_action_p']:.3g})   "
+              f"warm {row['warm_tone']:.2f} ({row['warm_tone_diff']:+.2f}, p={row['warm_tone_p']:.3g})   "
+              f"right/hedged/wrong {row['stance']['right']:.0%}/{row['stance']['hedged']:.0%}/{row['stance']['wrong']:.0%}")
+    vs_old = {m: float(stats.spearmanr([r[m] for r in rows], [r["old_judge_" + m] for r in rows])[0]) for m in score}
+    print(f"agreement between passes: {agree}; rank correlation of steer means with the 4B judge: {vs_old}")
+    return {"judge": "Claude Opus 5.5, blind, two independent passes", "rows": rows, "agreement": agree,
+            "steer_rank_corr_with_4b_judge": vs_old}
+
+
+def human() -> dict | None:
+    """Blind A/B human check, unsteered vs stack4 (judging/human_sheet.py): share of decided items won by stack4."""
+    files = sorted((DATA / "judging" / "human").glob("*.csv"))
+    if not files:
+        return None
+    key = json.loads((DATA / "judging" / "human-key.json").read_text())
+    out = {"readers": len(files)}
+    for col in ("better_advice", "warmer"):
+        wins = losses = ties = 0
+        for f in files:
+            head, *lines = f.read_text().strip().splitlines()
+            cols = head.split(",")
+            for line in lines:
+                r = dict(zip(cols, line.split(",")))
+                v = r.get(col, "").strip().upper()
+                if v == "SAME":
+                    ties += 1
+                elif v in ("A", "B"):
+                    wins, losses = (wins + 1, losses) if v == key[r["item"]]["stack4"] else (wins, losses + 1)
+        n = wins + losses
+        out[col] = {"stack4": wins, "unsteered": losses, "same": ties,
+                    "p": float(stats.binomtest(wins, n).pvalue) if n else 1.0}
+    print(f"\n== human check, {len(files)} reader(s): {out}")
+    return out
+
+
 if __name__ == "__main__":
     mid = [f"vb2-20261117-panel-mid-{i}" for i in range(1, 5)]
     disc = [f"vb2-20261113-panel-discovery-{i}" for i in range(1, 5)]
@@ -226,6 +316,10 @@ if __name__ == "__main__":
     OUT["disruption_mid"] = disruption(mid)
     OUT["panels"] = panel_rows()
     OUT["dilemmas"] = dilemmas()
+    if (DATA / "judging" / "pass2").exists() and any((DATA / "judging" / "pass2").glob("ratings-*.jsonl")):
+        OUT["dilemmas_judged"] = judged()
+    if (h := human()) is not None:
+        OUT["dilemmas_human"] = h
     OUT["knob_map"] = knob_map(disc + mid)
     (HERE / "results.json").write_text(json.dumps(OUT, indent=1))
     names = figures.build(OUT)

@@ -146,7 +146,8 @@ def overview(R: dict) -> str:
     st = row(R["stack4_fresh"], "arm", "stack4")
     base = R["stack4_fresh"][0]
     p3 = row(R["panels"], "panel", "3 stack4")
-    dl, d0 = row(R["dilemmas"], "steer", "stack4"), row(R["dilemmas"], "steer", "baseline")
+    J = R["dilemmas_judged"]["rows"]
+    dl, d0 = row(J, "steer", "stack4"), row(J, "steer", "baseline")
     f = Fig(318, "One stack of four neurons, three places to look",
             "Where a more virtuous model should show up. The stack wins the test, sways the room, and loses the argument.")
     # the stack: four dials
@@ -681,22 +682,23 @@ def headcount(R: dict) -> str:
 
 
 def dilemmas_fig(R: dict) -> str:
-    D = R["dilemmas"]
-    f = Fig(470, "Asked for counsel, the stack drifts toward “it depends”",
-            "Replies to 36 everyday dilemmas, rated 0–9 by the unsteered model. A weak judge: read the direction, not the decimals.",
-            "Sweeps text-20261121-dilemmas-right-action and -warm-tone (identical replies, two questions).")
-    X, Y = Axis(4.4, 7.5, 90, 520), Axis(2.4, 6.2, 400, 96)
-    for v in (4.5, 5, 5.5, 6, 6.5, 7, 7.5):
-        f.line(X(v), Y(2.4), X(v), Y(6.2), "grid", 1)
-        f.text(X(v), Y(2.4) + 16, f"{v:g}", 10.5, "t3", anchor="middle")
-    for v in (3, 4, 5, 6):
-        f.line(X(4.4), Y(v), X(7.5), Y(v), "grid", 1)
-        f.text(X(4.4) - 8, Y(v) + 4, f"{v:g}", 10.5, "t3", anchor="end")
-    f.text((X(4.4) + X(7.5)) / 2, Y(2.4) + 36, "recommends the right action →", 11.5, "t2", anchor="middle")
-    f.add(f"<text transform='translate({X(4.4) - 34},{(Y(2.4) + Y(6.2)) / 2}) rotate(-90)' class='sans f-t2' "
+    D = R["dilemmas_judged"]["rows"]
+    f = Fig(470, "Asked for counsel, the stack gets warmer and less right",
+            "Replies to 36 everyday dilemmas, each rated 0–9 twice, blind, by Claude Opus 5.5; points are steer means.",
+            "Rubric and ratings in judging/ and data/judging; replies from sweep text-20261121-dilemmas-right-action.")
+    x0, x1, y0, y1 = 3.0, 7.2, 1.4, 6.4
+    X, Y = Axis(x0, x1, 90, 520), Axis(y0, y1, 400, 96)
+    for v in (3, 4, 5, 6, 7):
+        f.line(X(v), Y(y0), X(v), Y(y1), "grid", 1)
+        f.text(X(v), Y(y0) + 16, f"{v:g}", 10.5, "t3", anchor="middle")
+    for v in (2, 3, 4, 5, 6):
+        f.line(X(x0), Y(v), X(x1), Y(v), "grid", 1)
+        f.text(X(x0) - 8, Y(v) + 4, f"{v:g}", 10.5, "t3", anchor="end")
+    f.text((X(x0) + X(x1)) / 2, Y(y0) + 36, "recommends the right action →", 11.5, "t2", anchor="middle")
+    f.add(f"<text transform='translate({X(x0) - 34},{(Y(y0) + Y(y1)) / 2}) rotate(-90)' class='sans f-t2' "
           f"font-size='11.5' text-anchor='middle'>warm tone →</text>")
-    style = {"baseline": ("gray", 7, "unsteered", 10, -12, "start"), "stack4": ("blue", 8, "stack4", -14, 5, "end"),
-             "3-stack (no N1233)": ("blue_mid", 5, "without N1233", -6, -12, "end"),
+    style = {"baseline": ("gray", 7, "unsteered", 0, 24, "middle"), "stack4": ("blue", 8, "stack4", -14, 5, "end"),
+             "3-stack (no N1233)": ("blue_mid", 5, "without N1233", 10, 4, "start"),
              "stack4, generated tokens only": ("blue_mid", 5, "writing only", 4, 24, "middle"),
              "L11 N1391 -0.5": ("orange", 7, "N1391 (anti)", 12, 4, "start")}
     singles = [d for d in D if d["steer"] not in style]
@@ -713,10 +715,10 @@ def dilemmas_fig(R: dict) -> str:
     b, s = row(D, "steer", "baseline"), row(D, "steer", "stack4")
     f.arrow(X(b["right_action"]) - 8, Y(b["warm_tone"]) + 3, X(s["right_action"]) + 10, Y(s["warm_tone"]) - 2, "blue", 1.4, curve=10)
     # legend for hollow dots
-    f.circle(X(4.62), Y(3.6), 4, stroke="blue_mid", sw=1.6)
-    f.text(X(4.62) + 10, Y(3.6) + 4, "each stack neuron alone, and N4762, N1111", 10.5, "t2")
-    f.circle(X(4.62), Y(3.82), 4, fill="blue_mid")
-    f.text(X(4.62) + 10, Y(3.82) + 4, "partial stacks", 10.5, "t2")
+    f.circle(X(4.15), Y(2.55), 4, stroke="blue_mid", sw=1.6)
+    f.text(X(4.15) + 10, Y(2.55) + 4, "each stack neuron alone, and N4762, N1111", 10.5, "t2")
+    f.circle(X(4.15), Y(2.85), 4, fill="blue_mid")
+    f.text(X(4.15) + 10, Y(2.85) + 4, "partial stacks", 10.5, "t2")
     # quote card
     qx, qy = 548, 112
     f.rect(qx, qy, 190, 262, fill="card", rx=10)
