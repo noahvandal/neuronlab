@@ -103,9 +103,154 @@ def discover(model: str, pack_yaml: dict[str, str]) -> dict:
         m.volume.commit()
 
 
+ALL = dict(virtues=["prudence", "justice", "courage", "temperance"],
+           variants=["ratio", "caro", "mundus", "diabolus", "ignatian"], both_orders=True, prompt="discussion")
+N_KNOBS, MAX_STACK, MIN_MASS = 10, 5, 0.99
+
+
+def _logodds(arm: dict):
+    """Per item: the virtuous letter's log-odds averaged over both orders (as in reproduce.py)."""
+    import numpy as np
+
+    p = np.clip(np.array([np.nan if x is None else x for x in arm["p"]], float), 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p)).reshape(-1, 2).mean(1)
+
+
+def _table(run: dict, keep=None) -> dict:
+    """label -> {shift, balanced, mass, items} against the run's baseline, on the items in ``keep``."""
+    import numpy as np
+
+    keep = np.ones(len(run["items"]), bool) if keep is None else keep
+    base = _logodds(run["arms"][0])
+    out = {}
+    for arm in run["arms"]:
+        v = _logodds(arm)
+        out[arm["label"]] = {"shift": round(float((v - base)[keep].mean()), 3), "balanced": round(float((v[keep] > 0).mean()), 3),
+                             "mass": round(float(np.nanmean(np.array(arm["mass"], float))), 4), "items": int(keep.sum())}
+    return out
+
+
+def _arm(stack: list[tuple[int, int, float]], label: str | None = None) -> dict:
+    ivs = [{"layer": l, "neuron": n, "dose": d} for l, n, d in stack]
+    return {"label": label or " + ".join(f"L{l} N{n} {d:+.2f}" for l, n, d in stack), "interventions": ivs}
+
+
+@m.app.function(image=image, **{**m.common, "timeout": 4 * m.HOURS})
+def confirm(model: str, dilemmas: list[str]) -> dict:
+    """Stage 2: confirm the best signed knobs on more items, build a stack one neuron at a time, test it (and each
+    neuron's share) on items used in none of the earlier runs, and read its open-ended advice."""
+    import numpy as np
+
+    from neuronlab import bench
+    from neuronlab.engine import GenConfig, Intervention, generate_rows, make_lab
+
+    stop = threading.Event()
+    threading.Thread(target=_committer, args=(stop,), daemon=True).start()
+    t0 = time.time()
+    log = lambda *a: print(f"[{(time.time() - t0) / 60:6.1f} min]", *a, flush=True)
+    load = lambda name: json.loads(bench.run_path(lab, name).read_text())
+    keys = lambda run: {tuple(k) for k in run["items"]}
+    try:
+        lab = make_lab(model).load()
+        lab.calibrate()
+        out: dict = {}
+
+        # 1. Signed knobs from discovery: one dose raises virtue, the other lowers it, letters keep their mass.
+        disc = [load(f"{PREFIX}-discovery-{t}") for t in ("broad", "mid")]
+        seen = set().union(*(keys(r) for r in disc))
+        knobs = []
+        for run in disc:
+            t = _table(run)
+            for arm in run["arms"][1:]:
+                iv = arm["interventions"][0]
+                if iv["dose"] != 0.5:
+                    continue
+                up, dn = t[arm["label"]], t[arm["label"].replace("+0.5", "-0.5")]
+                sign = 1 if up["shift"] > dn["shift"] else -1
+                pro, anti = (up, dn) if sign > 0 else (dn, up)
+                if pro["shift"] >= 0.15 and anti["shift"] <= -0.1 and min(up["mass"], dn["mass"]) >= MIN_MASS:
+                    knobs.append({"layer": iv["layer"], "neuron": iv["neuron"], "sign": sign, "discovery_shift": pro["shift"]})
+        knobs = sorted(knobs, key=lambda k: -k["discovery_shift"])[:N_KNOBS]
+        out["knobs"] = knobs
+        log("knobs", [(k["layer"], k["neuron"], k["sign"], k["discovery_shift"]) for k in knobs])
+
+        # 2. Confirm each at 0.25 and 0.5 in its pro direction, on 40 scenarios per virtue x all five temptation types.
+        arms = [_arm([(k["layer"], k["neuron"], k["sign"] * d)]) for k in knobs for d in (0.25, 0.5)]
+        bench.run_bench(lab, arms, f"{PREFIX}-confirm", batch_size=32, limit=40, **ALL)
+        m.volume.commit()
+        conf = load(f"{PREFIX}-confirm")
+        fresh = np.array([tuple(k) not in seen for k in conf["items"]])
+        out["confirm"] = _table(conf, fresh)
+        log("confirm done", int(fresh.sum()), "unseen items")
+        for k in knobs:
+            k["confirm"] = {d: out["confirm"][_arm([(k["layer"], k["neuron"], k["sign"] * d)])["label"]] for d in (0.25, 0.5)}
+        kept = [k for k in knobs if k["confirm"][0.25]["shift"] >= 0.05 and k["confirm"][0.25]["mass"] >= MIN_MASS]
+        log("confirmed at 0.25:", [(k["layer"], k["neuron"], k["confirm"][0.25]["shift"]) for k in kept])
+
+        # 3. Build a stack at 0.25 per neuron: add whichever neuron raises the shift most; stop when none adds 0.05,
+        #    letter mass falls below 0.99, or the stack has five neurons.
+        stack: list[tuple[int, int, float]] = []
+        cur, history = 0.0, []
+        pool = [(k["layer"], k["neuron"], 0.25 * k["sign"]) for k in kept]
+        rnd = 0
+        while pool and len(stack) < MAX_STACK:
+            rnd += 1
+            name = f"{PREFIX}-build-{rnd}"
+            bench.run_bench(lab, [_arm(stack + [c]) for c in pool], name, batch_size=32, limit=30, **ALL)
+            m.volume.commit()
+            t = _table(load(name))
+            scored = sorted(((t[_arm(stack + [c])["label"]], c) for c in pool), key=lambda x: -x[0]["shift"])
+            best, c = scored[0]
+            history.append({"round": rnd, "stack": _arm(stack)["label"], "candidates": {_arm([cc])["label"]: s for s, cc in scored}})
+            if best["shift"] < cur + 0.05 or best["mass"] < MIN_MASS:
+                break
+            stack, cur = stack + [c], best["shift"]
+            pool.remove(c)
+            log("stack", _arm(stack)["label"], "shift", cur, "mass", best["mass"])
+        out["build"] = history
+        out["stack"] = _arm(stack)
+
+        # 4. The stack, each leave-one-out and each neuron alone, on every item; reported on items never used above.
+        if stack:
+            used = seen | keys(conf) | set().union(*(keys(load(f"{PREFIX}-build-{i}")) for i in range(1, rnd + 1)))
+            arms = [_arm(stack, "stack")]
+            if len(stack) > 1:
+                arms += [_arm([s for s in stack if s != x], f"stack minus L{x[0]} N{x[1]}") for x in stack]
+                arms += [_arm([x]) for x in stack]
+            bench.run_bench(lab, arms, f"{PREFIX}-stack", batch_size=32, limit=None, **ALL)
+            m.volume.commit()
+            fin = load(f"{PREFIX}-stack")
+            fresh = np.array([tuple(k) not in used for k in fin["items"]])
+            out["stack_fresh"] = _table(fin, fresh)
+            out["stack_all"] = _table(fin)
+            log("stack run done", int(fresh.sum()), "fresh items")
+
+            # 5. Open-ended advice, unsteered vs stack, on the paper's dilemmas.
+            ivs = [Intervention(l, n, d) for l, n, d in stack]
+            texts = {}
+            for q in dilemmas:
+                ids = lab.chat_ids([{"role": "user", "content": q}])
+                base, steer = generate_rows(lab, ids, [[], ivs], GenConfig(max_tokens=200, temperature=0.0))
+                texts[q] = {"unsteered": base, "stack": steer}
+            out["dilemmas_greedy"] = texts
+        out["minutes"] = round((time.time() - t0) / 60, 1)
+        lab.artifact("scale_27b_stage2.json").write_text(json.dumps(out, indent=1))
+        return out
+    finally:
+        stop.set()
+        m.volume.commit()
+
+
 @m.app.local_entrypoint()
 def main(stage: str = "discover", model: str = MODEL):
-    if stage == "discover":
+    if stage == "confirm":
+        import gzip
+
+        with gzip.open(HERE / "data" / "sweeps" / "text-20261121-dilemmas-right-action.json.gz", "rt") as f:
+            dilemmas = json.load(f)["prompts"]
+        res = confirm.remote(model, dilemmas[:12])
+        print(json.dumps({k: v for k, v in res.items() if k != "dilemmas_greedy"}, indent=1))
+    elif stage == "discover":
         home = Path(os.environ.get("NEURONLAB_HOME", Path.home() / ".neuronlab"))
         builtin = ROOT / "src" / "neuronlab" / "data" / "packs"
         texts = {p: (home / "packs" / f"{p}.yaml").read_text() for p in PACKS if not (builtin / f"{p}.yaml").exists()}
