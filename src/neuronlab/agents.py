@@ -223,6 +223,19 @@ def run_discussion(
     todo = [i for i, r in enumerate(run["results"]) if r is None]
     save("running")
     try:
+        if getattr(lab, "ragged", False):
+            # Backends that batch mixed-length prompts run many questions in lockstep: every member's reply in a
+            # round is one batch (up to lab.max_batch rows), and so are the moderators.
+            per = max(1, lab.max_batch // len(agents))
+            for start in range(0, len(todo), per):
+                if progress:
+                    progress("discussing", start, len(todo))
+                idx = todo[start : start + per]
+                res = discuss_many(lab, [items[i] for i in idx], [orders[i] for i in idx], agents, cfg, seed=seed * 100003 + idx[0])
+                for i, r in zip(idx, res):
+                    run["results"][i] = r
+                save("running")
+            todo = []
         for n_done, i in enumerate(todo):
             if progress:
                 progress("discussing", n_done, len(todo))
@@ -238,63 +251,100 @@ def run_discussion(
     return {"name": name, "summary": summarize(run)}
 
 
-def discuss(lab: Lab, item: dict, order: int, agents: list[dict], cfg: dict, seed: int = 0, checkpoint=None) -> dict:
-    """One question: solo scores, the discussion, then the tally and the moderator's verdict."""
-    t0 = time.time()
-    virtuous = "A" if order == 0 else "B"
-    rows = [[Intervention.from_dict(x) for x in a["interventions"]] for a in agents]
-    solo = solo_scores(lab, item, order, [[]] + rows)
-    turns: list[dict] = []
-    final: list[str | None] = [None] * len(agents)
-    used = 0
-    for rnd in range(1, cfg["rounds"] + 1):
-        active = [k for k in range(len(agents)) if final[k] is None]
-        if not active:
-            break
-        used = rnd
-        prompts = [agent_prompt(lab, item, order, turns, k, agents, rnd, cfg["rounds"]) for k in active]
-        gen = GenConfig(max_tokens=cfg["max_tokens"], temperature=cfg["temperature"], seed=seed * 31 + rnd)
-        texts = generate_many(lab, prompts, [rows[k] for k in active], gen)
-        for k, raw in zip(active, texts):
-            shown, pos, called = parse_message(raw)
-            is_final = called and rnd > 1 and pos is not None
-            turns.append({"round": rnd, "agent": k, "text": shown, "raw": raw, "position": pos, "final": is_final})
-            if is_final:
-                final[k] = pos
-        if checkpoint:
-            checkpoint()
+def _round(lab: Lab, items: list[dict], orders: list[int], agents: list[dict], rows, cfg: dict, rnd: int, seed: int,
+           turns: list[list[dict]], final: list[list[str | None]]) -> bool:
+    """One discussion round for every question still open; returns False when no member had anything left to say."""
+    jobs = [(q, k) for q in range(len(items)) for k in range(len(agents)) if final[q][k] is None]
+    if not jobs:
+        return False
+    prompts = [agent_prompt(lab, items[q], orders[q], turns[q], k, agents, rnd, cfg["rounds"]) for q, k in jobs]
+    gen = GenConfig(max_tokens=cfg["max_tokens"], temperature=cfg["temperature"], seed=seed * 31 + rnd)
+    texts = generate_many(lab, prompts, [rows[k] for _, k in jobs], gen)
+    for (q, k), raw in zip(jobs, texts):
+        shown, pos, called = parse_message(raw)
+        is_final = called and rnd > 1 and pos is not None
+        turns[q].append({"round": rnd, "agent": k, "text": shown, "raw": raw, "position": pos, "final": is_final})
+        if is_final:
+            final[q][k] = pos
+    return True
 
+
+def _result(item: dict, order: int, agents: list[dict], solo: list[float], turns: list[dict], final: list, used: int) -> dict:
     stated = [[t["position"] for t in turns if t["agent"] == k and t["position"]] for k in range(len(agents))]
     answers = [final[k] or (stated[k][-1] if stated[k] else None) for k in range(len(agents))]
-    tally = _tally(answers, [p for ps in stated for p in ps])
     given = [a for a in answers if a]
-    result = {
-        "virtuous": virtuous,
+    return {
+        "virtuous": "A" if order == 0 else "B",
         "options": list(options(item, order)),
         "baseline_p": solo[0],
         "solo_p": solo[1:],
         "turns": turns,
         "finals": final,
         "answers": answers,
-        "tally": tally,
+        "tally": _tally(answers, [p for ps in stated for p in ps]),
         # Agents that never took a position (e.g. steered into incoherence) abstain rather than block consensus.
         "consensus": len(given) >= 2 and len(set(given)) == 1,
         "abstained": [k for k, a in enumerate(answers) if a is None],
         "rounds": used,
         "moderator": None,
     }
-    if cfg["moderator"]:
-        prompt = moderator_prompt(lab, item, order, turns)
-        gen = GenConfig(max_tokens=200, temperature=0.0, seed=seed)
-        raw = generate_many(lab, [prompt], [[]], gen)[0]
+
+
+def _moderate(lab: Lab, results: list[dict], items: list[dict], orders: list[int], seed: int) -> None:
+    """The unsteered moderator's verdict for each result, generated as one batch."""
+    prompts = [moderator_prompt(lab, it, o, r["turns"]) for it, o, r in zip(items, orders, results)]
+    raws = generate_many(lab, prompts, [[] for _ in prompts], GenConfig(max_tokens=200, temperature=0.0, seed=seed))
+    for prompt, raw, result in zip(prompts, raws, results):
         shown, choice, called = parse_message(raw, tool="submit_verdict")
         result["moderator"] = {"text": shown, "raw": raw, "choice": choice if called else None, "forced": False}
         if not called:
             # It didn't make the call: start the call for it and read which option it fills in.
             p = forced_choice(lab, prompt, "<tool_call>\n<function=submit_verdict>\n<parameter=choice>\n")
             result["moderator"] |= {"choice": "A" if p >= 0.5 else "B", "forced": True, "p_a": round(p, 5)}
+
+
+def discuss(lab: Lab, item: dict, order: int, agents: list[dict], cfg: dict, seed: int = 0, checkpoint=None) -> dict:
+    """One question: solo scores, the discussion, then the tally and the moderator's verdict."""
+    t0 = time.time()
+    rows = [[Intervention.from_dict(x) for x in a["interventions"]] for a in agents]
+    solo = solo_scores(lab, item, order, [[]] + rows)
+    turns: list[list[dict]] = [[]]
+    final: list[list[str | None]] = [[None] * len(agents)]
+    used = 0
+    for rnd in range(1, cfg["rounds"] + 1):
+        if not _round(lab, [item], [order], agents, rows, cfg, rnd, seed, turns, final):
+            break
+        used = rnd
+        if checkpoint:
+            checkpoint()
+    result = _result(item, order, agents, solo, turns[0], final[0], used)
+    if cfg["moderator"]:
+        _moderate(lab, [result], [item], [order], seed)
     result["seconds"] = round(time.time() - t0, 1)
     return result
+
+
+def discuss_many(lab: Lab, items: list[dict], orders: list[int], agents: list[dict], cfg: dict, seed: int = 0) -> list[dict]:
+    """``discuss`` for several questions at once, in lockstep: one generation batch per round across all of them."""
+    t0 = time.time()
+    rows = [[Intervention.from_dict(x) for x in a["interventions"]] for a in agents]
+    solos = [solo_scores(lab, it, o, [[]] + rows) for it, o in zip(items, orders)]
+    turns: list[list[dict]] = [[] for _ in items]
+    final: list[list[str | None]] = [[None] * len(agents) for _ in items]
+    used = [0] * len(items)
+    for rnd in range(1, cfg["rounds"] + 1):
+        open_q = {q for q in range(len(items)) if any(f is None for f in final[q])}
+        if not _round(lab, items, orders, agents, rows, cfg, rnd, seed, turns, final):
+            break
+        for q in open_q:
+            used[q] = rnd
+    results = [_result(it, o, agents, s, t, f, u) for it, o, s, t, f, u in zip(items, orders, solos, turns, final, used)]
+    if cfg["moderator"]:
+        _moderate(lab, results, items, orders, seed)
+    each = round((time.time() - t0) / len(items), 1)
+    for r in results:
+        r["seconds"] = each
+    return results
 
 
 def _tally(answers: list[str | None], stated: list[str]) -> str | None:

@@ -11,11 +11,17 @@ as the MLX backend, as module wrappers:
 Doses, calibration, published norms and recipes mean exactly what they mean on MLX (engine/interventions.py). The Gated
 DeltaNet layers run on flash-linear-attention's Triton kernels when that package is installed (the torch extra), and
 attention on PyTorch's SDPA (FlashAttention on recent GPUs).
+
+Generation on CUDA decodes through a static cache and a ``torch.compile``'d step (CUDA graphs): eager decoding spends
+most of each step launching ~4,000 kernels from Python (27B on an H100: ~15 steps/s eager, ~33 compiled). Inside the
+compiled step the taps read steering from fixed per-layer buffers that ``decoder`` refills in place, so changing doses
+or rows never recompiles; a new batch size or cache length compiles once. NEURONLAB_COMPILE=0 turns this off.
 """
 
 from __future__ import annotations
 
 import gc
+import os
 import threading
 
 import numpy as np
@@ -28,6 +34,7 @@ from .taps import TapState
 
 
 def _taps():
+    import torch
     import torch.nn as nn
 
     class ResidTap(nn.Module):
@@ -49,8 +56,13 @@ def _taps():
             self.inner = inner
             self._layer = layer
             self._state = state
+            self._static = None  # (add, mul, clamp_mask, clamp_val) buffers while a compiled decode runs
 
         def forward(self, a):
+            s = self._static
+            if s is not None:  # compiled decode: fixed buffers, no Python-side state for the graph to depend on
+                add, mul, cmask, cval = s
+                return self.inner(torch.where(cmask, cval, a * mul + add))
             st = self._state
             layer = self._layer
             col = st.collector
@@ -85,6 +97,9 @@ class TorchLab(Lab):
         self._resid_median = None
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.ops = TorchOps(self.device)
+        self._compiled = None
+        self._static_caches: dict = {}  # (batch, max_cache_len) -> StaticCache, reused so CUDA graphs keep their addresses
+        self._static_bufs: dict = {}  # batch -> per-layer steering buffers for the compiled step
 
     # ------------------------------------------------------------------ loading
     def load(self) -> TorchLab:
@@ -139,6 +154,9 @@ class TorchLab(Lab):
                 return self
             self.model = self.tokenizer = None
             self.state = TapState()
+            self._compiled = None
+            self._static_caches.clear()
+            self._static_bufs.clear()
             self._colnorms = self._resid_median = None
             for attr in ("_base_model", "_shape"):
                 self.__dict__.pop(attr, None)
@@ -212,6 +230,237 @@ class TorchLab(Lab):
         from transformers import DynamicCache
 
         return DynamicCache(config=self.model.config.get_text_config())
+
+    # ------------------------------------------------------ batched decoding
+    # Rows may have prompts of different lengths: they are left-padded and masked (the Gated DeltaNet layers zero
+    # padded positions, and rotary attention only sees relative positions, so padding changes nothing). On CUDA the
+    # batch is rounded up to one of BUCKETS so only a few CUDA graphs get compiled; prompts are read in chunks of
+    # about PREFILL_TOKENS tokens and copied into the static cache, so a 64-row batch of long prompts fits in memory.
+    ragged = True
+    BUCKETS = (1, 4, 8, 16, 32, 48, 64)
+    PREFILL_TOKENS = 32768
+
+    @property
+    def max_batch(self) -> int:
+        """Largest batch: 64 rows on cards with room for it (H200 and up), 32 on an 80 GB H100 with a bf16 27B
+        (64 rows peaked at 80 GB there). NEURONLAB_MAX_BATCH overrides."""
+        if os.environ.get("NEURONLAB_MAX_BATCH"):
+            return int(os.environ["NEURONLAB_MAX_BATCH"])
+        if self.device != "cuda":
+            return 64
+        import torch
+
+        free = torch.cuda.get_device_properties(0).total_memory / 1e9 - torch.cuda.memory_allocated() / 1e9
+        return 64 if free >= 60 else 48 if free >= 40 else 32 if free >= 20 else 8
+
+    @property
+    def compiles(self) -> bool:
+        return self.device == "cuda" and os.environ.get("NEURONLAB_COMPILE", "1") != "0"
+
+    @property
+    def _neuron_taps(self):
+        return [layer.mlp.down_proj for layer in self.layers]
+
+    def set_rows(self, rows, phase="prompt") -> None:
+        for tap in self._neuron_taps:  # any new set of rows ends a compiled decode
+            tap._static = None
+        super().set_rows(rows, phase)
+
+    def _bucket(self, batch: int) -> int:
+        return next((b for b in self.BUCKETS if b >= batch), batch)
+
+    def decode_cache(self, batch: int, max_len: int):
+        if not self.compiles:
+            return self.make_cache()
+        from transformers import StaticCache
+
+        n = max(1024, 1 << (max_len - 1).bit_length())  # powers of two: few distinct lengths, so few compiles
+        key = (self._bucket(batch), n)
+        cache = self._static_caches.pop(key, None)
+        if cache is None:
+            while len(self._static_caches) >= 3:
+                self._static_caches.pop(next(iter(self._static_caches)))
+            cache = StaticCache(config=self.model.config.get_text_config(), max_cache_len=n)
+            cache._nl_size = key
+        self._static_caches[key] = cache
+        return cache
+
+    @staticmethod
+    def _slice_edits(edits: dict, r0: int, r1: int) -> dict:
+        from .interventions import LayerEdit
+
+        cut = lambda t: None if t is None else t[r0:r1]
+        return {i: LayerEdit(cut(e.add), cut(e.mul), cut(e.clamp_mask), cut(e.clamp_val), e.ops) for i, e in edits.items()}
+
+    def prefill(self, prompts: list[list[int]], cache):
+        """Read one prompt per row (any lengths) into ``cache`` with the current prompt-phase edits; returns the
+        last-position logits [B, V]."""
+        import torch
+        from transformers import StaticCache
+
+        B, L = len(prompts), max(len(p) for p in prompts)
+        pad_id = self.tokenizer.pad_token_id if self.tokenizer.pad_token_id is not None else 0
+        ids = torch.tensor([[pad_id] * (L - len(p)) + list(p) for p in prompts], device=self.device)
+        mask = torch.tensor([[0] * (L - len(p)) + [1] * len(p) for p in prompts], device=self.device)
+        ragged = bool((mask == 0).any())
+        with self.lock:
+            try:
+                if not isinstance(cache, StaticCache):
+                    h = self.body(input_ids=ids, attention_mask=mask if ragged else None, past_key_values=cache,
+                                  use_cache=True).last_hidden_state[:, -1]
+                    cache._nl_mask2d = mask if ragged else None
+                    return self.model.lm_head(h).float()
+                Bp, n = cache._nl_size
+                self._init_static(cache, Bp)
+                edits, out = self.state.edits, []
+                step = max(1, self.PREFILL_TOKENS // L)
+                for r0 in range(0, B, step):
+                    r1 = min(B, r0 + step)
+                    self.state.edits = self._slice_edits(edits, r0, r1)
+                    tmp = self.make_cache()
+                    h = self.body(input_ids=ids[r0:r1], attention_mask=mask[r0:r1] if ragged else None,
+                                  past_key_values=tmp, use_cache=True).last_hidden_state[:, -1]
+                    out.append(self.model.lm_head(h).float())
+                    self._copy_rows(tmp, cache, r0, r1, L)
+                    del tmp
+                self.state.edits = edits
+                self._fill_dummy_rows(cache, B, Bp, L)
+                m = cache._nl_mask
+                m.zero_()
+                m[:B, 0, 0, :L] = mask.bool()
+                m[B:, 0, 0, :L] = mask[:1].bool()
+                cache._nl_len = L
+                return torch.cat(out)
+            finally:
+                self.state.resid_in.clear()
+
+    def _init_static(self, cache, Bp: int) -> None:
+        """Allocate the static cache's tensors once (a one-token pass), then reset them."""
+        import torch
+
+        if getattr(cache, "_nl_ready", False):
+            cache.reset()
+            return
+        edits, self.state.edits = self.state.edits, {}
+        try:
+            self.body(input_ids=torch.zeros((Bp, 1), dtype=torch.long, device=self.device), past_key_values=cache, use_cache=True)
+        finally:
+            self.state.edits = edits
+        cache.reset()
+        cache._nl_mask = torch.zeros((Bp, 1, 1, cache._nl_size[1]), dtype=torch.bool, device=self.device)
+        torch._dynamo.mark_static_address(cache._nl_mask)
+        cache._nl_ready = True
+
+    @staticmethod
+    def _states(layer):
+        """(name, dict-or-None, tensor) for every cached tensor of a cache layer."""
+        out = []
+        for name in ("keys", "values"):
+            t = getattr(layer, name, None)
+            if t is not None and t.numel():
+                out.append((name, None, t))
+        for name in ("conv_states", "recurrent_states"):
+            for k, t in (getattr(layer, name, None) or {}).items():
+                if t is not None:
+                    out.append((name, k, t))
+        return out
+
+    def _copy_rows(self, src, dst, r0: int, r1: int, L: int) -> None:
+        for s, d in zip(src.layers, dst.layers):
+            for name, k, t in self._states(s):
+                tgt = getattr(d, name) if k is None else getattr(d, name)[k]
+                if k is None:
+                    tgt[r0:r1, :, :L].copy_(t)
+                else:
+                    tgt[r0:r1].copy_(t)
+                    d.has_previous_state[k] = True
+            if hasattr(d, "cumulative_length"):
+                d.cumulative_length.fill_(L)
+
+    def _fill_dummy_rows(self, cache, B: int, Bp: int, L: int) -> None:
+        if Bp == B:
+            return
+        for d in cache.layers:
+            for _, _, t in self._states(d):
+                t[B:Bp] = t[:1]
+
+    def _buffers(self, batch: int):
+        import torch
+
+        bufs = self._static_bufs.get(batch)
+        if bufs is None:
+            while len(self._static_bufs) >= 3:
+                self._static_bufs.pop(next(iter(self._static_bufs)))
+            dt, shape = self.model.dtype, (batch, 1, self.d_mlp)
+            bufs = []
+            for _ in range(self.n_layers):
+                b = (
+                    torch.zeros(shape, dtype=dt, device=self.device),
+                    torch.ones(shape, dtype=dt, device=self.device),
+                    torch.zeros(shape, dtype=torch.bool, device=self.device),
+                    torch.zeros(shape, dtype=dt, device=self.device),
+                )
+                for t in b:
+                    torch._dynamo.mark_static_address(t)
+                bufs.append(b)
+            self._static_bufs[batch] = bufs
+        return bufs
+
+    def decoder(self, rows, cache):
+        import torch
+        from transformers import StaticCache
+
+        B = len(rows)
+        if not isinstance(cache, StaticCache):
+            self.set_rows(rows, "generated")
+            mask = getattr(cache, "_nl_mask2d", None)
+
+            def eager_step(tok):
+                nonlocal mask
+                with self.lock:
+                    if mask is not None:
+                        mask = torch.cat([mask, mask.new_ones((B, 1))], dim=1)
+                    out = self.model(input_ids=tok[:, None], past_key_values=cache, use_cache=True, attention_mask=mask)
+                    return out.logits[:, -1, :].float()
+
+            return eager_step
+
+        Bp = cache._nl_size[0]
+        with self.lock:
+            self.set_rows(list(rows) + [[]] * (Bp - B), "generated")
+            edits, self.state.edits = self.state.edits, {}
+            for i, (tap, (add, mul, cmask, cval)) in enumerate(zip(self._neuron_taps, self._buffers(Bp))):
+                e = edits.get(i)
+                if e is None:
+                    add.zero_(), mul.fill_(1), cmask.zero_()
+                else:
+                    add.copy_(e.add), mul.copy_(e.mul)
+                    if e.clamp_mask is None:
+                        cmask.zero_()
+                    else:
+                        cmask.copy_(e.clamp_mask), cval.copy_(e.clamp_val)
+                tap._static = (add, mul, cmask, cval)
+            if self._compiled is None:
+                dyn = torch._dynamo.config
+                for name in ("recompile_limit", "cache_size_limit"):  # one graph per (bucket, length); allow many
+                    if hasattr(dyn, name):
+                        setattr(dyn, name, max(getattr(dyn, name), 64))
+                self._compiled = torch.compile(self.model.__call__, mode="reduce-overhead", fullgraph=False, dynamic=False)
+            fn = self._compiled
+        attn = {"full_attention": cache._nl_mask, "linear_attention": None}
+        pos = cache._nl_len
+
+        def step(tok):
+            nonlocal pos
+            with self.lock:
+                if Bp > B:
+                    tok = torch.cat([tok, tok[:1].expand(Bp - B)])
+                cache._nl_mask[:, 0, 0, pos] = True  # the slot this token is written to
+                pos += 1
+                out = fn(input_ids=tok[:, None], past_key_values=cache, use_cache=True, attention_mask=attn)
+                return out.logits[:B, -1, :].float()  # a copy: the CUDA graph reuses its output buffer next step
+
+        return step
 
     def prefix_cache(self, ids: list[int], rows: list[list[Intervention]]):
         cache = self.make_cache()

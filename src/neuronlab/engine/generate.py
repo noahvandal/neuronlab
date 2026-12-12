@@ -47,26 +47,30 @@ def stream_rows(
     prompt_ids: list[int] | list[list[int]],
     rows: list[list[Intervention]],
     cfg: GenConfig = GenConfig(),
+    stream: bool = True,
 ) -> Iterator[list[RowEvent]]:
     """Generate one continuation per row; yields the new text for each row per step. ``prompt_ids`` is one prompt
-    for every row, or one equal-length prompt per row."""
+    for every row, or one prompt per row (equal lengths unless ``lab.ragged``). With ``stream=False`` text is decoded
+    once at the end instead of after every token."""
     batch = len(rows)
     per_row = bool(prompt_ids) and isinstance(prompt_ids[0], list)
     prompts = prompt_ids if per_row else [prompt_ids] * batch
-    if len(prompts) != batch or len({len(p) for p in prompts}) != 1:
-        raise ValueError("per-row prompts must be one per row and all the same length")
+    if len(prompts) != batch:
+        raise ValueError("per-row prompts must be one per row")
+    if len({len(p) for p in prompts}) != 1 and not getattr(lab, "ragged", False):
+        raise ValueError("per-row prompts must all be the same length on this backend")
     ops = lab.ops
     sampler = ops.sampler(cfg.temperature, cfg.top_p)
     eos = _eos_ids(lab)
     with lab.lock:
         if cfg.seed is not None:
             ops.seed(cfg.seed)
-        cache = lab.make_cache()
+        cache = lab.decode_cache(batch, max(len(p) for p in prompts) + cfg.max_tokens)
         try:
             lab.set_rows(rows, "prompt")
             # Only the last position's logits are needed; the rest would cost width x length x vocabulary of memory.
-            logits = lab.forward_last(ops.tensor(prompts), [len(prompts[0]) - 1] * batch, cache=cache)
-            lab.set_rows(rows, "generated")
+            logits = lab.prefill(prompts, cache)
+            step = lab.decoder(rows, cache)
             out_ids: list[list[int]] = [[] for _ in range(batch)]
             texts = [""] * batch
             done = [False] * batch
@@ -79,9 +83,11 @@ def stream_rows(
                         continue
                     if t in eos:
                         done[b] = True
-                        events.append(RowEvent(b, "", True))
+                        events.append(RowEvent(b, "" if stream else lab.tokenizer.decode(out_ids[b]), True))
                         continue
                     out_ids[b].append(t)
+                    if not stream:
+                        continue
                     text = lab.tokenizer.decode(out_ids[b])
                     # Hold back a trailing replacement char: a multi-byte character is mid-decode.
                     if text.endswith("�"):
@@ -92,7 +98,7 @@ def stream_rows(
                     yield events
                 if all(done):
                     break
-                logits = lab.forward(tok[:, None], cache=cache)[:, -1, :]
+                logits = step(tok)
             final = [RowEvent(b, lab.tokenizer.decode(out_ids[b])[len(texts[b]) :], True) for b in range(batch) if not done[b]]
             if final:
                 yield final
@@ -107,7 +113,7 @@ def generate_rows(
     cfg: GenConfig = GenConfig(),
 ) -> list[str]:
     texts = [""] * len(rows)
-    for events in stream_rows(lab, prompt_ids, rows, cfg):
+    for events in stream_rows(lab, prompt_ids, rows, cfg, stream=False):
         for ev in events:
             texts[ev.row] += ev.delta
     return texts
@@ -121,10 +127,16 @@ def generate_many(
 ) -> list[str]:
     """One continuation per (prompt, interventions) pair. Prompts of equal length run as one batch."""
     texts = [""] * len(rows)
-    by_len: dict[int, list[int]] = {}
-    for i, p in enumerate(prompts):
-        by_len.setdefault(len(p), []).append(i)
-    for idx in by_len.values():
+    groups: list[list[int]] = []
+    if getattr(lab, "ragged", False):  # one batch of mixed lengths, up to the backend's largest batch
+        order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+        groups = [order[i : i + lab.max_batch] for i in range(0, len(order), lab.max_batch)]
+    else:
+        by_len: dict[int, list[int]] = {}
+        for i, p in enumerate(prompts):
+            by_len.setdefault(len(p), []).append(i)
+        groups = list(by_len.values())
+    for idx in groups:
         out = generate_rows(lab, [prompts[i] for i in idx], [rows[i] for i in idx], cfg)
         for i, t in zip(idx, out):
             texts[i] = t

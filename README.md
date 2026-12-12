@@ -85,7 +85,7 @@ Built-ins: lyra's evil Qwen (and its L14-only half), occcat's stronger hostile n
 
 Models too big for a Mac (such as Qwen3.8-27B: 64 layers × 17,408 neurons) run on an NVIDIA GPU through [Modal](https://modal.com). There are two backends, with the same taps, doses and tools:
 
-- **torch** (`NEURONLAB_BACKEND=torch`, the `torch` extra): PyTorch and transformers on CUDA, loading upstream checkpoints (`Qwen/Qwen3.8-27B`, `Qwen/Qwen3.8-27B-FP8`). See `engine/torch_lab.py`.
+- **torch** (`NEURONLAB_BACKEND=torch`, the `torch` extra): PyTorch and transformers on CUDA, loading upstream checkpoints (`Qwen/Qwen3.8-27B`, `Qwen/Qwen3.8-27B-FP8`). Generation decodes through a static cache and a compiled step (CUDA graphs), with steering in fixed buffers so new doses don't recompile; each new batch size compiles once (~90 s on the 27B). `NEURONLAB_COMPILE=0` turns it off. See `engine/torch_lab.py`.
 - **mlx**: the Mac code itself through MLX's CUDA build (the `cuda` extra), plus a CUDA port of the one Metal-only kernel the Qwen3.5 family needs (`engine/cuda_kernels.py`). Loads `mlx-community` checkpoints.
 
 On Qwen3.5-4B the two agree: identical doses, steering shifts within bf16 noise, and the same greedy text with and without stack4 (`compare` below). The catalog, atlas and token traces are MLX-only for now. Each command starts a GPU container, runs, and stops; weights and results stay on a Modal volume.

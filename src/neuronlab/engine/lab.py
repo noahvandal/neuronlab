@@ -315,6 +315,26 @@ class Lab:
 
         return make_prompt_cache(self.model)
 
+    ragged = False  # True when one batch can hold prompts of different lengths (the torch backend)
+    max_batch = 1 << 30
+
+    def prefill(self, prompts: list[list[int]], cache):
+        """Read one prompt per row into ``cache`` with the current prompt-phase edits; returns last-position logits
+        [B, V]. Prompts must all be the same length unless the backend is ``ragged``."""
+        if len({len(p) for p in prompts}) != 1:
+            raise ValueError("per-row prompts must all be the same length on this backend")
+        return self.forward_last(self.ops.tensor(prompts), [len(prompts[0]) - 1] * len(prompts), cache=cache)
+
+    def decode_cache(self, batch: int, max_len: int):
+        """A cache for generating up to ``max_len`` tokens (prompt included) on ``batch`` rows."""
+        return self.make_cache()
+
+    def decoder(self, rows: list[list[Intervention]], cache):
+        """A step function for generation after the prompt: next token ids [B] -> logits [B, V], steered by
+        ``rows``' generated-phase interventions. ``set_rows(None)`` ends it."""
+        self.set_rows(rows, "generated")
+        return lambda tok: self.forward(tok[:, None], cache=cache)[:, -1, :]
+
     def prefix_cache(self, ids: list[int], rows: list[list[Intervention]]):
         """The cache after reading ``ids`` once with ``rows`` (one row) of steering, or None if this model's cache
         can't be copied across a batch."""

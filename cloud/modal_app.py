@@ -79,7 +79,10 @@ images = {
     "torch": modal.Image.debian_slim(python_version="3.13")
     .apt_install("build-essential")  # Triton compiles its kernels' launchers with the system C compiler
     .uv_sync(uv_project_dir=str(ROOT), extras=["torch"])
-    .env({**ENV, "NEURONLAB_BACKEND": "torch"})
+    # Compiled decode kernels (one set per batch size and cache length) are cached on the volume, so only the first
+    # container to use a shape pays the full compile.
+    .env({**ENV, "NEURONLAB_BACKEND": "torch", "TORCHINDUCTOR_CACHE_DIR": f"{VOL_PATH}/inductor",
+          "TORCHINDUCTOR_FX_GRAPH_CACHE": "1", "TORCHINDUCTOR_AUTOGRAD_CACHE": "1"})
     .add_local_dir(ROOT / "src", "/root/src", ignore=["**/__pycache__"]),
 }
 
