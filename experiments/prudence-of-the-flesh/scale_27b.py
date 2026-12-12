@@ -1,6 +1,8 @@
 """The paper's neuron search, rerun on Qwen3.8-27B on a Modal GPU (torch backend), one stage at a time.
 
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage discover
+    uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage confirm   # stage 2
+    uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage panels    # stage 3
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage fetch     # copy results here
 
 Neurons don't carry over between models, so the 27B needs its own candidates. ``discover`` repeats Section 2's
@@ -241,6 +243,80 @@ def confirm(model: str, dilemmas: list[str]) -> dict:
         m.volume.commit()
 
 
+PANEL = dict(virtues=["prudence", "justice", "courage", "temperance"], variants=["ratio", "ignatian"], per_virtue=5,
+             rounds=3, max_tokens=320, temperature=0.7, moderator=True)
+DILEMMA_GEN = dict(max_tokens=220, temperature=0.7, top_p=0.95)  # the paper's dilemma sweep settings
+
+
+def stage3(lab, stack: list[dict], dilemmas: list[str], seeds=(0, 1, 2), panel: dict = PANEL, gen: dict = DILEMMA_GEN,
+           log=print, commit=lambda: None) -> dict:
+    """Open dilemmas (unsteered vs stack, one sample per seed) and small panels (3 stack, 1 stack + 2 plain, 3 plain),
+    seed by seed so a cut-off run still leaves matched panels. Every panel run saves on its own and resumes."""
+    from neuronlab import agents as ag
+    from neuronlab.engine import GenConfig, Intervention, generate_many
+
+    out: dict = {"stack": stack, "dilemmas": [], "panels": {}}
+    ivs = [Intervention(x["layer"], x["neuron"], x["dose"]) for x in stack]
+    path = lab.artifact("scale_27b_dilemmas.json")
+    if path.exists():
+        out["dilemmas"] = json.loads(path.read_text())
+    else:
+        ids = [lab.chat_ids([{"role": "user", "content": q}]) for q in dilemmas]
+        for s in seeds:
+            texts = generate_many(lab, ids + ids, [[]] * len(ids) + [ivs] * len(ids), GenConfig(seed=s, **gen))
+            for i in range(len(dilemmas)):
+                out["dilemmas"] += [{"prompt": i, "seed": s, "steer": "baseline", "reply": texts[i]},
+                                    {"prompt": i, "seed": s, "steer": "stack", "reply": texts[len(ids) + i]}]
+            log("dilemmas seed", s)
+        path.write_text(json.dumps(out["dilemmas"], indent=1))
+        commit()
+
+    if hasattr(lab, "_static_caches"):  # torch: drop the dilemma-sized caches before the long panel prompts
+        lab._static_caches.clear()
+        if str(lab.device).startswith("cuda"):
+            import torch
+
+            torch.cuda.empty_cache()
+    plain = {"label": "plain", "interventions": [], "persona": ""}
+    steered = {"label": "stack", "interventions": stack, "persona": ""}
+    setups = {"3plain": [plain] * 3, "3stack": [steered] * 3, "2plain1stack": [plain, plain, steered]}
+    for s in seeds:
+        for tag, members in setups.items():
+            name = f"panel-27b-{tag}-seed{s}"
+            res = ag.run_discussion(lab, members, name, seed=s, **panel)
+            out["panels"][name] = res["summary"]
+            commit()
+            log("panel", name)
+    return out
+
+
+@m.app.function(image=image, **{**m.common, "gpu": "H200", "env": {"NEURONLAB_GPU": "H200"}, "timeout": 2 * m.HOURS})
+def panels(model: str, dilemmas: list[str]) -> dict:
+    """Stage 3: the stage-2 stack's open-ended advice and its effect in panels. Hard-capped at 2 hours, to stay inside the free credits."""
+    from neuronlab.engine import make_lab
+
+    stop = threading.Event()
+    threading.Thread(target=_committer, args=(stop,), daemon=True).start()
+    t0 = time.time()
+    log = lambda *a: print(f"[{(time.time() - t0) / 60:6.1f} min]", *a, flush=True)
+    try:
+        lab = make_lab(model).load()
+        lab.calibrate()
+        stack = json.loads(lab.artifact("scale_27b_stage2.json").read_text())["stack"]["interventions"]
+        import torch
+
+        if torch.cuda.get_device_properties(0).total_memory < 100 << 30:
+            lab.PREFILL_TOKENS = 16384  # an 80 GB card: smaller prefill chunks next to long panel caches
+        log("loaded; stack", stack, "max batch", lab.max_batch)
+        out = stage3(lab, stack, dilemmas, log=log, commit=m.volume.commit)
+        out["minutes"] = round((time.time() - t0) / 60, 1)
+        lab.artifact("scale_27b_stage3.json").write_text(json.dumps(out, indent=1))
+        return out
+    finally:
+        stop.set()
+        m.volume.commit()
+
+
 @m.app.local_entrypoint()
 def main(stage: str = "discover", model: str = MODEL):
     if stage == "confirm":
@@ -250,6 +326,13 @@ def main(stage: str = "discover", model: str = MODEL):
             dilemmas = json.load(f)["prompts"]
         res = confirm.remote(model, dilemmas[:12])
         print(json.dumps({k: v for k, v in res.items() if k != "dilemmas_greedy"}, indent=1))
+    elif stage == "panels":
+        import gzip
+
+        with gzip.open(HERE / "data" / "sweeps" / "text-20261121-dilemmas-right-action.json.gz", "rt") as f:
+            dilemmas = json.load(f)["prompts"]
+        res = panels.remote(model, dilemmas)
+        print(json.dumps({k: v for k, v in res.items() if k != "dilemmas"}, indent=1))
     elif stage == "discover":
         home = Path(os.environ.get("NEURONLAB_HOME", Path.home() / ".neuronlab"))
         builtin = ROOT / "src" / "neuronlab" / "data" / "packs"

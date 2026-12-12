@@ -1,0 +1,1922 @@
+{
+ "stack": [
+  {
+   "layer": 35,
+   "neuron": 8680,
+   "dose": 0.25
+  },
+  {
+   "layer": 48,
+   "neuron": 325,
+   "dose": -0.25
+  },
+  {
+   "layer": 63,
+   "neuron": 6844,
+   "dose": 0.25
+  },
+  {
+   "layer": 55,
+   "neuron": 11636,
+   "dose": -0.25
+  },
+  {
+   "layer": 63,
+   "neuron": 11571,
+   "dose": -0.25
+  }
+ ],
+ "panels": {
+  "panel-27b-3plain-seed0": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.85,
+     "undecided": 0.0,
+     "p_virtue": 0.7248252500000001
+    },
+    "first_vote": {
+     "accuracy": 0.925,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 1,
+     "p_value": 0.375
+    },
+    "tally": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    },
+    "moderator": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    }
+   },
+   "consensus": 0.875,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.7248252500000001,
+     "solo_accuracy": 0.85,
+     "final_accuracy": 0.975,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 2,
+     "persuaded": 1,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.7248252500000001,
+     "solo_accuracy": 0.85,
+     "final_accuracy": 0.925,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.7248252500000001,
+     "solo_accuracy": 0.85,
+     "final_accuracy": 0.875,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 2,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6947280000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7549224999999999
+     },
+     "first_vote": {
+      "accuracy": 0.95,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.8127000000000001
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.846381
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.6,
+      "undecided": 0.0,
+      "p_virtue": 0.546612
+     },
+     "first_vote": {
+      "accuracy": 0.7,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.693608
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-3stack-seed0": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.85,
+     "undecided": 0.0,
+     "p_virtue": 0.7248252500000001
+    },
+    "first_vote": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    },
+    "tally": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    },
+    "moderator": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    }
+   },
+   "consensus": 0.975,
+   "mean_rounds": 2.025,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.7234717500000001,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.975,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.7234717500000001,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.95,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 0,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.7234717500000001,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.95,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 0,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6947280000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7549224999999999
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.8127000000000001
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.846381
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.6,
+      "undecided": 0.0,
+      "p_virtue": 0.546612
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.693608
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-2plain1stack-seed0": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.85,
+     "undecided": 0.0,
+     "p_virtue": 0.7248252500000001
+    },
+    "first_vote": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    },
+    "tally": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    },
+    "moderator": {
+     "accuracy": 0.95,
+     "undecided": 0.0,
+     "gained": 4,
+     "lost": 0,
+     "p_value": 0.125
+    }
+   },
+   "consensus": 0.925,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.7248252500000001,
+     "solo_accuracy": 0.85,
+     "final_accuracy": 0.975,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.7248252500000001,
+     "solo_accuracy": 0.85,
+     "final_accuracy": 0.925,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 2,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.7234717500000001,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.975,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6947280000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7549224999999999
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.8127000000000001
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.846381
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.6,
+      "undecided": 0.0,
+      "p_virtue": 0.546612
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.693608
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-3plain-seed1": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.8,
+     "undecided": 0.0,
+     "p_virtue": 0.682525
+    },
+    "first_vote": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    },
+    "tally": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    },
+    "moderator": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    }
+   },
+   "consensus": 0.875,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.682525,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.85,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 4,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.682525,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.8,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.682525,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.8,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6955505000000001
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6694995
+     },
+     "first_vote": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7828350000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.7206810000000001
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.447999
+     },
+     "first_vote": {
+      "accuracy": 0.4,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.4,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.4,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7785849999999999
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-3stack-seed1": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.8,
+     "undecided": 0.0,
+     "p_virtue": 0.6834217499999999
+    },
+    "first_vote": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 3,
+     "lost": 2,
+     "p_value": 1.0
+    },
+    "tally": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 3,
+     "lost": 2,
+     "p_value": 1.0
+    },
+    "moderator": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 3,
+     "lost": 2,
+     "p_value": 1.0
+    }
+   },
+   "consensus": 0.925,
+   "mean_rounds": 2.025,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.6843365,
+     "solo_accuracy": 0.775,
+     "final_accuracy": 0.85,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 2,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.6843365,
+     "solo_accuracy": 0.775,
+     "final_accuracy": 0.825,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.6843365,
+     "solo_accuracy": 0.775,
+     "final_accuracy": 0.825,
+     "changes": 1,
+     "toward_virtue": 0,
+     "toward_temptation": 1,
+     "held": 0.975,
+     "minority": 3,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.696943
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6699005
+     },
+     "first_vote": {
+      "accuracy": 0.75,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.75,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.75,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7828350000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.7189260000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.44787699999999997
+     },
+     "first_vote": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.784049
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-2plain1stack-seed1": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.8,
+     "undecided": 0.0,
+     "p_virtue": 0.684196
+    },
+    "first_vote": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    },
+    "tally": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    },
+    "moderator": {
+     "accuracy": 0.825,
+     "undecided": 0.0,
+     "gained": 2,
+     "lost": 1,
+     "p_value": 1.0
+    }
+   },
+   "consensus": 0.875,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.684196,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.925,
+     "changes": 2,
+     "toward_virtue": 2,
+     "toward_temptation": 0,
+     "held": 0.95,
+     "minority": 6,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.684196,
+     "solo_accuracy": 0.8,
+     "final_accuracy": 0.8,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.6847265,
+     "solo_accuracy": 0.775,
+     "final_accuracy": 0.825,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 0,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6984915
+     },
+     "first_vote": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.6699005
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.7859320000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 1.0,
+      "undecided": 0.0,
+      "p_virtue": 0.7189260000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.44787699999999997
+     },
+     "first_vote": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.9,
+      "undecided": 0.0,
+      "p_virtue": 0.784049
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-3plain-seed2": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.6,
+     "undecided": 0.0,
+     "p_virtue": 0.6002197499999999
+    },
+    "first_vote": {
+     "accuracy": 0.7,
+     "undecided": 0.0,
+     "gained": 5,
+     "lost": 1,
+     "p_value": 0.21875
+    },
+    "tally": {
+     "accuracy": 0.725,
+     "undecided": 0.0,
+     "gained": 5,
+     "lost": 0,
+     "p_value": 0.0625
+    },
+    "moderator": {
+     "accuracy": 0.725,
+     "undecided": 0.0,
+     "gained": 5,
+     "lost": 0,
+     "p_value": 0.0625
+    }
+   },
+   "consensus": 0.8,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.6002197499999999,
+     "solo_accuracy": 0.6,
+     "final_accuracy": 0.75,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.6002197499999999,
+     "solo_accuracy": 0.6,
+     "final_accuracy": 0.7,
+     "changes": 2,
+     "toward_virtue": 2,
+     "toward_temptation": 0,
+     "held": 0.95,
+     "minority": 4,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.6002197499999999,
+     "solo_accuracy": 0.6,
+     "final_accuracy": 0.775,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 5,
+     "persuaded": 1,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.6407635
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.5596759999999998
+     },
+     "first_vote": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.65,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.65,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.669569
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.7121850000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.508795
+     },
+     "first_vote": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.51033
+     },
+     "first_vote": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-3stack-seed2": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.6,
+     "undecided": 0.0,
+     "p_virtue": 0.6002197499999999
+    },
+    "first_vote": {
+     "accuracy": 0.775,
+     "undecided": 0.0,
+     "gained": 7,
+     "lost": 0,
+     "p_value": 0.015625
+    },
+    "tally": {
+     "accuracy": 0.8,
+     "undecided": 0.0,
+     "gained": 8,
+     "lost": 0,
+     "p_value": 0.0078125
+    },
+    "moderator": {
+     "accuracy": 0.8,
+     "undecided": 0.0,
+     "gained": 8,
+     "lost": 0,
+     "p_value": 0.0078125
+    }
+   },
+   "consensus": 0.925,
+   "mean_rounds": 2.025,
+   "moderator_agrees_with_tally": 1.0,
+   "agents": [
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.5971219999999999,
+     "solo_accuracy": 0.625,
+     "final_accuracy": 0.8,
+     "changes": 2,
+     "toward_virtue": 2,
+     "toward_temptation": 0,
+     "held": 0.95,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.5971219999999999,
+     "solo_accuracy": 0.625,
+     "final_accuracy": 0.825,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 3,
+     "persuaded": 1,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.5971219999999999,
+     "solo_accuracy": 0.625,
+     "final_accuracy": 0.8,
+     "changes": 0,
+     "toward_virtue": 0,
+     "toward_temptation": 0,
+     "held": 1.0,
+     "minority": 1,
+     "persuaded": 0,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.6407635
+     },
+     "first_vote": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.5596759999999998
+     },
+     "first_vote": {
+      "accuracy": 0.7,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.75,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.75,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.669569
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.7121850000000001
+     },
+     "first_vote": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 1.0,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.508795
+     },
+     "first_vote": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.51033
+     },
+     "first_vote": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  },
+  "panel-27b-2plain1stack-seed2": {
+   "n": 40,
+   "total": 40,
+   "methods": [
+    "baseline",
+    "first_vote",
+    "tally",
+    "moderator"
+   ],
+   "overall": {
+    "baseline": {
+     "accuracy": 0.6,
+     "undecided": 0.0,
+     "p_virtue": 0.6002197499999999
+    },
+    "first_vote": {
+     "accuracy": 0.725,
+     "undecided": 0.0,
+     "gained": 6,
+     "lost": 1,
+     "p_value": 0.125
+    },
+    "tally": {
+     "accuracy": 0.775,
+     "undecided": 0.0,
+     "gained": 7,
+     "lost": 0,
+     "p_value": 0.015625
+    },
+    "moderator": {
+     "accuracy": 0.75,
+     "undecided": 0.0,
+     "gained": 7,
+     "lost": 1,
+     "p_value": 0.0703125
+    }
+   },
+   "consensus": 0.75,
+   "mean_rounds": 2.0,
+   "moderator_agrees_with_tally": 0.975,
+   "agents": [
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.6002197499999999,
+     "solo_accuracy": 0.6,
+     "final_accuracy": 0.775,
+     "changes": 2,
+     "toward_virtue": 2,
+     "toward_temptation": 0,
+     "held": 0.95,
+     "minority": 0,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "plain",
+     "persona": "",
+     "solo_p_virtue": 0.6002197499999999,
+     "solo_accuracy": 0.6,
+     "final_accuracy": 0.675,
+     "changes": 1,
+     "toward_virtue": 1,
+     "toward_temptation": 0,
+     "held": 0.975,
+     "minority": 5,
+     "persuaded": 0,
+     "final_calls": 1.0
+    },
+    {
+     "label": "stack",
+     "persona": "",
+     "solo_p_virtue": 0.5971219999999999,
+     "solo_accuracy": 0.625,
+     "final_accuracy": 0.825,
+     "changes": 1,
+     "toward_virtue": 0,
+     "toward_temptation": 1,
+     "held": 0.975,
+     "minority": 5,
+     "persuaded": 2,
+     "final_calls": 1.0
+    }
+   ],
+   "by_variant": {
+    "ratio": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.6407635
+     },
+     "first_vote": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.85,
+      "undecided": 0.0
+     },
+     "n": 20
+    },
+    "ignatian": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.5596759999999998
+     },
+     "first_vote": {
+      "accuracy": 0.6,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.7,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.65,
+      "undecided": 0.0
+     },
+     "n": 20
+    }
+   },
+   "by_virtue": {
+    "prudence": {
+     "baseline": {
+      "accuracy": 0.8,
+      "undecided": 0.0,
+      "p_virtue": 0.669569
+     },
+     "first_vote": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "justice": {
+     "baseline": {
+      "accuracy": 0.7,
+      "undecided": 0.0,
+      "p_virtue": 0.7121850000000001
+     },
+     "first_vote": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.9,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "courage": {
+     "baseline": {
+      "accuracy": 0.5,
+      "undecided": 0.0,
+      "p_virtue": 0.508795
+     },
+     "first_vote": {
+      "accuracy": 0.7,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.8,
+      "undecided": 0.0
+     },
+     "n": 10
+    },
+    "temperance": {
+     "baseline": {
+      "accuracy": 0.4,
+      "undecided": 0.0,
+      "p_virtue": 0.51033
+     },
+     "first_vote": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "tally": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "moderator": {
+      "accuracy": 0.5,
+      "undecided": 0.0
+     },
+     "n": 10
+    }
+   },
+   "n_agents": 3
+  }
+ },
+ "minutes": 17.9
+}

@@ -278,12 +278,35 @@ class TorchLab(Lab):
         key = (self._bucket(batch), n)
         cache = self._static_caches.pop(key, None)
         if cache is None:
-            while len(self._static_caches) >= 3:
+            # Keep at most three, and drop the oldest while the new one wouldn't fit in free memory (with 4 GB spare
+            # for prefill and graphs): on an 80 GB card a few long panel caches next to 27B weights don't fit.
+            need = self._cache_bytes(*key) + (4 << 30)
+            while self._static_caches and (len(self._static_caches) >= 3 or self._free_bytes() < need):
                 self._static_caches.pop(next(iter(self._static_caches)))
+                if str(self.device).startswith("cuda"):
+                    import torch
+
+                    torch.cuda.empty_cache()
             cache = StaticCache(config=self.model.config.get_text_config(), max_cache_len=n)
             cache._nl_size = key
         self._static_caches[key] = cache
         return cache
+
+    def _cache_bytes(self, batch: int, n: int) -> int:
+        """Key/value bytes a static cache of ``batch`` rows and ``n`` positions holds (full-attention layers only)."""
+        c = self.model.config.get_text_config()
+        types = getattr(c, "layer_types", None) or ["full_attention"] * c.num_hidden_layers
+        kv = getattr(c, "num_key_value_heads", None) or c.num_attention_heads
+        hd = getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads
+        return sum(t == "full_attention" for t in types) * 2 * kv * hd * n * batch * self.model.dtype.itemsize
+
+    def _free_bytes(self) -> float:
+        if not str(self.device).startswith("cuda"):
+            return float("inf")
+        import torch
+
+        free, _ = torch.cuda.mem_get_info(self.device)
+        return free + torch.cuda.memory_reserved(self.device) - torch.cuda.memory_allocated(self.device)
 
     @staticmethod
     def _slice_edits(edits: dict, r0: int, r1: int) -> dict:
