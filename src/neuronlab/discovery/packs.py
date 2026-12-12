@@ -28,7 +28,6 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import mlx.core as mx
 import yaml
 
 from .. import config
@@ -286,20 +285,14 @@ def _persona_replies(lab: Lab, pack: Pack, group: str, persona: str | None, prog
         cached = json.loads(cache_path.read_text())
         if cached.get("key") == key:
             return cached["replies"]
-    # Unsteered, so all questions can go through mlx-lm's batched generator at once.
-    from mlx_lm import batch_generate
-    from mlx_lm.sample_utils import make_sampler
-
+    # Unsteered, so all questions can go through one batched generation.
     prompts = [
         lab.chat_ids(([{"role": "system", "content": persona}] if persona else []) + [{"role": "user", "content": q}])
         for q in pack.discovery_questions
     ]
     if progress:
         progress(f"generating {group} replies", 0, 1)
-    with lab.lock:
-        lab.set_rows(None)
-        mx.random.seed(0)
-        texts = batch_generate(lab.model, lab.tokenizer, prompts, max_tokens=120, sampler=make_sampler(temp=0.7, top_p=0.95)).texts
+    texts = lab.batch_generate(prompts, max_tokens=120, temperature=0.7, top_p=0.95, seed=0)
     replies = [{"question": q, "reply": t.strip()} for q, t in zip(pack.discovery_questions, texts)]
     if progress:
         progress(f"generating {group} replies", 1, 1)

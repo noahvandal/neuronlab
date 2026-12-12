@@ -17,9 +17,7 @@ Modes:
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Literal
-
-import mlx.core as mx
+from typing import Any, Literal
 
 Mode = Literal["add", "clamp", "scale", "zero"]
 Units = Literal["normalized", "raw"]
@@ -64,17 +62,25 @@ class Intervention:
 
 @dataclass
 class LayerEdit:
-    """Dense per-row edit for one layer: a <- where(clamp_mask, clamp_val, a * mul + add)."""
+    """Dense per-row edit for one layer: a <- where(clamp_mask, clamp_val, a * mul + add).
 
-    add: mx.array  # [B, 1, I]
-    mul: mx.array  # [B, 1, I]
-    clamp_mask: mx.array | None  # [B, 1, I] bool
-    clamp_val: mx.array | None  # [B, 1, I]
+    Arrays are the backend's (MLX or torch); they are cast to the activations' dtype on first use."""
 
-    def apply(self, a: mx.array) -> mx.array:
-        out = a * self.mul.astype(a.dtype) + self.add.astype(a.dtype)
+    add: Any  # [B, 1, I]
+    mul: Any  # [B, 1, I]
+    clamp_mask: Any | None  # [B, 1, I] bool
+    clamp_val: Any | None  # [B, 1, I]
+    ops: Any = None
+
+    def apply(self, a):
+        if self.add.dtype != a.dtype:
+            cast = self.ops.like
+            self.add, self.mul = cast(self.add, a), cast(self.mul, a)
+            if self.clamp_val is not None:
+                self.clamp_val = cast(self.clamp_val, a)
+        out = a * self.mul + self.add
         if self.clamp_mask is not None:
-            out = mx.where(self.clamp_mask, self.clamp_val.astype(a.dtype), out)
+            out = self.ops.where(self.clamp_mask, self.clamp_val, out)
         return out
 
 
@@ -87,14 +93,20 @@ def compile_rows(
     phase: Phase,
     d_mlp: int,
     raw_delta,
+    ops=None,
 ) -> dict[int, LayerEdit]:
     """Turn one intervention list per batch row into dense LayerEdits for ``phase``.
 
     ``raw_delta(iv)`` converts an ``add`` intervention into activation units.
     Rows with no interventions are left untouched, so a baseline and a steered
-    model can share one batch.
+    model can share one batch. ``ops`` is the backend's (engine.ops).
     """
     import numpy as np
+
+    if ops is None:
+        from .ops import MLXOps
+
+        ops = MLXOps()
 
     batch = len(rows)
     per_layer: dict[int, list[tuple[int, Intervention]]] = {}
@@ -124,9 +136,10 @@ def compile_rows(
                 cval[b, 0, iv.neuron] = iv.dose
         has_clamp = bool(cmask.any())
         edits[layer] = LayerEdit(
-            add=mx.array(add),
-            mul=mx.array(mul),
-            clamp_mask=mx.array(cmask) if has_clamp else None,
-            clamp_val=mx.array(cval) if has_clamp else None,
+            add=ops.tensor(add, "float32"),
+            mul=ops.tensor(mul, "float32"),
+            clamp_mask=ops.tensor(cmask, "bool") if has_clamp else None,
+            clamp_val=ops.tensor(cval, "float32") if has_clamp else None,
+            ops=ops,
         )
     return edits

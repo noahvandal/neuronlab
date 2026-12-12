@@ -7,20 +7,25 @@ import os
 import threading
 from pathlib import Path
 
-import mlx.core as mx
-import mlx.nn as nn
+try:
+    import mlx.core as mx
+    import mlx.nn as nn
+except ImportError:  # the torch backend on Linux has no MLX (engine.torch_lab overrides every MLX path)
+    mx = nn = None
 import numpy as np
 
 from .. import config
 from .interventions import Intervention, Phase, compile_rows
+from .ops import MLXOps
 from .taps import Collector, TapState, install
 
 
 class ResidNormCollector:
     """Records ||resid leaving layer L|| for every token (calibration)."""
 
-    def __init__(self, n_layers: int):
+    def __init__(self, n_layers: int, ops=None):
         self.n_layers = n_layers
+        self.ops = ops or MLXOps()
         self.norms: dict[int, list[np.ndarray]] = {i: [] for i in range(n_layers)}
 
     def wants_act(self, layer: int) -> bool:
@@ -32,16 +37,21 @@ class ResidNormCollector:
     def on_act(self, layer: int, a: mx.array) -> None:
         pass
 
-    def on_resid(self, layer: int, r: mx.array) -> None:
-        n = mx.linalg.norm(r.astype(mx.float32), axis=-1)  # [B, T]
-        self.norms[layer].append(np.array(n).reshape(-1))
+    def on_resid(self, layer: int, r) -> None:
+        ops = self.ops
+        n = ops.norm(ops.f32(r), axis=-1)  # [B, T]
+        self.norms[layer].append(ops.numpy(n).reshape(-1))
 
 
 class Lab:
     """Owns the model, its taps, calibration and weight statistics.
 
-    MLX is not thread-safe, so every model call goes through ``lock``.
+    MLX is not thread-safe, so every model call goes through ``lock``. This is the MLX backend (Apple silicon, or
+    NVIDIA through MLX's CUDA build); engine.torch_lab.TorchLab is the PyTorch one. Code outside the engine uses
+    ``lab.ops`` for array work, so it runs on either.
     """
+
+    backend = "mlx"
 
     def __init__(self, model_id: str = config.DEFAULT_MODEL):
         self.model_id = model_id
@@ -51,6 +61,7 @@ class Lab:
         self.state = TapState()
         self._colnorms: np.ndarray | None = None
         self._resid_median: np.ndarray | None = None
+        self.ops = MLXOps()
 
     # ------------------------------------------------------------------ loading
     def load(self) -> Lab:
@@ -58,7 +69,10 @@ class Lab:
 
         with self.lock:
             if self.model is None:
+                from .cuda_kernels import install as install_cuda_kernels
+
                 mx.set_cache_limit(int(config.CACHE_LIMIT_GB * 2**30))
+                install_cuda_kernels()  # no-op on Apple silicon
                 self.model, self.tokenizer = load(self.model_id)
                 install(self.layers, self.state)
                 self._shape = tuple(self.down_matrix(0).shape)
@@ -92,6 +106,8 @@ class Lab:
         """
         if not hasattr(self, "_base_model"):
             self._base_model = self.model_id
+            if (config.BUILTIN_NORMS_DIR / (self.model_id.replace("/", "__") + ".json")).exists():
+                return self._base_model  # an upstream checkpoint itself (e.g. Qwen/Qwen3.5-4B on the torch backend)
             try:
                 from huggingface_hub import snapshot_download
 
@@ -228,16 +244,17 @@ class Lab:
             elif path.exists():
                 self._resid_median = np.array(json.loads(path.read_text())["resid_median"])
             else:
-                self.calibrate()
+                self.calibrate()  # writes calibration.json, then resolves again below
+                return self.resid_median
         return self._resid_median
 
     def calibrate(self, text: str | None = None) -> dict:
         if text is None:
             text = (config.BUILTIN_CORPORA_DIR / "calibration.txt").read_text()
         ids = self.tokenizer.encode(text)
-        col = ResidNormCollector(self.n_layers)
+        col = ResidNormCollector(self.n_layers, self.ops)
         with self.lock:
-            self.forward(mx.array([ids]), collector=col)
+            self.forward(self.ops.tensor([ids]), collector=col)
         medians = [float(np.median(np.concatenate(col.norms[i])[1:])) for i in range(self.n_layers)]
         result = {"resid_median": medians, "n_tokens": len(ids), "model": self.run_meta()}
         self.artifact("calibration.json").write_text(json.dumps(result, indent=2))
@@ -256,7 +273,7 @@ class Lab:
         if not rows or not any(rows):
             self.state.edits = {}
             return
-        self.state.edits = compile_rows(rows, phase, self.d_mlp, self.raw_delta)
+        self.state.edits = compile_rows(rows, phase, self.d_mlp, self.raw_delta, self.ops)
 
     def forward(
         self,
@@ -298,6 +315,47 @@ class Lab:
 
         return make_prompt_cache(self.model)
 
+    def prefix_cache(self, ids: list[int], rows: list[list[Intervention]]):
+        """The cache after reading ``ids`` once with ``rows`` (one row) of steering, or None if this model's cache
+        can't be copied across a batch."""
+        from mlx_lm.models.cache import ArraysCache, KVCache
+
+        cache = self.make_cache()
+        if not all(type(c) in (KVCache, ArraysCache) for c in cache):
+            return None
+        with self.lock:
+            try:
+                self.set_rows(rows)
+                self.forward(mx.array([ids]), cache=cache)
+            finally:
+                self.set_rows(None)
+        return cache
+
+    def replicate_cache(self, prefix, b: int):
+        """A fresh cache holding ``prefix`` (from prefix_cache) for each of ``b`` rows."""
+        from mlx_lm.models.cache import KVCache
+
+        out = self.make_cache()
+        for dst, src in zip(out, prefix):
+            if isinstance(src, KVCache):
+                dst.keys = mx.repeat(src.keys[..., : src.offset, :], b, axis=0)
+                dst.values = mx.repeat(src.values[..., : src.offset, :], b, axis=0)
+                dst.offset = src.offset
+            else:
+                dst.cache = [None if x is None else mx.repeat(x, b, axis=0) for x in src.cache]
+        return out
+
+    def batch_generate(self, prompts: list[list[int]], max_tokens: int, temperature: float, top_p: float, seed: int = 0) -> list[str]:
+        """Unsteered replies to prompts of any lengths, in one batch."""
+        from mlx_lm import batch_generate
+        from mlx_lm.sample_utils import make_sampler
+
+        with self.lock:
+            self.set_rows(None)
+            mx.random.seed(seed)
+            return batch_generate(self.model, self.tokenizer, prompts, max_tokens=max_tokens,
+                                  sampler=make_sampler(temp=temperature, top_p=top_p)).texts
+
     # ---------------------------------------------------------------- text I/O
     def chat_ids(
         self, messages: list[dict], add_generation_prompt: bool = True, thinking: bool = False, tools: list[dict] | None = None
@@ -311,6 +369,8 @@ class Lab:
             out = self.tokenizer.apply_chat_template(messages, add_generation_prompt=add_generation_prompt, **extra)
         if isinstance(out, str):
             out = self.tokenizer.encode(out, add_special_tokens=False)
+        elif hasattr(out, "keys") and "input_ids" in out:  # transformers 5 may return a BatchEncoding
+            out = out["input_ids"]
         return list(out)
 
     def logit_lens(self, vec: np.ndarray, k: int = 12) -> dict:
@@ -333,3 +393,16 @@ class Lab:
             "promote": [(dec([int(i)]), float(logits[i])) for i in order[::-1][:k]],
             "suppress": [(dec([int(i)]), float(logits[i])) for i in order[:k]],
         }
+
+
+def make_lab(model_id: str | None = None, backend: str | None = None) -> Lab:
+    """A Lab on the chosen backend: "mlx" (default) or "torch" (PyTorch on CUDA). Set NEURONLAB_BACKEND to choose."""
+    backend = backend or config.BACKEND
+    model_id = model_id or config.preferred_model()
+    if backend == "torch":
+        from .torch_lab import TorchLab
+
+        return TorchLab(model_id)
+    if backend != "mlx":
+        raise ValueError(f"unknown backend {backend!r}; expected mlx or torch")
+    return Lab(model_id)

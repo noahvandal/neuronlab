@@ -14,9 +14,9 @@ app = typer.Typer(help="neuronlab: find, steer and combine MLP neurons in local 
 
 
 def _lab(model: str | None):
-    from .engine import Lab
+    from .engine import make_lab
 
-    return Lab(model or config.preferred_model()).load()
+    return make_lab(model).load()
 
 
 def _progress(stage: str, done: int, total: int) -> None:
@@ -27,7 +27,7 @@ def _progress(stage: str, done: int, total: int) -> None:
 
 
 @app.command()
-def info(model: str = typer.Option(None, help="MLX model id or path")):
+def info(model: str = typer.Option(None, help="Model id or path (an MLX checkpoint, or an upstream one with NEURONLAB_BACKEND=torch)")):
     """Show model shape and calibration."""
     lab = _lab(model)
     print(json.dumps(lab.info(), indent=2))

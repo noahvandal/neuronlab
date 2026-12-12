@@ -14,62 +14,66 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Protocol
 
-import mlx.core as mx
-import mlx.nn as nn
-
 from .interventions import LayerEdit
+
+try:
+    import mlx.nn as nn
+except ImportError:  # the torch backend on Linux has no MLX; it has its own taps (engine.torch_lab)
+    nn = None
 
 
 class Collector(Protocol):
     def wants_act(self, layer: int) -> bool: ...
     def wants_resid(self, layer: int) -> bool: ...
-    def on_act(self, layer: int, a: mx.array) -> None: ...
-    def on_resid(self, layer: int, r: mx.array) -> None: ...
+    def on_act(self, layer: int, a) -> None: ...
+    def on_resid(self, layer: int, r) -> None: ...
 
 
 @dataclass
 class TapState:
     edits: dict[int, LayerEdit] = field(default_factory=dict)
     collector: Collector | None = None
-    resid_in: dict[int, mx.array] = field(default_factory=dict)
+    resid_in: dict = field(default_factory=dict)
 
 
-class ResidTap(nn.Module):
-    def __init__(self, inner: nn.Module, layer: int, state: TapState):
-        super().__init__()
-        self.inner = inner
-        self._layer = layer
-        self._state = state
+if nn is not None:
 
-    def __call__(self, x: mx.array) -> mx.array:
-        st = self._state
-        if st.collector is not None and st.collector.wants_resid(self._layer):
-            st.resid_in[self._layer] = x
-        return self.inner(x)
+    class ResidTap(nn.Module):
+        def __init__(self, inner: nn.Module, layer: int, state: TapState):
+            super().__init__()
+            self.inner = inner
+            self._layer = layer
+            self._state = state
+
+        def __call__(self, x):
+            st = self._state
+            if st.collector is not None and st.collector.wants_resid(self._layer):
+                st.resid_in[self._layer] = x
+            return self.inner(x)
 
 
-class NeuronTap(nn.Module):
-    def __init__(self, inner: nn.Module, layer: int, state: TapState):
-        super().__init__()
-        self.inner = inner
-        self._layer = layer
-        self._state = state
+    class NeuronTap(nn.Module):
+        def __init__(self, inner: nn.Module, layer: int, state: TapState):
+            super().__init__()
+            self.inner = inner
+            self._layer = layer
+            self._state = state
 
-    def __call__(self, a: mx.array) -> mx.array:
-        st = self._state
-        layer = self._layer
-        col = st.collector
-        edit = st.edits.get(layer)
-        if edit is not None:
-            a = edit.apply(a)
-        # Collect after the edit, so recordings show what the model actually used.
-        if col is not None and col.wants_act(layer):
-            col.on_act(layer, a)
-        out = self.inner(a)
-        if col is not None and col.wants_resid(layer):
-            h = st.resid_in.pop(layer)
-            col.on_resid(layer, h + out)
-        return out
+        def __call__(self, a):
+            st = self._state
+            layer = self._layer
+            col = st.collector
+            edit = st.edits.get(layer)
+            if edit is not None:
+                a = edit.apply(a)
+            # Collect after the edit, so recordings show what the model actually used.
+            if col is not None and col.wants_act(layer):
+                col.on_act(layer, a)
+            out = self.inner(a)
+            if col is not None and col.wants_resid(layer):
+                h = st.resid_in.pop(layer)
+                col.on_resid(layer, h + out)
+            return out
 
 
 def install(layers: list[nn.Module], state: TapState) -> None:

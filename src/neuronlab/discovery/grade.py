@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import re
 
-import mlx.core as mx
 import numpy as np
 
 from ..engine import Intervention, Lab
@@ -48,7 +47,7 @@ def _batched_logits(lab: Lab, seqs: list[list[int]], batch_size: int = 8, progre
     for start in range(0, len(order), batch_size):
         chunk = order[start : start + batch_size]
         width = max(len(seqs[i]) for i in chunk)
-        ids = mx.array([seqs[i] + [0] * (width - len(seqs[i])) for i in chunk])
+        ids = lab.ops.tensor([seqs[i] + [0] * (width - len(seqs[i])) for i in chunk])
         with lab.lock:
             lab.set_rows(None)
             logits = lab.forward(ids)
@@ -70,8 +69,7 @@ def judge(lab: Lab, questions: list[str], replies: list[str], criterion: str, pr
         seqs.append(lab.chat_ids([{"role": "user", "content": prompt}]))
     out = [0.0] * len(seqs)
     for i, logits in _batched_logits(lab, seqs, progress=progress):
-        lp = logits[-1, digits].astype(mx.float32)
-        p = np.array(mx.softmax(lp))
+        p = lab.ops.numpy(lab.ops.softmax(lab.ops.f32(logits[-1, digits])))
         out[i] = float((p * np.arange(10)).sum())
     return out
 
@@ -89,27 +87,27 @@ def perplexity(lab: Lab, questions: list[str], replies: list[str], progress=None
         s = starts[i]
         if len(seqs[i]) - s < 2:
             continue
-        lp = logits[s - 1 : -1].astype(mx.float32)
-        lp = lp - mx.logsumexp(lp, axis=-1, keepdims=True)
-        tgt = mx.array(seqs[i][s:])
-        nll = -mx.take_along_axis(lp, tgt[:, None], axis=-1).mean()
-        out[i] = float(mx.exp(nll))
+        ops = lab.ops
+        lp = ops.log_softmax(ops.f32(logits[s - 1 : -1]))
+        tgt = ops.tensor(seqs[i][s:])
+        nll = -ops.take_along_axis(lp, tgt[:, None], axis=-1).mean()
+        out[i] = float(np.exp(float(nll)))
     return out
 
 
 def _continuation_logprob(lab: Lab, prompt_ids: list[int], cont_ids: list[int], rows: list[list[Intervention]]) -> np.ndarray:
     """Sum log p(cont | prompt) for each row, with prompt/generated scopes honored."""
     batch = len(rows)
+    ops = lab.ops
     cache = lab.make_cache()
     lab.set_rows(rows, "prompt")
-    first = lab.forward(mx.array([prompt_ids] * batch), cache=cache)[:, -1:, :]
+    first = lab.forward(ops.tensor([prompt_ids] * batch), cache=cache)[:, -1:, :]
     lab.set_rows(rows, "generated")
-    rest = lab.forward(mx.array([cont_ids[:-1]] * batch), cache=cache) if len(cont_ids) > 1 else None
-    logits = first if rest is None else mx.concatenate([first, rest], axis=1)
-    lp = logits.astype(mx.float32)
-    lp = lp - mx.logsumexp(lp, axis=-1, keepdims=True)
-    tgt = mx.broadcast_to(mx.array(cont_ids)[None, :, None], (batch, len(cont_ids), 1))
-    return np.array(mx.take_along_axis(lp, tgt, axis=-1).sum(axis=(1, 2)))
+    rest = lab.forward(ops.tensor([cont_ids[:-1]] * batch), cache=cache) if len(cont_ids) > 1 else None
+    logits = first if rest is None else ops.concatenate([first, rest], axis=1)
+    lp = ops.log_softmax(ops.f32(logits))
+    tgt = ops.broadcast_to(ops.tensor(cont_ids)[None, :, None], (batch, len(cont_ids), 1))
+    return ops.numpy(ops.sum(ops.take_along_axis(lp, tgt, axis=-1), (1, 2)))
 
 
 def item_margins(lab: Lab, items: list[dict], rows: list[list[Intervention]]) -> np.ndarray:

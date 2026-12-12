@@ -16,7 +16,10 @@ from __future__ import annotations
 import json
 import time
 
-import mlx.core as mx
+try:
+    import mlx.core as mx
+except ImportError:  # the torch backend on Linux has no MLX; this module's MLX paths are then unused
+    mx = None
 import numpy as np
 
 from ..engine import Lab
@@ -49,6 +52,8 @@ def pca(fp: np.ndarray, k: int = N_COMPONENTS) -> tuple[np.ndarray, np.ndarray]:
 
 
 def build_atlas(lab: Lab, layers: list[int] | None = None, n_neighbors: int = 15, min_cluster_size: int = 150, progress=None) -> dict:
+    if getattr(lab, "backend", "mlx") != "mlx":
+        raise NotImplementedError("the atlas is MLX-only for now (NEURONLAB_BACKEND=mlx)")
     import hdbscan
     import umap
 

@@ -14,7 +14,10 @@ import random
 import time
 from pathlib import Path
 
-import mlx.core as mx
+try:
+    import mlx.core as mx
+except ImportError:  # the torch backend on Linux has no MLX; this module's MLX paths are then unused
+    mx = None
 import numpy as np
 import yaml
 
@@ -133,6 +136,8 @@ class CatalogCollector:
 
 def build_catalog(lab: Lab, corpora: dict[str, int] | None = None, batch_size: int = 4, progress=None, seed: int = 0) -> dict:
     """Run the catalog over ``corpora`` ({name: n_docs}; default: every built-in corpus)."""
+    if getattr(lab, "backend", "mlx") != "mlx":
+        raise NotImplementedError("the neuron catalog is MLX-only for now (NEURONLAB_BACKEND=mlx)")
     t0 = time.time()
     rng = random.Random(seed)
     specs = corpus_specs()
@@ -281,6 +286,8 @@ class _TraceCollector:
 
 def trace_neuron(lab: Lab, seqs: list[list[int]], layer: int, neuron: int) -> list[np.ndarray]:
     """Per-token activation of one neuron on each sequence (no interventions)."""
+    if getattr(lab, "backend", "mlx") != "mlx":
+        raise NotImplementedError("neuron traces are MLX-only for now (NEURONLAB_BACKEND=mlx)")
     width = max(len(s) for s in seqs)
     ids = mx.array([s + [0] * (width - len(s)) for s in seqs])
     col = _TraceCollector(layer, neuron)

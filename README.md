@@ -1,6 +1,6 @@
 # neuronlab
 
-Find, steer and combine individual MLP neurons in local language models, on a Mac.
+Find, steer and combine individual MLP neurons in local language models, on a Mac (MLX) or an NVIDIA GPU (PyTorch or MLX).
 
 neuronlab loads one model with [MLX](https://github.com/ml-explore/mlx), puts a tap on every layer's `down_proj`, and lets you read and edit any of its neurons while it generates. The desktop app is a bench for that work: run steered and unsteered models side by side, screen all ~300K neurons for a concept, sweep and grade the candidates, browse a map of every neuron, and save what works as a shareable YAML recipe.
 
@@ -18,7 +18,7 @@ npm --prefix app install                  # desktop app
 npm --prefix app run dev                  # opens the app; it starts the server for you
 ```
 
-The default model is `mlx-community/Qwen3.5-4B-MLX-8bit` (about 4.5 GB, downloaded on first run). Set `NEURONLAB_MODEL` to use another dense MLX model.
+The default model is `mlx-community/Qwen3.5-4B-MLX-8bit` (about 4.5 GB, downloaded on first run). The app also offers Qwen3.5-9B and Qwen3.8-27B; set `NEURONLAB_MODEL` to use any other dense Qwen3.5-family MLX checkpoint.
 
 Everything is scriptable from the CLI too:
 
@@ -81,6 +81,26 @@ Built-ins: lyra's evil Qwen (and its L14-only half), occcat's stronger hostile n
    - `lexicon`: concept words per 100 words.
 4. **Validate** a winner on 16 held-out prompts, then save it as a recipe.
 
+## Larger models on a cloud GPU
+
+Models too big for a Mac (such as Qwen3.8-27B: 64 layers × 17,408 neurons) run on an NVIDIA GPU through [Modal](https://modal.com). There are two backends, with the same taps, doses and tools:
+
+- **torch** (`NEURONLAB_BACKEND=torch`, the `torch` extra): PyTorch and transformers on CUDA, loading upstream checkpoints (`Qwen/Qwen3.8-27B`, `Qwen/Qwen3.8-27B-FP8`). See `engine/torch_lab.py`.
+- **mlx**: the Mac code itself through MLX's CUDA build (the `cuda` extra), plus a CUDA port of the one Metal-only kernel the Qwen3.5 family needs (`engine/cuda_kernels.py`). Loads `mlx-community` checkpoints.
+
+On Qwen3.5-4B the two agree: identical doses, steering shifts within bf16 noise, and the same greedy text with and without stack4 (`compare` below). The catalog, atlas and token traces are MLX-only for now. Each command starts a GPU container, runs, and stops; weights and results stay on a Modal volume.
+
+```bash
+uv run --with modal modal setup                                                       # once: sign in to Modal
+uv run --with modal modal run cloud/modal_app.py::check --backend torch               # load Qwen3.8-27B, time it
+uv run --with modal modal run cloud/modal_app.py::compare                             # torch vs MLX on Qwen3.5-4B
+uv run --with modal modal run cloud/modal_app.py::cli --args "screen virtue"          # any neuronlab command
+uv run --with modal modal run cloud/modal_app.py::jobs --file jobs.json --packs <dir> # bench/sweep/discussion jobs
+NEURONLAB_BACKEND=torch uv run --with modal modal serve cloud/modal_app.py            # the app's API on a GPU
+```
+
+Every command takes `--backend` (torch by default) and `--model`; the GPU is an H100 unless you set `NEURONLAB_GPU` (e.g. `A100-80GB`, `L40S`, `B200`). Point the desktop app at a served GPU with `NEURONLAB_API=<url> npm --prefix app run dev`, and fetch results with `modal volume get neuronlab-home neuronlab/models/<model> ./results`. See [`cloud/modal_app.py`](cloud/modal_app.py) for details.
+
 ## The atlas
 
 The **catalog** reads about 1,300 documents (web text, stories, assistant chats, emotional sentences; add folders of `.txt` under `~/.neuronlab/corpora/`). For every neuron it keeps the top activating contexts and per-corpus mean activation, plus a fingerprint: its activation at about 2,600 random token positions.
@@ -91,12 +111,14 @@ The **atlas** z-scores fingerprints and projects them with PCA (via the small sa
 
 ```
 src/neuronlab/
-  engine/        Lab (model, taps, calibration), interventions, batched generation, Slots
+  engine/        Lab (model, taps, calibration), interventions, batched generation, Slots; torch_lab.py is the
+                 PyTorch backend, ops.py the array operations shared code uses on either
   discovery/     packs, screen, sweep, grade, catalog, atlas
   server/        FastAPI + WebSocket API the app talks to
   data/          built-in recipes, concept packs, corpora definitions
   recipes.py     YAML recipe store
   cli.py         `neuronlab` command
+cloud/           Modal app for running on NVIDIA GPUs
 app/             Electron + React + Vite desktop app
 ```
 

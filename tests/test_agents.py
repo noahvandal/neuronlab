@@ -6,6 +6,7 @@ import mlx.core as mx
 import pytest
 
 from neuronlab import agents, bench
+from neuronlab.engine.ops import MLXOps
 
 
 @pytest.fixture
@@ -27,6 +28,7 @@ class Tok:
 
 
 class FakeLab:
+    ops = MLXOps()
     """Encodes what the scripted panel needs into the prompt ids: [kind, round, virtue-letter marker]."""
 
     model_id = "fake"

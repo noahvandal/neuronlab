@@ -6,7 +6,10 @@ import asyncio
 import threading
 from dataclasses import asdict
 
-import mlx.core as mx
+try:
+    import mlx.core as mx
+except ImportError:  # the torch backend on Linux has no MLX; this module's MLX paths are then unused
+    mx = None
 import numpy as np
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,7 +23,7 @@ from ..discovery import catalog as cat
 from ..discovery import packs as pack_store
 from ..discovery import screen as scr
 from ..discovery import sweep as swp
-from ..engine import GenConfig, Intervention, Lab, stream_rows
+from ..engine import GenConfig, Intervention, Lab, make_lab, stream_rows
 from .jobs import JobRunner
 
 
@@ -66,7 +69,7 @@ class TraceIn(BaseModel):
 
 
 def create_app(model_id: str) -> FastAPI:
-    lab = Lab(model_id)
+    lab = make_lab(model_id)
     state = {"loading": True, "error": None, "switching_to": None}
     runner = JobRunner(times_path=config.home() / "job_times.json")
     catalog_cache: dict[str, cat.Catalog] = {}
@@ -227,7 +230,7 @@ def create_app(model_id: str) -> FastAPI:
         from huggingface_hub import try_to_load_from_cache
 
         out = []
-        for m in config.MODEL_CHOICES:
+        for m in config.model_choices():
             cached = try_to_load_from_cache(m["id"], "config.json")
             out.append({**m, "downloaded": isinstance(cached, str), "current": m["id"] == lab.model_id})
         return out
@@ -235,7 +238,7 @@ def create_app(model_id: str) -> FastAPI:
     @app.post("/api/model")
     def set_model(body: ModelIn):
         """Switch the loaded model. Refused while jobs are queued, running or paused (they belong to this model)."""
-        if body.model_id not in {m["id"] for m in config.MODEL_CHOICES}:
+        if body.model_id not in {m["id"] for m in config.model_choices()}:
             raise HTTPException(400, f"unknown model {body.model_id!r}")
         if state["loading"]:
             raise HTTPException(409, "a model is already loading")
@@ -522,6 +525,8 @@ def create_app(model_id: str) -> FastAPI:
     def trace(body: TraceIn):
         """Which neurons contribute most at each token (|a| x ||W_down col||), plus traces for watched neurons."""
         lab_ = ready()
+        if lab_.backend != "mlx":
+            raise HTTPException(501, "token traces run on the MLX backend only for now")
         msgs = [{"role": "user", "content": body.prompt}]
         ids = lab_.chat_ids(msgs, add_generation_prompt=True)
         prompt_len = len(ids)

@@ -11,9 +11,6 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-import mlx.core as mx
-from mlx_lm.sample_utils import make_sampler
-
 from .interventions import Intervention
 from .lab import Lab
 
@@ -34,7 +31,8 @@ class RowEvent:
 
 
 def _eos_ids(lab: Lab) -> set[int]:
-    ids = set(getattr(lab.tokenizer, "eos_token_ids", None) or [])
+    extra = getattr(lab.tokenizer, "eos_token_ids", None) or []
+    ids = {extra} if isinstance(extra, int) else set(extra)
     if lab.tokenizer.eos_token_id is not None:
         ids.add(lab.tokenizer.eos_token_id)
     for tok in ("<|im_end|>", "<|endoftext|>"):
@@ -57,16 +55,17 @@ def stream_rows(
     prompts = prompt_ids if per_row else [prompt_ids] * batch
     if len(prompts) != batch or len({len(p) for p in prompts}) != 1:
         raise ValueError("per-row prompts must be one per row and all the same length")
-    sampler = make_sampler(temp=cfg.temperature, top_p=cfg.top_p)
+    ops = lab.ops
+    sampler = ops.sampler(cfg.temperature, cfg.top_p)
     eos = _eos_ids(lab)
     with lab.lock:
         if cfg.seed is not None:
-            mx.random.seed(cfg.seed)
+            ops.seed(cfg.seed)
         cache = lab.make_cache()
         try:
             lab.set_rows(rows, "prompt")
             # Only the last position's logits are needed; the rest would cost width x length x vocabulary of memory.
-            logits = lab.forward_last(mx.array(prompts), [len(prompts[0]) - 1] * batch, cache=cache)
+            logits = lab.forward_last(ops.tensor(prompts), [len(prompts[0]) - 1] * batch, cache=cache)
             lab.set_rows(rows, "generated")
             out_ids: list[list[int]] = [[] for _ in range(batch)]
             texts = [""] * batch
@@ -162,7 +161,8 @@ class Slot:
         self.messages.append({"role": "user", "content": user})
         ids = lab.chat_ids(self._history())
         rows = [self.interventions]
-        sampler = make_sampler(temp=cfg.temperature, top_p=cfg.top_p)
+        ops = lab.ops
+        sampler = ops.sampler(cfg.temperature, cfg.top_p)
         eos = _eos_ids(lab)
         with lab.lock:
             # Reuse the cache only if what it consumed is a prefix of the new prompt.
@@ -171,7 +171,7 @@ class Slot:
                 self._cache, self._consumed, n = lab.make_cache(), [], 0
             try:
                 lab.set_rows(rows, "prompt")
-                logits = lab.forward_last(mx.array([ids[n:]]), [len(ids) - n - 1], cache=self._cache)
+                logits = lab.forward_last(ops.tensor([ids[n:]]), [len(ids) - n - 1], cache=self._cache)
                 self._consumed = list(ids)
                 lab.set_rows(rows, "generated")
                 out: list[int] = []
@@ -186,7 +186,7 @@ class Slot:
                     if not text.endswith("�"):
                         yield text[len(shown) :]
                         shown = text
-                    logits = lab.forward(mx.array([[t]]), cache=self._cache)[:, -1, :]
+                    logits = lab.forward(ops.tensor([[t]]), cache=self._cache)[:, -1, :]
             finally:
                 lab.set_rows(None)
         reply = lab.tokenizer.decode(out)

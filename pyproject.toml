@@ -20,6 +20,14 @@ dependencies = [
     "uvicorn[standard]>=0.54.0",
 ]
 
+[project.optional-dependencies]
+# MLX on NVIDIA GPUs (Linux). Used by cloud/modal_app.py; not needed on a Mac. The two header packages are what MLX's
+# kernel compiler (used for custom kernels such as neuronlab.engine.cuda_kernels) looks for.
+cuda = ["mlx-lm[cuda12]>=0.32.2", "nvidia-cuda-runtime-cu12==12.9.*", "nvidia-cuda-cccl-cu12==12.9.*"]
+# The PyTorch backend (NEURONLAB_BACKEND=torch): transformers on CUDA, with flash-linear-attention's kernels for the
+# Gated DeltaNet layers. Used by cloud/modal_app.py's torch image.
+torch = ["torch>=2.9", "accelerate>=1.10", "flash-linear-attention>=0.4", "kernels>=0.9"]
+
 [project.scripts]
 neuronlab = "neuronlab.cli:app"
 

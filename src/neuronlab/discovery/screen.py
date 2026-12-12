@@ -17,7 +17,6 @@ from __future__ import annotations
 import json
 import time
 
-import mlx.core as mx
 import numpy as np
 
 from ..engine import Lab
@@ -27,14 +26,19 @@ from .packs import Example, Pack, group_examples
 class StatsCollector:
     """Per-neuron moments and mean residual over masked tokens, for every layer."""
 
-    def __init__(self, n_layers: int, d_mlp: int, d_model: int):
-        z = lambda *s: mx.zeros(s, dtype=mx.float32)  # noqa: E731
+    def __init__(self, n_layers: int, d_mlp: int, d_model: int, ops=None):
+        if ops is None:
+            from ..engine.ops import MLXOps
+
+            ops = MLXOps()
+        self.ops = ops
+        z = ops.zeros
         self.s1 = [z(d_mlp) for _ in range(n_layers)]
         self.s2 = [z(d_mlp) for _ in range(n_layers)]
         self.sabs = [z(d_mlp) for _ in range(n_layers)]
         self.resid = [z(d_model) for _ in range(n_layers)]
         self.count = 0.0
-        self.mask: mx.array | None = None  # [B, T, 1]
+        self.mask = None  # [B, T, 1]
 
     def wants_act(self, layer: int) -> bool:
         return True
@@ -42,14 +46,16 @@ class StatsCollector:
     def wants_resid(self, layer: int) -> bool:
         return True
 
-    def on_act(self, layer: int, a: mx.array) -> None:
-        a = a.astype(mx.float32) * self.mask
-        self.s1[layer] = self.s1[layer] + a.sum(axis=(0, 1))
-        self.s2[layer] = self.s2[layer] + (a * a).sum(axis=(0, 1))
-        self.sabs[layer] = self.sabs[layer] + mx.abs(a).sum(axis=(0, 1))
+    def on_act(self, layer: int, a) -> None:
+        ops = self.ops
+        a = ops.f32(a) * self.mask
+        self.s1[layer] = self.s1[layer] + ops.sum(a, (0, 1))
+        self.s2[layer] = self.s2[layer] + ops.sum(a * a, (0, 1))
+        self.sabs[layer] = self.sabs[layer] + ops.sum(ops.abs(a), (0, 1))
 
-    def on_resid(self, layer: int, r: mx.array) -> None:
-        self.resid[layer] = self.resid[layer] + (r.astype(mx.float32) * self.mask).sum(axis=(0, 1))
+    def on_resid(self, layer: int, r) -> None:
+        ops = self.ops
+        self.resid[layer] = self.resid[layer] + ops.sum(ops.f32(r) * self.mask, (0, 1))
 
     def run(self, lab: Lab, examples: list[Example], batch_size: int = 4, progress=None, label: str = "") -> None:
         # Sort by length so batches pad little; pad on the right (causal, padding is masked out).
@@ -59,29 +65,30 @@ class StatsCollector:
             width = max(len(e.ids) for e in chunk)
             ids = [e.ids + [0] * (width - len(e.ids)) for e in chunk]
             mask = [e.mask + [0] * (width - len(e.mask)) for e in chunk]
-            self.mask = mx.array(mask, dtype=mx.float32)[..., None]
+            self.mask = self.ops.tensor(mask, "float32")[..., None]
             self.count += float(sum(sum(m) for m in mask))
-            lab.forward(mx.array(ids), collector=self)
-            mx.eval(self.s1, self.s2, self.sabs, self.resid)
+            lab.forward(self.ops.tensor(ids), collector=self)
+            self.ops.eval(self.s1, self.s2, self.sabs, self.resid)
             if progress:
                 progress(f"reading {label}", min(start + batch_size, len(order)), len(order))
 
     def moments(self) -> dict[str, np.ndarray]:
         n = max(self.count, 1.0)
-        mean = np.stack([np.array(x) for x in self.s1]) / n
-        sq = np.stack([np.array(x) for x in self.s2]) / n
+        np_ = self.ops.numpy
+        mean = np.stack([np_(x) for x in self.s1]) / n
+        sq = np.stack([np_(x) for x in self.s2]) / n
         return {
             "mean": mean,
             "var": np.maximum(sq - mean**2, 0.0),
-            "mean_abs": np.stack([np.array(x) for x in self.sabs]) / n,
-            "resid": np.stack([np.array(x) for x in self.resid]) / n,
+            "mean_abs": np.stack([np_(x) for x in self.sabs]) / n,
+            "resid": np.stack([np_(x) for x in self.resid]) / n,
             "count": np.array(self.count),
         }
 
 
 def collect_group(lab: Lab, pack: Pack, group: str, progress=None) -> dict[str, np.ndarray]:
     examples = group_examples(lab, pack, group, progress)
-    col = StatsCollector(lab.n_layers, lab.d_mlp, lab.d_model)
+    col = StatsCollector(lab.n_layers, lab.d_mlp, lab.d_model, lab.ops)
     col.run(lab, examples, progress=progress, label=group)
     return col.moments()
 
@@ -91,10 +98,10 @@ def _concept_alignment(lab: Lab, direction: np.ndarray) -> np.ndarray:
     out = np.zeros((lab.n_layers, lab.d_mlp), dtype=np.float32)
     with lab.lock:
         for layer in range(lab.n_layers):
-            u = mx.array(direction[layer], dtype=mx.float32)
-            u = u / (mx.linalg.norm(u) + 1e-8)
+            u = lab.ops.tensor(direction[layer], "float32")
+            u = u / (lab.ops.norm(u) + 1e-8)
             proj = u[None] @ lab.down_matrix(layer)  # [1, d_mlp]
-            out[layer] = np.array(proj[0]) / (lab.colnorms[layer] + 1e-8)
+            out[layer] = lab.ops.numpy(proj[0]) / (lab.colnorms[layer] + 1e-8)
     return out
 
 

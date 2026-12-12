@@ -4,7 +4,9 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 
 const PORT = Number(process.env.NEURONLAB_PORT || 8765);
-const API = `http://127.0.0.1:${PORT}`;
+// NEURONLAB_API: use a remote server (e.g. on a cloud GPU) instead of starting one here.
+const REMOTE = (process.env.NEURONLAB_API || "").replace(/\/$/, "");
+const API = REMOTE || `http://127.0.0.1:${PORT}`;
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const DEV_URL = process.env.VITE_DEV_URL || "http://localhost:5173";
 const isDev = !app.isPackaged && process.env.NODE_ENV !== "production";
@@ -23,6 +25,7 @@ async function serverUp() {
 
 async function ensureServer() {
   if (await serverUp()) return; // reuse a server started from the terminal
+  if (REMOTE) return; // a remote server may still be starting; the app shows its loading state
   const uv = process.env.NEURONLAB_UV || "uv";
   server = spawn(uv, ["run", "neuronlab", "serve", "--port", String(PORT)], {
     cwd: REPO_ROOT,

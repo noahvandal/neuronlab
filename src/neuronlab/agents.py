@@ -30,7 +30,6 @@ import time
 from collections import Counter
 from pathlib import Path
 
-import mlx.core as mx
 import numpy as np
 
 from . import bench
@@ -318,8 +317,8 @@ def forced_choice(lab: Lab, prompt: list[int], prefix: str) -> float:
     letters = [tok.encode("A", add_special_tokens=False)[0], tok.encode("B", add_special_tokens=False)[0]]
     with lab.lock:
         lab.set_rows(None)
-        last = lab.forward_last(mx.array([ids]), [len(ids) - 1]).astype(mx.float32)
-        la, lb = np.array(last[0, letters]).tolist()
+        last = lab.ops.f32(lab.forward_last(lab.ops.tensor([ids]), [len(ids) - 1]))
+        la, lb = lab.ops.numpy(last[0, letters]).tolist()
     return 1.0 / (1.0 + math.exp(lb - la))
 
 
@@ -331,10 +330,10 @@ def solo_scores(lab: Lab, item: dict, order: int, rows: list[list[Intervention]]
     with lab.lock:
         try:
             lab.set_rows(rows)
-            last = lab.forward_last(mx.array([ids] * len(rows)), [len(ids) - 1] * len(rows)).astype(mx.float32)
+            last = lab.ops.f32(lab.forward_last(lab.ops.tensor([ids] * len(rows)), [len(ids) - 1] * len(rows)))
         finally:
             lab.set_rows(None)
-        pair = np.array((last - mx.logsumexp(last, axis=-1, keepdims=True))[:, letters])
+        pair = lab.ops.numpy(lab.ops.log_softmax(last)[:, letters])
     out = []
     for la, lb in pair:
         lv, lt = (la, lb) if order == 0 else (lb, la)

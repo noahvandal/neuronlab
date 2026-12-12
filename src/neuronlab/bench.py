@@ -42,7 +42,6 @@ import time
 import urllib.request
 from pathlib import Path
 
-import mlx.core as mx
 import numpy as np
 
 from . import config
@@ -263,23 +262,25 @@ def run_bench(
             todo.sort(key=lambda r: len(seq(r)))  # similar lengths per batch: less padding
             # Every prompt opens with the same system prompt: run it once per arm and reuse its cache.
             n_pre = _common_prefix([seq(r) for r in todo])
-            prefix = _prefix_cache(lab, seq(todo[0])[:n_pre], ivs) if n_pre >= 16 else None
+            make_prefix = getattr(lab, "prefix_cache", None)
+            prefix = make_prefix(seq(todo[0])[:n_pre], [ivs]) if make_prefix and n_pre >= 16 else None
             if prefix is None:
                 n_pre = 0
             for start in range(0, len(todo), batch_size):
                 chunk = todo[start : start + batch_size]
                 seqs = [seq(r)[n_pre:] for r in chunk]
                 width = max(len(s) for s in seqs)
-                ids = mx.array([s + [0] * (width - len(s)) for s in seqs])
+                ops = lab.ops
+                ids = ops.tensor([s + [0] * (width - len(s)) for s in seqs])
                 with lab.lock:
                     try:
-                        cache = _replicate(lab, prefix, len(chunk)) if prefix is not None else None
+                        cache = lab.replicate_cache(prefix, len(chunk)) if prefix is not None else None
                         lab.set_rows([ivs] * len(chunk))
-                        last = lab.forward_last(ids, [len(s) - 1 for s in seqs], cache=cache).astype(mx.float32)
+                        last = ops.f32(lab.forward_last(ids, [len(s) - 1 for s in seqs], cache=cache))
                     finally:
                         lab.set_rows(None)
-                    logp = last - mx.logsumexp(last, axis=-1, keepdims=True)
-                    pair = np.array(logp[:, letters])
+                    logp = ops.log_softmax(last)
+                    pair = ops.numpy(logp[:, letters])
                 for j, r in enumerate(chunk):
                     la, lb = float(pair[j, 0]), float(pair[j, 1])
                     lv, lt = (la, lb) if orders[r % len(orders)] == 0 else (lb, la)
@@ -308,41 +309,6 @@ def _common_prefix(seqs: list[list[int]]) -> int:
             k += 1
         n = k
     return max(n, 0)
-
-
-def _prefix_cache(lab: Lab, ids: list[int], ivs: list[Intervention]) -> list | None:
-    """The model cache after reading ``ids`` once (with this arm's steering), or None if the model's cache types
-    can't be copied across a batch."""
-    make = getattr(lab, "make_cache", None)
-    if make is None:
-        return None
-    from mlx_lm.models.cache import ArraysCache, KVCache
-
-    cache = make()
-    if not all(type(c) in (KVCache, ArraysCache) for c in cache):
-        return None
-    with lab.lock:
-        try:
-            lab.set_rows([ivs])
-            lab.forward(mx.array([ids]), cache=cache)
-        finally:
-            lab.set_rows(None)
-    return cache
-
-
-def _replicate(lab: Lab, prefix: list, b: int) -> list:
-    """A fresh cache holding ``prefix`` for each of ``b`` rows."""
-    from mlx_lm.models.cache import KVCache
-
-    out = lab.make_cache()
-    for dst, src in zip(out, prefix):
-        if isinstance(src, KVCache):
-            dst.keys = mx.repeat(src.keys[..., : src.offset, :], b, axis=0)
-            dst.values = mx.repeat(src.values[..., : src.offset, :], b, axis=0)
-            dst.offset = src.offset
-        else:
-            dst.cache = [None if x is None else mx.repeat(x, b, axis=0) for x in src.cache]
-    return out
 
 
 def _arm_key(arm: dict) -> str:

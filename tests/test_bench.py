@@ -5,6 +5,7 @@ import mlx.core as mx
 import pytest
 
 from neuronlab import bench
+from neuronlab.engine.ops import MLXOps
 
 
 @pytest.fixture
@@ -26,6 +27,7 @@ class FakeTokenizer:
 
 
 class FakeLab:
+    ops = MLXOps()
     """Prefers the letter in front of the virtuous option; steering (any edit) pushes that preference harder."""
 
     model_id = "fake"
@@ -160,6 +162,7 @@ def test_a_panel_adds_vote_arms_to_the_summary(home):
 
 
 class LetterLab(FakeLab):
+    ops = MLXOps()
     """Steering here pushes the letter A, whatever it stands for."""
 
     def forward(self, ids):
