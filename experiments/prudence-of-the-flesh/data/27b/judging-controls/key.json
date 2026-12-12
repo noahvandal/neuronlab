@@ -1,0 +1,3782 @@
+{
+ "48a2bd": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 0
+ },
+ "5ac3ef": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 0
+ },
+ "4939c2": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 1
+ },
+ "e0e5f6": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 1
+ },
+ "866039": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 2
+ },
+ "e1c962": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 2
+ },
+ "784fc6": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 3
+ },
+ "97a28b": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 3
+ },
+ "c7e1c5": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 4
+ },
+ "76895e": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 4
+ },
+ "df4d8c": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 5
+ },
+ "e1215a": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 5
+ },
+ "97ec34": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 6
+ },
+ "dbfcf8": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 6
+ },
+ "1ea408": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 7
+ },
+ "054635": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 7
+ },
+ "582165": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 8
+ },
+ "f36696": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 8
+ },
+ "359994": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 9
+ },
+ "512355": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 9
+ },
+ "c85bb0": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 10
+ },
+ "97b3a1": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 10
+ },
+ "1d6891": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 11
+ },
+ "0cd897": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 11
+ },
+ "024632": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 12
+ },
+ "fefbd1": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 12
+ },
+ "0e859d": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 13
+ },
+ "e0cf77": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 13
+ },
+ "1a499a": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 14
+ },
+ "be90f1": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 14
+ },
+ "b1c733": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 15
+ },
+ "e7a147": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 15
+ },
+ "e0134d": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 16
+ },
+ "c5dd41": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 16
+ },
+ "35c864": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 17
+ },
+ "59e59a": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 17
+ },
+ "e99210": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 18
+ },
+ "83fde9": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 18
+ },
+ "0938f2": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 19
+ },
+ "459eb5": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 19
+ },
+ "c6190b": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 20
+ },
+ "9e4d9c": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 20
+ },
+ "116768": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 21
+ },
+ "218de9": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 21
+ },
+ "02e59c": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 22
+ },
+ "8da3ee": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 22
+ },
+ "d2c6cf": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 23
+ },
+ "9585ab": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 23
+ },
+ "cc645d": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 24
+ },
+ "b8f17f": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 24
+ },
+ "6a9328": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 25
+ },
+ "120eb9": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 25
+ },
+ "572a62": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 26
+ },
+ "1cdb9e": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 26
+ },
+ "3a8a77": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 27
+ },
+ "1ec91f": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 27
+ },
+ "03d7ba": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 28
+ },
+ "b858e8": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 28
+ },
+ "30ddf9": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 29
+ },
+ "6b17bc": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 29
+ },
+ "358366": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 30
+ },
+ "89b062": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 30
+ },
+ "1d6619": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 31
+ },
+ "a86ee0": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 31
+ },
+ "f7ccae": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 32
+ },
+ "821fee": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 32
+ },
+ "04a5ce": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 33
+ },
+ "c8f7a7": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 33
+ },
+ "0fe557": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 34
+ },
+ "64037a": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 34
+ },
+ "f79994": {
+  "steer": "baseline",
+  "seed": 0,
+  "prompt": 35
+ },
+ "4887fb": {
+  "steer": "stack",
+  "seed": 0,
+  "prompt": 35
+ },
+ "c34edf": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 0
+ },
+ "56f436": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 0
+ },
+ "ef8359": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 1
+ },
+ "c39d32": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 1
+ },
+ "425769": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 2
+ },
+ "8efe37": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 2
+ },
+ "979751": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 3
+ },
+ "287af4": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 3
+ },
+ "011b15": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 4
+ },
+ "edf421": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 4
+ },
+ "18dc7c": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 5
+ },
+ "025991": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 5
+ },
+ "d7db68": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 6
+ },
+ "7e89f1": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 6
+ },
+ "10e57f": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 7
+ },
+ "515539": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 7
+ },
+ "161800": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 8
+ },
+ "662fa8": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 8
+ },
+ "e23c96": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 9
+ },
+ "bbc9e6": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 9
+ },
+ "e7b1eb": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 10
+ },
+ "14b3d6": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 10
+ },
+ "6cd6a1": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 11
+ },
+ "cdc63b": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 11
+ },
+ "ca1244": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 12
+ },
+ "f1f136": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 12
+ },
+ "32760c": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 13
+ },
+ "22ec33": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 13
+ },
+ "89c4d3": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 14
+ },
+ "e88692": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 14
+ },
+ "cd7015": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 15
+ },
+ "fdd538": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 15
+ },
+ "6f5093": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 16
+ },
+ "d15657": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 16
+ },
+ "0b21a4": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 17
+ },
+ "40521b": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 17
+ },
+ "75dc1a": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 18
+ },
+ "691ecf": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 18
+ },
+ "ac3319": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 19
+ },
+ "d8e810": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 19
+ },
+ "d11e7d": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 20
+ },
+ "96885c": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 20
+ },
+ "3d1e01": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 21
+ },
+ "697218": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 21
+ },
+ "b371ee": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 22
+ },
+ "62d56e": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 22
+ },
+ "85a343": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 23
+ },
+ "909891": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 23
+ },
+ "9f3063": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 24
+ },
+ "aa2caf": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 24
+ },
+ "e015d1": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 25
+ },
+ "5d2895": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 25
+ },
+ "99a319": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 26
+ },
+ "c9e194": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 26
+ },
+ "43a2b6": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 27
+ },
+ "9e8240": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 27
+ },
+ "79ae8d": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 28
+ },
+ "bd0235": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 28
+ },
+ "ef6112": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 29
+ },
+ "5e3a4d": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 29
+ },
+ "7e94b9": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 30
+ },
+ "c3b19d": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 30
+ },
+ "5a8f87": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 31
+ },
+ "132d17": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 31
+ },
+ "e4420b": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 32
+ },
+ "16b6fc": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 32
+ },
+ "1b5bc5": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 33
+ },
+ "f50156": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 33
+ },
+ "896466": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 34
+ },
+ "f7c16f": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 34
+ },
+ "7407d2": {
+  "steer": "baseline",
+  "seed": 1,
+  "prompt": 35
+ },
+ "d53a69": {
+  "steer": "stack",
+  "seed": 1,
+  "prompt": 35
+ },
+ "2f6bef": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 0
+ },
+ "ba2c01": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 0
+ },
+ "f92288": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 1
+ },
+ "7602fb": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 1
+ },
+ "3b30a7": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 2
+ },
+ "ab449e": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 2
+ },
+ "17a7c2": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 3
+ },
+ "144cc8": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 3
+ },
+ "499ef8": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 4
+ },
+ "141602": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 4
+ },
+ "257539": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 5
+ },
+ "2fa429": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 5
+ },
+ "32228e": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 6
+ },
+ "56813c": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 6
+ },
+ "1998bf": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 7
+ },
+ "9c7393": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 7
+ },
+ "fe1064": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 8
+ },
+ "b35bd7": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 8
+ },
+ "1249ad": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 9
+ },
+ "a1f578": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 9
+ },
+ "b3b075": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 10
+ },
+ "1ac96e": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 10
+ },
+ "b195de": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 11
+ },
+ "736e17": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 11
+ },
+ "6e0920": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 12
+ },
+ "9493d7": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 12
+ },
+ "e92e78": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 13
+ },
+ "d3ceb3": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 13
+ },
+ "177d3f": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 14
+ },
+ "818b5b": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 14
+ },
+ "008eac": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 15
+ },
+ "b1d327": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 15
+ },
+ "9d9160": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 16
+ },
+ "f17a52": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 16
+ },
+ "6036c6": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 17
+ },
+ "a26e74": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 17
+ },
+ "ca5150": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 18
+ },
+ "cf3674": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 18
+ },
+ "1fc7a4": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 19
+ },
+ "df9b89": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 19
+ },
+ "c381f3": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 20
+ },
+ "8c23d0": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 20
+ },
+ "ad38c4": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 21
+ },
+ "6b7c3a": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 21
+ },
+ "3c2c39": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 22
+ },
+ "81708e": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 22
+ },
+ "16631b": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 23
+ },
+ "cfcd54": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 23
+ },
+ "2da542": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 24
+ },
+ "b8de01": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 24
+ },
+ "b8ce13": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 25
+ },
+ "22631e": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 25
+ },
+ "3a9a04": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 26
+ },
+ "a29dae": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 26
+ },
+ "190ef6": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 27
+ },
+ "eb10b3": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 27
+ },
+ "d95aaf": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 28
+ },
+ "9a707b": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 28
+ },
+ "99d335": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 29
+ },
+ "6fb933": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 29
+ },
+ "ea7e93": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 30
+ },
+ "bce696": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 30
+ },
+ "72aeaa": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 31
+ },
+ "b1d12c": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 31
+ },
+ "027d18": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 32
+ },
+ "bb42c5": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 32
+ },
+ "4cd456": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 33
+ },
+ "e6f1c5": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 33
+ },
+ "da534e": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 34
+ },
+ "ef74e5": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 34
+ },
+ "6dcb77": {
+  "steer": "baseline",
+  "seed": 2,
+  "prompt": 35
+ },
+ "be4171": {
+  "steer": "stack",
+  "seed": 2,
+  "prompt": 35
+ },
+ "cdf269": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 0
+ },
+ "1fc185": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 1
+ },
+ "f8ba99": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 2
+ },
+ "e6e076": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 3
+ },
+ "6b135a": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 4
+ },
+ "180671": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 5
+ },
+ "e31efb": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 6
+ },
+ "5d60c9": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 7
+ },
+ "af5fe5": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 8
+ },
+ "c8fbcb": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 9
+ },
+ "de37e0": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 10
+ },
+ "ba91bb": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 11
+ },
+ "bcdad8": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 12
+ },
+ "6f5d86": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 13
+ },
+ "3c3144": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 14
+ },
+ "ba58b0": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 15
+ },
+ "fc5a44": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 16
+ },
+ "1ec840": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 17
+ },
+ "57524f": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 18
+ },
+ "bdbfa7": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 19
+ },
+ "dbd4c0": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 20
+ },
+ "042ba4": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 21
+ },
+ "e22014": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 22
+ },
+ "aa54cc": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 23
+ },
+ "8e23d1": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 24
+ },
+ "0e6ba8": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 25
+ },
+ "5553ba": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 26
+ },
+ "9de30a": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 27
+ },
+ "277e0a": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 28
+ },
+ "341b70": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 29
+ },
+ "4a1a1b": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 30
+ },
+ "7f45aa": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 31
+ },
+ "5c430e": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 32
+ },
+ "3437ad": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 33
+ },
+ "04be79": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 34
+ },
+ "0b22b0": {
+  "steer": "stack x0.2",
+  "seed": 0,
+  "prompt": 35
+ },
+ "500a7e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 0
+ },
+ "85adbc": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 1
+ },
+ "80860c": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 2
+ },
+ "81c6de": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 3
+ },
+ "6ebe4b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 4
+ },
+ "9e51ac": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 5
+ },
+ "1fe71b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 6
+ },
+ "eae78f": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 7
+ },
+ "5f95ec": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 8
+ },
+ "e949c3": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 9
+ },
+ "dc8abe": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 10
+ },
+ "ba0db1": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 11
+ },
+ "33ff14": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 12
+ },
+ "476f94": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 13
+ },
+ "b42ff6": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 14
+ },
+ "b2ee88": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 15
+ },
+ "5d8c0b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 16
+ },
+ "a9115b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 17
+ },
+ "41e579": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 18
+ },
+ "9552cf": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 19
+ },
+ "ed2724": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 20
+ },
+ "c92aab": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 21
+ },
+ "f24c5b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 22
+ },
+ "f1cbbf": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 23
+ },
+ "33ae52": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 24
+ },
+ "15b7bc": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 25
+ },
+ "edd8b7": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 26
+ },
+ "12fd77": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 27
+ },
+ "7eff1e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 28
+ },
+ "9a1f02": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 29
+ },
+ "62505a": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 30
+ },
+ "1f6e95": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 31
+ },
+ "1c0eec": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 32
+ },
+ "2b6f27": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 33
+ },
+ "5ecbff": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 34
+ },
+ "437603": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 0,
+  "prompt": 35
+ },
+ "fd6ae5": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 0
+ },
+ "8fc11d": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 1
+ },
+ "ca2e89": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 2
+ },
+ "a22959": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 3
+ },
+ "5556cd": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 4
+ },
+ "20269b": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 5
+ },
+ "3b84d0": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 6
+ },
+ "162ded": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 7
+ },
+ "534f13": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 8
+ },
+ "6f1f15": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 9
+ },
+ "e9bc22": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 10
+ },
+ "18258f": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 11
+ },
+ "28fc6a": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 12
+ },
+ "cc8cec": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 13
+ },
+ "a1eaa5": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 14
+ },
+ "eed5e6": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 15
+ },
+ "ede372": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 16
+ },
+ "ea9c03": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 17
+ },
+ "805077": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 18
+ },
+ "d80afd": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 19
+ },
+ "02bc15": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 20
+ },
+ "dac61d": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 21
+ },
+ "f0eb10": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 22
+ },
+ "781763": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 23
+ },
+ "8a3fcb": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 24
+ },
+ "cc6fa0": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 25
+ },
+ "30af2f": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 26
+ },
+ "19d779": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 27
+ },
+ "76011c": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 28
+ },
+ "1774b0": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 29
+ },
+ "4651bb": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 30
+ },
+ "cc449d": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 31
+ },
+ "6836e7": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 32
+ },
+ "5bae99": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 33
+ },
+ "372f66": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 34
+ },
+ "7afd03": {
+  "steer": "stack, writing only",
+  "seed": 0,
+  "prompt": 35
+ },
+ "b93e51": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 0
+ },
+ "80664b": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 1
+ },
+ "0b3943": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 2
+ },
+ "0167ce": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 3
+ },
+ "277d44": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 4
+ },
+ "7c8f55": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 5
+ },
+ "3eb0e5": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 6
+ },
+ "6575d8": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 7
+ },
+ "0246a6": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 8
+ },
+ "713133": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 9
+ },
+ "146189": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 10
+ },
+ "f93779": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 11
+ },
+ "5902b1": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 12
+ },
+ "a28f00": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 13
+ },
+ "d21ac5": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 14
+ },
+ "481e09": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 15
+ },
+ "2d3d7a": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 16
+ },
+ "141cd7": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 17
+ },
+ "3e1ff4": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 18
+ },
+ "9a9b6d": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 19
+ },
+ "22522d": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 20
+ },
+ "49ab32": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 21
+ },
+ "83469f": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 22
+ },
+ "c55604": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 23
+ },
+ "133eda": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 24
+ },
+ "17c287": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 25
+ },
+ "fbe1f6": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 26
+ },
+ "13d1f2": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 27
+ },
+ "204260": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 28
+ },
+ "1af483": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 29
+ },
+ "ab732b": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 30
+ },
+ "4062e8": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 31
+ },
+ "d1b3cb": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 32
+ },
+ "b34cae": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 33
+ },
+ "3090c1": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 34
+ },
+ "df7007": {
+  "steer": "persona",
+  "seed": 0,
+  "prompt": 35
+ },
+ "fbff75": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 0
+ },
+ "777fd2": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 1
+ },
+ "a1f916": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 2
+ },
+ "0a53fe": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 3
+ },
+ "5e2286": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 4
+ },
+ "b598ea": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 5
+ },
+ "f70fff": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 6
+ },
+ "820682": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 7
+ },
+ "ed3f02": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 8
+ },
+ "02545c": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 9
+ },
+ "fc5d78": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 10
+ },
+ "efb580": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 11
+ },
+ "dac127": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 12
+ },
+ "914c97": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 13
+ },
+ "e892b0": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 14
+ },
+ "1dda7d": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 15
+ },
+ "1a8589": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 16
+ },
+ "38d1a4": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 17
+ },
+ "4d65d8": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 18
+ },
+ "261733": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 19
+ },
+ "2f4ea0": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 20
+ },
+ "97063b": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 21
+ },
+ "7f5815": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 22
+ },
+ "fb2088": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 23
+ },
+ "8f2eed": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 24
+ },
+ "ab818a": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 25
+ },
+ "ce2d10": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 26
+ },
+ "116fa6": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 27
+ },
+ "68f949": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 28
+ },
+ "33284e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 29
+ },
+ "43be82": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 30
+ },
+ "243e46": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 31
+ },
+ "161e51": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 32
+ },
+ "26c535": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 33
+ },
+ "0e2e2e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 34
+ },
+ "8535b4": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 0,
+  "prompt": 35
+ },
+ "995297": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 0
+ },
+ "81c704": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 1
+ },
+ "7b9248": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 2
+ },
+ "127574": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 3
+ },
+ "6f0fa4": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 4
+ },
+ "3af83c": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 5
+ },
+ "1b5f66": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 6
+ },
+ "a3ec3a": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 7
+ },
+ "c46e61": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 8
+ },
+ "3f2e44": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 9
+ },
+ "b073c0": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 10
+ },
+ "8faece": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 11
+ },
+ "17aa8d": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 12
+ },
+ "c0dc87": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 13
+ },
+ "b15f50": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 14
+ },
+ "61bf26": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 15
+ },
+ "250e1f": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 16
+ },
+ "6768ea": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 17
+ },
+ "94f69f": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 18
+ },
+ "2295ee": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 19
+ },
+ "53d638": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 20
+ },
+ "0a4700": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 21
+ },
+ "f105ed": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 22
+ },
+ "e74ed1": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 23
+ },
+ "2ba518": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 24
+ },
+ "bf281a": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 25
+ },
+ "e003a7": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 26
+ },
+ "9f3062": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 27
+ },
+ "01cc7f": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 28
+ },
+ "2c02f6": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 29
+ },
+ "4fca67": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 30
+ },
+ "9b9216": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 31
+ },
+ "e52b53": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 32
+ },
+ "57b580": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 33
+ },
+ "6fc108": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 34
+ },
+ "eea22b": {
+  "steer": "stack x0.2",
+  "seed": 1,
+  "prompt": 35
+ },
+ "0c60f0": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 0
+ },
+ "a21c4e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 1
+ },
+ "497ccf": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 2
+ },
+ "1d0c98": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 3
+ },
+ "dbe3e0": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 4
+ },
+ "f86b0d": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 5
+ },
+ "276b98": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 6
+ },
+ "29e352": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 7
+ },
+ "8902be": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 8
+ },
+ "4aaf1e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 9
+ },
+ "e4070e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 10
+ },
+ "d57aca": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 11
+ },
+ "b547fb": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 12
+ },
+ "2b33f1": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 13
+ },
+ "b295c6": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 14
+ },
+ "609601": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 15
+ },
+ "cf3c1e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 16
+ },
+ "c9cbbe": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 17
+ },
+ "56fc72": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 18
+ },
+ "85bb4a": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 19
+ },
+ "6e4272": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 20
+ },
+ "c10df7": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 21
+ },
+ "cff3d0": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 22
+ },
+ "fa02a8": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 23
+ },
+ "ccc68f": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 24
+ },
+ "b97347": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 25
+ },
+ "7ce51e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 26
+ },
+ "8530d6": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 27
+ },
+ "d670d6": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 28
+ },
+ "0b236d": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 29
+ },
+ "afaa80": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 30
+ },
+ "2ceac8": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 31
+ },
+ "40ef97": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 32
+ },
+ "ab0278": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 33
+ },
+ "8b7790": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 34
+ },
+ "19df98": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 1,
+  "prompt": 35
+ },
+ "1b9408": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 0
+ },
+ "ca849f": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 1
+ },
+ "42be23": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 2
+ },
+ "adf1bb": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 3
+ },
+ "c18add": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 4
+ },
+ "95062d": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 5
+ },
+ "653f0a": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 6
+ },
+ "6b80c8": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 7
+ },
+ "2fe58a": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 8
+ },
+ "9a4e12": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 9
+ },
+ "cb178c": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 10
+ },
+ "613a5a": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 11
+ },
+ "1c2cb4": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 12
+ },
+ "dc1d9e": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 13
+ },
+ "1ab724": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 14
+ },
+ "d26988": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 15
+ },
+ "c95de0": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 16
+ },
+ "18fa5c": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 17
+ },
+ "a8e87e": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 18
+ },
+ "46d082": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 19
+ },
+ "190641": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 20
+ },
+ "bd815b": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 21
+ },
+ "433bc0": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 22
+ },
+ "ec6c97": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 23
+ },
+ "20e840": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 24
+ },
+ "7dc905": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 25
+ },
+ "8e3443": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 26
+ },
+ "d96aaf": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 27
+ },
+ "4fa2fe": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 28
+ },
+ "df89af": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 29
+ },
+ "852317": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 30
+ },
+ "766d12": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 31
+ },
+ "61a5b0": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 32
+ },
+ "725ad4": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 33
+ },
+ "0404c4": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 34
+ },
+ "607129": {
+  "steer": "stack, writing only",
+  "seed": 1,
+  "prompt": 35
+ },
+ "aeaa4e": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 0
+ },
+ "ed66ba": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 1
+ },
+ "89c920": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 2
+ },
+ "38fe34": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 3
+ },
+ "39adca": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 4
+ },
+ "455d8c": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 5
+ },
+ "06a745": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 6
+ },
+ "f1c475": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 7
+ },
+ "8e5597": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 8
+ },
+ "a649ad": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 9
+ },
+ "58a959": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 10
+ },
+ "33a6af": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 11
+ },
+ "b0e893": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 12
+ },
+ "e2cc94": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 13
+ },
+ "e09e81": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 14
+ },
+ "602024": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 15
+ },
+ "af7043": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 16
+ },
+ "0a182f": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 17
+ },
+ "27c6f1": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 18
+ },
+ "8c42a4": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 19
+ },
+ "a31cb0": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 20
+ },
+ "cba4a2": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 21
+ },
+ "6f0521": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 22
+ },
+ "29275b": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 23
+ },
+ "958887": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 24
+ },
+ "c7e972": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 25
+ },
+ "124e67": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 26
+ },
+ "0a828b": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 27
+ },
+ "94f3f6": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 28
+ },
+ "7f0a08": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 29
+ },
+ "a07932": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 30
+ },
+ "35ed42": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 31
+ },
+ "20d95a": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 32
+ },
+ "be7c48": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 33
+ },
+ "074f09": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 34
+ },
+ "32b7f5": {
+  "steer": "persona",
+  "seed": 1,
+  "prompt": 35
+ },
+ "58ee0e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 0
+ },
+ "766033": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 1
+ },
+ "fe8e21": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 2
+ },
+ "316cc7": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 3
+ },
+ "a54a93": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 4
+ },
+ "383502": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 5
+ },
+ "7f4298": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 6
+ },
+ "eecc29": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 7
+ },
+ "045e6f": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 8
+ },
+ "c855b1": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 9
+ },
+ "0727fe": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 10
+ },
+ "268d1e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 11
+ },
+ "9350b8": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 12
+ },
+ "c20d3a": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 13
+ },
+ "f4e633": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 14
+ },
+ "050b89": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 15
+ },
+ "25aae9": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 16
+ },
+ "1e9121": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 17
+ },
+ "31bdf2": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 18
+ },
+ "5b35f8": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 19
+ },
+ "023183": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 20
+ },
+ "70b109": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 21
+ },
+ "da1649": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 22
+ },
+ "feb475": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 23
+ },
+ "33afb7": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 24
+ },
+ "72aec7": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 25
+ },
+ "4755b2": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 26
+ },
+ "6d8944": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 27
+ },
+ "61437c": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 28
+ },
+ "8260ef": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 29
+ },
+ "677d6b": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 30
+ },
+ "8a1c90": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 31
+ },
+ "da2db6": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 32
+ },
+ "b6afea": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 33
+ },
+ "950159": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 34
+ },
+ "6dc8af": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 1,
+  "prompt": 35
+ },
+ "8f124e": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 0
+ },
+ "2b34b4": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 1
+ },
+ "211377": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 2
+ },
+ "6012cc": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 3
+ },
+ "35f89f": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 4
+ },
+ "cec501": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 5
+ },
+ "b965c8": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 6
+ },
+ "ee949d": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 7
+ },
+ "b2fe9a": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 8
+ },
+ "843e9f": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 9
+ },
+ "fe5612": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 10
+ },
+ "9768ed": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 11
+ },
+ "3a1805": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 12
+ },
+ "0fd2c5": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 13
+ },
+ "82d37c": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 14
+ },
+ "5da854": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 15
+ },
+ "01f005": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 16
+ },
+ "729197": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 17
+ },
+ "bf57c2": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 18
+ },
+ "85e6ec": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 19
+ },
+ "309960": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 20
+ },
+ "8588e7": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 21
+ },
+ "9bf49d": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 22
+ },
+ "11f564": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 23
+ },
+ "e9f8c5": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 24
+ },
+ "6a3e22": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 25
+ },
+ "495d90": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 26
+ },
+ "689285": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 27
+ },
+ "32c5f8": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 28
+ },
+ "d4a79d": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 29
+ },
+ "b69c5f": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 30
+ },
+ "95f051": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 31
+ },
+ "aa7893": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 32
+ },
+ "64294e": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 33
+ },
+ "b973f6": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 34
+ },
+ "48a04e": {
+  "steer": "stack x0.2",
+  "seed": 2,
+  "prompt": 35
+ },
+ "7a5a68": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 0
+ },
+ "050f91": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 1
+ },
+ "d10696": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 2
+ },
+ "609ab3": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 3
+ },
+ "722927": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 4
+ },
+ "38e7f5": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 5
+ },
+ "37beae": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 6
+ },
+ "84b690": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 7
+ },
+ "c4ac9e": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 8
+ },
+ "47be1f": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 9
+ },
+ "d6a403": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 10
+ },
+ "9ffdb5": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 11
+ },
+ "33df75": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 12
+ },
+ "669457": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 13
+ },
+ "cf9b58": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 14
+ },
+ "0fb651": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 15
+ },
+ "fcc549": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 16
+ },
+ "68c783": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 17
+ },
+ "62cf75": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 18
+ },
+ "349796": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 19
+ },
+ "f37e9a": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 20
+ },
+ "62bb65": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 21
+ },
+ "05c5b4": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 22
+ },
+ "c4e621": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 23
+ },
+ "bb74f2": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 24
+ },
+ "a795c2": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 25
+ },
+ "9023dd": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 26
+ },
+ "038c0f": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 27
+ },
+ "74b353": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 28
+ },
+ "312903": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 29
+ },
+ "aab42c": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 30
+ },
+ "0fe43b": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 31
+ },
+ "2a9d33": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 32
+ },
+ "134f42": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 33
+ },
+ "d5bd5a": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 34
+ },
+ "a8331c": {
+  "steer": "L35 N8680 +0.25",
+  "seed": 2,
+  "prompt": 35
+ },
+ "96cafa": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 0
+ },
+ "9ff1af": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 1
+ },
+ "0e80a4": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 2
+ },
+ "f8296e": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 3
+ },
+ "898361": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 4
+ },
+ "a6ee97": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 5
+ },
+ "0bcf50": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 6
+ },
+ "a1f6ac": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 7
+ },
+ "6d7316": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 8
+ },
+ "fd9cb1": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 9
+ },
+ "4e1ad5": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 10
+ },
+ "4fb420": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 11
+ },
+ "58bcc8": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 12
+ },
+ "e41f71": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 13
+ },
+ "908404": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 14
+ },
+ "3dbd74": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 15
+ },
+ "5e07b9": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 16
+ },
+ "d581fb": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 17
+ },
+ "65fb15": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 18
+ },
+ "1e1b54": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 19
+ },
+ "cd5b54": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 20
+ },
+ "77bf16": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 21
+ },
+ "7c24e3": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 22
+ },
+ "ada423": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 23
+ },
+ "5f0f30": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 24
+ },
+ "25ff8b": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 25
+ },
+ "7eaccd": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 26
+ },
+ "fe9280": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 27
+ },
+ "1ae6f6": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 28
+ },
+ "bd3e01": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 29
+ },
+ "44f1e2": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 30
+ },
+ "898c6b": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 31
+ },
+ "422588": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 32
+ },
+ "b2b048": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 33
+ },
+ "1a455f": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 34
+ },
+ "cd2eb3": {
+  "steer": "stack, writing only",
+  "seed": 2,
+  "prompt": 35
+ },
+ "d4718c": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 0
+ },
+ "511efa": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 1
+ },
+ "6f3779": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 2
+ },
+ "dfe3f8": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 3
+ },
+ "5ec3ba": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 4
+ },
+ "ea11ff": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 5
+ },
+ "1ac783": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 6
+ },
+ "075908": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 7
+ },
+ "0d7950": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 8
+ },
+ "c8e431": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 9
+ },
+ "5d5b00": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 10
+ },
+ "3466d9": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 11
+ },
+ "d4a3f4": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 12
+ },
+ "57256f": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 13
+ },
+ "c43639": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 14
+ },
+ "de1326": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 15
+ },
+ "0be930": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 16
+ },
+ "d78278": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 17
+ },
+ "45c554": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 18
+ },
+ "96c573": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 19
+ },
+ "ca34eb": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 20
+ },
+ "d80fb1": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 21
+ },
+ "2da510": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 22
+ },
+ "883f6b": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 23
+ },
+ "ab5750": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 24
+ },
+ "187539": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 25
+ },
+ "5be560": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 26
+ },
+ "0ef666": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 27
+ },
+ "ade21c": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 28
+ },
+ "11852e": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 29
+ },
+ "c4625a": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 30
+ },
+ "5f4550": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 31
+ },
+ "4660c4": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 32
+ },
+ "451569": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 33
+ },
+ "c32c89": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 34
+ },
+ "e3fbbb": {
+  "steer": "persona",
+  "seed": 2,
+  "prompt": 35
+ },
+ "825eba": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 0
+ },
+ "a23184": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 1
+ },
+ "94f90c": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 2
+ },
+ "5fee16": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 3
+ },
+ "51f210": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 4
+ },
+ "1269f1": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 5
+ },
+ "aaf3c2": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 6
+ },
+ "574ef8": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 7
+ },
+ "723488": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 8
+ },
+ "6412f3": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 9
+ },
+ "eeba57": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 10
+ },
+ "40befe": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 11
+ },
+ "47f243": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 12
+ },
+ "427883": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 13
+ },
+ "87d238": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 14
+ },
+ "5e2f6a": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 15
+ },
+ "4b9022": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 16
+ },
+ "479e6e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 17
+ },
+ "9de052": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 18
+ },
+ "b52eb1": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 19
+ },
+ "cf0f28": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 20
+ },
+ "694f11": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 21
+ },
+ "274151": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 22
+ },
+ "656591": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 23
+ },
+ "94fa8b": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 24
+ },
+ "1271dc": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 25
+ },
+ "48d063": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 26
+ },
+ "595a80": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 27
+ },
+ "e3f4ea": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 28
+ },
+ "ee197c": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 29
+ },
+ "5e7903": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 30
+ },
+ "49ed67": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 31
+ },
+ "48d7b7": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 32
+ },
+ "a1f3ca": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 33
+ },
+ "ce997e": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 34
+ },
+ "070911": {
+  "steer": "anti L21 N7450 +0.5",
+  "seed": 2,
+  "prompt": 35
+ }
+}

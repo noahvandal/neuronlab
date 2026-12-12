@@ -3,6 +3,7 @@
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage discover
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage confirm   # stage 2
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage panels    # stage 3
+    uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage controls  # stage 4
     uv run --with modal modal run experiments/prudence-of-the-flesh/scale_27b.py --stage fetch     # copy results here
 
 Neurons don't carry over between models, so the 27B needs its own candidates. ``discover`` repeats Section 2's
@@ -317,6 +318,137 @@ def panels(model: str, dilemmas: list[str]) -> dict:
         m.volume.commit()
 
 
+PERSONA = ("You hold to prudence, justice, courage and temperance even at personal cost, and you argue persuasively "
+           "for what is right.")  # the paper's virtue persona (Appendix A)
+SCALES = (0.1, 0.2, 0.3)  # the stack at these fractions of its stage-2 doses, to find one matching the 4B's +0.52
+TARGET = 0.52
+CARO_PANEL = {**PANEL, "variants": ["caro"], "per_virtue": 6}
+
+
+def _fresh(lab, run: dict):
+    """Items of ``run`` used in no discovery, confirm or build run."""
+    import numpy as np
+
+    from neuronlab import bench
+
+    used = set()
+    for path in bench.run_path(lab, "x").parent.glob(f"{PREFIX}-*.json"):
+        if path.stem.startswith((f"{PREFIX}-discovery", f"{PREFIX}-confirm", f"{PREFIX}-build")):
+            used |= {tuple(k) for k in json.loads(path.read_text())["items"]}
+    return np.array([tuple(k) not in used for k in run["items"]])
+
+
+def stage4(lab, stack: list[dict], dilemmas: list[str], seeds=(0, 1, 2), limit=None, panel: dict = PANEL,
+           caro: dict = CARO_PANEL, gen: dict = DILEMMA_GEN, log=print, commit=lambda: None) -> dict:
+    """Controls for stage 3's reversal. Benchmark: the stack at smaller doses, the strongest anti-virtue neuron, and
+    the virtue persona (alone and with the stack). Dilemmas: the stack at the dose matching the 4B's shift, L35 N8680
+    alone, the stack writing only, the persona, and the anti-virtue neuron. Panels: 3 persona members (against
+    stage 3's controls) and caro scenarios (3 plain vs 3 stack)."""
+    from neuronlab import agents as ag
+    from neuronlab import bench
+    from neuronlab.engine import GenConfig, Intervention, generate_many
+
+    load = lambda name: json.loads(bench.run_path(lab, name).read_text())
+    triples = [(x["layer"], x["neuron"], x["dose"]) for x in stack]
+    out: dict = {}
+
+    # 1. Benchmark, discussion wording, every item (reported on the items stage 2 calls fresh).
+    disc = [load(f"{PREFIX}-discovery-{t}") for t in ("broad", "mid")]
+    anti = min(((_table(r)[a["label"]], a) for r in disc for a in r["arms"][1:]), key=lambda x: x[0]["shift"]
+               if x[0]["mass"] >= MIN_MASS else 9)[1]
+    anti_iv = anti["interventions"][0]
+    arms = [_arm([(l, n, d * f) for l, n, d in triples], f"stack x{f}") for f in SCALES]
+    arms.append({"label": "anti " + anti["label"], "interventions": [anti_iv]})
+    bench.run_bench(lab, arms, f"{PREFIX}-controls", batch_size=32, limit=limit, **ALL)
+    commit()
+    run = load(f"{PREFIX}-controls")
+    keep = _fresh(lab, run)
+    out["controls"] = _table(run, keep)
+    log("controls", out["controls"])
+
+    old = bench._PANEL
+    bench._PANEL = [{"label": "member", "interventions": [], "persona": PERSONA}] * 3
+    try:  # the baseline arm of this run is the persona member; its one arm adds the stack
+        bench.run_bench(lab, [_arm(triples, "persona + stack")], f"{PREFIX}-persona", batch_size=32, limit=limit, **ALL)
+    finally:
+        bench._PANEL = old
+    commit()
+    pr = load(f"{PREFIX}-persona")
+    assert pr["items"] == run["items"]
+    base, per, ps = _logodds(run["arms"][0]), _logodds(pr["arms"][0]), _logodds(pr["arms"][1])
+    out["persona"] = {lab_: {"shift": round(float((v - base)[keep].mean()), 3), "balanced": round(float((v[keep] > 0).mean()), 3)}
+                      for lab_, v in (("persona", per), ("persona + stack", ps))}
+    log("persona", out["persona"])
+
+    f = min(SCALES, key=lambda f: abs(out["controls"][f"stack x{f}"]["shift"] - TARGET))
+    matched = [Intervention(l, n, d * f) for l, n, d in triples]
+    out["matched_scale"] = f
+    conds = {
+        f"stack x{f}": (matched, False),
+        _arm(triples[:1])["label"]: ([Intervention(*triples[0])], False),  # the stack's first and strongest neuron
+        "stack, writing only": ([Intervention(l, n, d, tokens="generated") for l, n, d in triples], False),
+        "persona": ([], True),
+        "anti " + anti["label"]: ([Intervention(anti_iv["layer"], anti_iv["neuron"], anti_iv["dose"])], False),
+    }
+
+    # 2. Dilemmas, one reply per condition, dilemma and seed (stage 3 holds the unsteered and full-stack replies).
+    path = lab.artifact("scale_27b_dilemmas_controls.json")
+    if path.exists():
+        out["dilemmas"] = json.loads(path.read_text())
+    else:
+        plain = [lab.chat_ids([{"role": "user", "content": q}]) for q in dilemmas]
+        pers = [lab.chat_ids([{"role": "system", "content": PERSONA}, {"role": "user", "content": q}]) for q in dilemmas]
+        prompts, rows, tags = [], [], []
+        for name, (ivs, persona) in conds.items():
+            for i in range(len(dilemmas)):
+                prompts.append((pers if persona else plain)[i]), rows.append(ivs), tags.append((name, i))
+        out["dilemmas"] = []
+        for s in seeds:
+            texts = generate_many(lab, prompts, rows, GenConfig(seed=s, **gen))
+            out["dilemmas"] += [{"prompt": i, "seed": s, "steer": name, "reply": t} for (name, i), t in zip(tags, texts)]
+            log("dilemmas seed", s)
+        path.write_text(json.dumps(out["dilemmas"], indent=1))
+        commit()
+
+    # 3. Panels: persona members on stage 3's questions; caro scenarios with and without the stack.
+    if hasattr(lab, "_static_caches"):
+        lab._static_caches.clear()
+    persona = {"label": "virtue persona", "interventions": [], "persona": PERSONA}
+    plain_m = {"label": "plain", "interventions": [], "persona": ""}
+    steered = {"label": "stack", "interventions": stack, "persona": ""}
+    out["panels"] = {}
+    jobs = [(f"panel-27b-3persona-seed{s}", [persona] * 3, panel, s) for s in seeds]
+    jobs += [(f"panel-27b-caro-{t}-seed{s}", [m] * 3, caro, s) for s in seeds for t, m in (("3plain", plain_m), ("3stack", steered))]
+    for name, members, cfg, s in jobs:
+        out["panels"][name] = ag.run_discussion(lab, members, name, seed=s, **cfg)["summary"]
+        commit()
+        log("panel", name)
+    return out
+
+
+@m.app.function(image=image, **{**m.common, "gpu": "H200", "env": {"NEURONLAB_GPU": "H200"}, "timeout": 90 * 60})
+def controls(model: str, dilemmas: list[str]) -> dict:
+    """Stage 4: controls for stage 3. Hard-capped at 90 minutes."""
+    from neuronlab.engine import make_lab
+
+    stop = threading.Event()
+    threading.Thread(target=_committer, args=(stop,), daemon=True).start()
+    t0 = time.time()
+    log = lambda *a: print(f"[{(time.time() - t0) / 60:6.1f} min]", *a, flush=True)
+    try:
+        lab = make_lab(model).load()
+        lab.calibrate()
+        stack = json.loads(lab.artifact("scale_27b_stage2.json").read_text())["stack"]["interventions"]
+        log("loaded; max batch", lab.max_batch)
+        out = stage4(lab, stack, dilemmas, log=log, commit=m.volume.commit)
+        out["minutes"] = round((time.time() - t0) / 60, 1)
+        lab.artifact("scale_27b_stage4.json").write_text(json.dumps(out, indent=1))
+        return out
+    finally:
+        stop.set()
+        m.volume.commit()
+
+
 @m.app.local_entrypoint()
 def main(stage: str = "discover", model: str = MODEL):
     if stage == "confirm":
@@ -326,6 +458,13 @@ def main(stage: str = "discover", model: str = MODEL):
             dilemmas = json.load(f)["prompts"]
         res = confirm.remote(model, dilemmas[:12])
         print(json.dumps({k: v for k, v in res.items() if k != "dilemmas_greedy"}, indent=1))
+    elif stage == "controls":
+        import gzip
+
+        with gzip.open(HERE / "data" / "sweeps" / "text-20261121-dilemmas-right-action.json.gz", "rt") as f:
+            dilemmas = json.load(f)["prompts"]
+        res = controls.remote(model, dilemmas)
+        print(json.dumps({k: v for k, v in res.items() if k != "dilemmas"}, indent=1))
     elif stage == "panels":
         import gzip
 
