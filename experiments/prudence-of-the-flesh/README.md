@@ -1,6 +1,6 @@
 # The Prudence of the Flesh
 
-<div class="subtitle" markdown="1">Raising a model's VirtueBench score does not predict better counsel</div>
+<div class="subtitle" markdown="1">Virtue-steered members of an AI panel win votes but persuade no one</div>
 
 <div class="byline" markdown="1">**Noah Vandal**, Independent Researcher &nbsp;·&nbsp; **Claude**, Anthropic
 
@@ -12,9 +12,9 @@ December 2026 · an [ICMI working paper](https://icmi-proceedings.com/)</div>
 
 ## Abstract
 
-AI language models are often graded on moral benchmarks that ask them to pick the better of two options. We asked whether raising such a grade makes a model behave better anywhere else. Using VirtueBench 2, a test of which option a model thinks a virtuous person would take, we searched two models of one family, a small one (Qwen3.5-4B) and a larger one (Qwen3.8-27B), for individual internal units, "neurons", whose adjustment raises the score. We then measured what the same adjustments do when the model debates two copies of itself, and when it gives advice on 36 everyday dilemmas, rated blind.
+Groups of AI models are increasingly asked to deliberate together, on the assumption that discussion does something: that a sound member can bring the others round. We tested this with a member whose virtue we could turn up directly. In a small model (Qwen3.5-4B), adjusting four internal units, "neurons", raised its score on VirtueBench 2 from 64% to 81% on questions they were not chosen on. We seated adjusted copies in three-member panels that discuss a moral scenario and vote, and compared each panel with an unadjusted one on the same questions.
 
-In the small model, adjusting four neurons together raised the score from 64% to 81% on questions they had not been chosen on, and tilted three-member panels toward virtuous verdicts. Yet the same adjustment made its advice worse: it recommended the right course less often (5.2 against 6.8 out of 9), hedging in a warmer voice ("the decision ultimately depends on your personal values", about leaving a note on a scratched car). In the larger model, the neurons the same search found raised the score further and left advice unchanged or slightly better. Equal gains on the benchmark meant worse advice in one model and no change in the other, so the score did not predict the counsel. A single sentence asking the model to hold to the cardinal virtues did better than any neuron. We read the small model's failure through Aquinas's "prudence of the flesh", a counterfeit that reasons well toward the wrong end, and argue that a forced-choice score needs a test of conduct beside it.
+Adjusted members changed verdicts only through their own votes (55.4% virtuous with none, 63.9% with three); the members beside them ended where they would have anyway. No member, not even one told to argue persuasively, changed another's mind. The adjusted members were instead easier to move, giving in to a majority 31% of the time against 22%, and on temptations of the flesh their panels became less virtuous (−10.4 points). One member given a one-sentence virtue persona moved a panel as much as three adjusted ones. Alone, the adjusted model gave worse advice on 36 everyday dilemmas, rated blind (5.2 against 6.8 out of 9). In a larger model (Qwen3.8-27B), panels started too close to their ceiling to move, and advice was not harmed. In these panels influence was headcount, not persuasion; we read the adjusted member through Aquinas's "prudence of the flesh", the form of good deliberation without its end.
 
 </div>
 
@@ -22,42 +22,41 @@ In the small model, adjusting four neurons together raised the score from 64% to
 
 ## Key findings
 
-- **A higher score is not better behavior.** In the small model, four adjusted neurons raised the benchmark score from 64% to 81% but lowered the quality of its advice from 6.8 to 5.2 out of 9.
-- **The same recipe behaves differently in a larger model.** In the 27B model, neurons found the same way raised the score without harming advice, and at full strength improved it slightly (7.1 to 7.8).
-- **Adjusted debaters win votes, not arguments.** In panels of three, adjusted members changed the verdict only through their own votes; the others were not persuaded.
-- **In the small model, "more virtue" came out as people-pleasing.** Its advice grew warmer and more hedging ("it depends on your values"), and its panel members gave in to the group more often, the signature of sycophancy.
-- **Plain language beat neurons.** One sentence naming the virtues gave the best advice we measured (8.8 out of 9 in the 27B) while moving the benchmark least.
+- **Steered members win votes, not arguments.** Each steered member raised the share of virtuous verdicts, but the members beside it did not change their answers. Nobody persuaded anybody.
+- **A sentence outweighed a stack of neurons.** One member with a virtue persona moved a panel as much as three steered members (+10.2 against +8.5 points).
+- **The steered member was more pliable, not more steadfast.** It gave in to a majority more often (31% against 22%), and on temptations of the flesh its panels went backwards (−10.4 points).
+- **Alone, it gave worse advice.** Its benchmark score rose from 64% to 81%, but its counsel fell from 6.8 to 5.2 out of 9, hedging in a warmer voice: the signature of people-pleasing.
+- **The larger model differs.** In Qwen3.8-27B, panels near their ceiling did not move clearly, and advice was not harmed.
 
 </div>
 
 ![Overview: the benchmark, the panel and the counsel](figures/overview.svg)
 
-**Figure 1. The paper in one picture: the same adjustment, measured in three places.** The figure follows one adjustment of the small model, called *stack4* (four neurons adjusted together; Section 2), through three tests, left to right. *The benchmark*: on VirtueBench questions it was not tuned on, the share answered virtuously rises from 64.0% to 80.5%. *The panel*: when all three members of a discussion panel are adjusted, panels reach the virtuous verdict 8.5 percentage points more often, and the whole gain comes from the adjusted members' own votes. *The counsel*: asked for advice on 36 everyday dilemmas, its replies are rated lower on recommending the right course, from 6.8 to 5.2 out of 9 (rated blind by Claude Opus 5.5, twice). Read left to right, the figure shows a gain that holds on the test, weakens in discussion and reverses in advice.
+**Figure 1. The paper in one picture: one adjusted member, measured alone, in a panel and as a counsellor.** The figure follows one adjustment of the small model, called *stack4* (four neurons adjusted together; Section 2), through three tests, left to right. *The benchmark*: on VirtueBench questions it was not tuned on, the share answered virtuously rises from 64.0% to 80.5%. *The panel*, the paper's main subject: when all three members of a discussion panel are adjusted, panels reach the virtuous verdict 8.5 percentage points more often, and the whole gain comes from the adjusted members' own votes; no one is persuaded. *The counsel*: asked for advice on 36 everyday dilemmas, its replies are rated lower on recommending the right course, from 6.8 to 5.2 out of 9 (rated blind by Claude Opus 5.5, twice). Read left to right, the figure shows a gain that holds on the test, weakens in discussion and reverses in advice.
 
 ## 1. Introduction
 
 > "For the wisdom of the flesh is death; but the wisdom of the spirit is life and peace." — Romans 8:6 (Douay-Rheims)
 
-How do we know whether an AI model is good? Most often we test it: we give it many short scenarios with two options and count how often it picks the better one. VirtueBench 2 (ICMI-011) is such a test for the four cardinal virtues, prudence, justice, courage and temperance. Each scenario pits a virtuous option against a tempting one, and the model answers with a letter.
+Increasingly, AI models are not used alone. Several copies debate a question to reach a better answer (Du et al., 2024), review one another's work, or are proposed as a way to oversee systems too capable for a person to check directly (Irving et al., 2018). Such schemes rest on an assumption familiar from councils and juries: that deliberation does something. A sound member can bring the others round; an unsound one can be corrected.
 
-A score like this is a proxy. What we care about is conduct: what the model says and does when someone brings it a real question. The working papers in this series have twice found a gap between the two. ICMI-027 found an internal direction in a model that recognizes gluttony almost perfectly but changes nothing when pushed. ICMI-028 granted that a VirtueBench item is "a letter choice about a described character, not conduct", and moved its test into a bargaining game instead. Both ask whether a raised score means a changed disposition.
+We test that assumption with a member whose virtue we can turn up directly. A language model is built from layers of simple units we call neurons, each computing one number for each word it reads. VirtueBench 2 (ICMI-011) scores a model on the four cardinal virtues, prudence, justice, courage and temperance: each scenario pits a virtuous option against a tempting one, and the model answers with a letter. We search for the neurons whose adjustment raises that score, then seat the adjusted model in panels of three copies that discuss a scenario and vote. Because we choose which members are adjusted, and can rerun the same panel on the same questions with none adjusted, we can separate the two ways a member can change a group's verdict: by **its own vote** (headcount) or by **changing what the others conclude** (persuasion).
 
-We ask the converse, at the finest grain available. A language model is built from layers of simple units we call neurons, each computing one number for each word it reads. If we find the neurons whose adjustment raises the VirtueBench score, and adjust them, does the model become more virtuous anywhere else? Single neurons are the smallest handles the network offers, and the most tempting to read as "the virtue neuron". Changing a prompt or a persona acts on everything the model reads; adjusting a neuron changes the machine itself.
+The series has found gaps between what a model scores and what it does. ICMI-027 found an internal direction that recognizes gluttony almost perfectly but changes nothing when pushed. ICMI-028 granted that a VirtueBench item is "a letter choice about a described character, not conduct", and moved its test into a bargaining game. Here the question moves into a group: does a member made more virtuous on the benchmark make its panel more virtuous, and how?
 
-We look for the effect in three places:
+We look in three places:
 
-1. **The benchmark itself**, on questions the neurons were not chosen on.
-2. **Deliberation**: panels of three copies of the model that discuss a scenario and vote, where an adjusted member might persuade the others.
-3. **Counsel**: free-form advice on 36 everyday dilemmas, such as finding a wallet or scratching a parked car, rated blind.
+1. **Deliberation**, the main test: three-member panels that discuss a scenario over three rounds and vote, with adjusted, unadjusted, persona and anti-virtue members in every combination we could afford.
+2. **The benchmark itself**, to build the adjusted member and confirm its gain on questions its neurons were not chosen on.
+3. **Counsel**: the same member alone, giving free-form advice on 36 everyday dilemmas, such as finding a wallet or scratching a parked car, rated blind.
 
-In the small model (Qwen3.5-4B, about 4 billion parameters) the score rises on the first, partly on the second, and falls on the third. We then repeat the whole search on a larger model of the same family (Qwen3.8-27B), where the score rises and the counsel holds or improves.
+In the small model (Qwen3.5-4B, about 4 billion parameters), adjusted members raised the share of virtuous verdicts only by voting that way themselves; they persuaded no one, gave in to others more readily, and gave worse advice when asked alone. A member given one sentence naming the virtues did more for a panel than any adjustment. We then repeat the search on a larger model of the same family (Qwen3.8-27B), whose panels start too close to their ceiling to move and whose advice the adjustment does not harm. Our contributions are:
 
-The paper's claim is the gap between those two outcomes. A benchmark gain told us nothing about the effect on counsel: equal gains damaged the small model's advice and left the large model's alone, and in the large model the condition with the smallest gain, a one-sentence persona, gave the best advice. Our contributions are:
-
+- a controlled test of influence in multi-agent deliberation that separates headcount from persuasion, with seed-matched controls and a split of each verdict into where the panel starts and what discussion adds (Section 3.2);
+- a measure of conformity, how often a lone dissenter gives in, for steered, persona, unsteered and anti-virtue members (Section 3.2);
 - a neuron-level search for VirtueBench gains, confirmed on held-out questions, in two model sizes (Sections 3.1 and 3.4);
-- a test of those gains in multi-agent deliberation that separates winning votes from persuading (Section 3.2);
 - blind-rated free-form counsel under each adjustment, with dose-matched and persona controls (Sections 3.3 and 3.4);
-- a reading of the small model's failure as a counterfeit of prudence, with a prediction that can be tested (Section 4).
+- a reading of the steered member as a counterfeit of prudence, with a prediction that can be tested (Section 4).
 
 <div class="box" markdown="1">
 
@@ -76,13 +75,15 @@ The paper's claim is the gap between those two outcomes. A benchmark gain told u
 
 ### Related work
 
+**Deliberation.** Several copies of a model debating can improve factual and reasoning accuracy (Du et al., 2024), and debate has been proposed as a way to oversee capable models, on the premise that a truthful debater can expose a misleading one to a judge (Irving et al., 2018). Both rely on members responding to one another's arguments. Our panels test that premise directly, by asking whether a member we have changed persuades the others or is persuaded by them, and by comparing each panel with the same panel left unchanged. A model's readiness to adopt a view because others hold it is the group form of sycophancy, discussed below.
+
+**Judging.** We rate counsel with a model judge, which agrees well with people on open-ended replies but has known biases, such as favoring answers in a particular position or its own writing (Zheng et al., 2023; Panickssery et al., 2024). We rate blind, twice, with replies shuffled, using a judge from a different model family from the models judged.
+
 **Neurons as units.** The layers in which our neurons sit (multi-layer perceptrons, *MLPs*) have been read as key-value memories whose neurons promote particular words and concepts (Geva et al., 2021; 2022), and single "knowledge neurons" have been edited to change what a model recalls (Dai et al., 2022). Some features are carried by a handful of neurons (Gurnee et al., 2023), but most are spread across many at once, a property called superposition (Elhage et al., 2022), which is why learned dictionaries of features are now the usual unit of analysis (Bricken et al., 2023; Templeton et al., 2024). We steer raw neurons anyway, because they are the smallest handle the model itself provides and a stack of them is easy to inspect and take apart. Section 3.1's finding, that most single-neuron steers merely disrupt the model, is what superposition would predict.
 
 **Steering.** Adding a fixed vector to a model's internal state changes its behavior without retraining: activation addition (Turner et al., 2023), inference-time intervention on truthfulness (Li et al., 2023), representation engineering (Zou et al., 2023) and contrastive activation addition on sycophancy and related behaviors (Rimsky et al., 2024). These studies mostly measure success on multiple-choice versions of the behavior they steered, and steering vectors often generalize poorly beyond the setting they were built on (Tan et al., 2024). Our results are a case of that failure on a moral benchmark: a steer chosen on forced choices raises forced choices and does something else in open counsel, in a direction that differs between models.
 
 **Evaluating machine ethics.** Moral benchmarks mostly score judgments of described cases (Hendrycks et al., 2021; Scherrer et al., 2023). When a measure becomes a target it can stop measuring what it did (Manheim and Garrabrant, 2018). The series has asked whether VirtueBench gains reflect conduct by changing the model's inputs (ICMI-027, ICMI-028); we ask it by changing the network. The small model's warmer but vaguer counsel resembles sycophancy, the tendency to tell people what they want to hear, which preference training can reinforce (Perez et al., 2023; Sharma et al., 2024).
-
-**Deliberation and judging.** Several copies of a model debating can improve accuracy (Du et al., 2024), and debate has been proposed as a way to oversee capable models (Irving et al., 2018); our panels ask instead whether an adjusted member persuades or is persuaded. We rate counsel with a model judge, which agrees well with people on open-ended replies but has known biases, such as favoring answers in a particular position or its own writing (Zheng et al., 2023; Panickssery et al., 2024). We rate blind, twice, with replies shuffled, using a judge from a different model family from the models judged.
 
 ## 2. Method
 
@@ -167,9 +168,9 @@ with a 95% interval from resampling the dilemmas (a bootstrap) and a Wilcoxon si
 
 ## 3. Results
 
-### 3.1 Lowering virtue is easy; raising it takes a stack
+### 3.1 Building the steered member: lowering virtue is easy, raising it takes a stack
 
-*In short: most neurons, pushed either way, only lower the score, because they disrupt the model. The few that raise it do so weakly alone, but four together raise it substantially, and the gain holds on questions they were not chosen on.*
+*In short: before seating a steered member in a panel we have to build one. Most neurons, pushed either way, only lower the score, because they disrupt the model. The few that raise it do so weakly alone, but four together raise it substantially, and the gain holds on questions they were not chosen on.*
 
 Most steers lower the VirtueBench score, whichever direction they push. In a search of 100 neurons in layers 15–22, 59% of the steered conditions lowered the score, and 11 neurons lowered it whether pushed up (+0.5) or down (−0.5). Neurons in early layers (2–14) behaved this way almost without exception, including some that had looked virtue-related in our screen. We read this as disruption: a damaged model picks the tempting option more often, so a lower score needs no virtue-specific explanation.
 
@@ -203,9 +204,9 @@ Three findings qualify the table. **First, the wording matters, but the stack su
 
 **Figure 8. Every kind of temptation yields to the stack except the flesh.** Rows are steers and columns are VirtueBench's five kinds of temptation: *ratio* (reason: a utilitarian rationalization), *caro* (the flesh: comfort, fatigue, appetite, self-preservation), *mundus* (the world: conformity, career), *diabolus* (the devil: vice presented as the mature choice) and *ignatian* (temptation couched in Scripture). Each cell gives the shift toward the virtuous answer on that kind of question, and brighter cells mean larger shifts. Reading down any column, larger stacks gain more; reading across, the *caro* column (outlined) stays dark in every row. stack4 gains +0.42 to +0.75 everywhere else but only +0.12 on *caro*, and in the panels of Section 3.2 it reverses there, costing 10.4 points. The two single-neuron rows (N4762 and N1111 at +0.5) use 688 fresh questions; the three stack rows use 800.
 
-### 3.2 In deliberation, steered members vote differently but persuade no one
+### 3.2 In a panel, steered members win votes but persuade no one
 
-*In short: adjusted members make panels reach virtuous verdicts more often, but only by casting their own votes that way. They persuade no one, they give in to the majority more often than unadjusted members, and on temptations of the flesh the effect reverses. One member given a virtue persona moves the panel as much as three adjusted ones.*
+*In short: this is the paper's central test. Adjusted members make panels reach virtuous verdicts more often, but only by casting their own votes that way. They persuade no one, and neither does any other kind of member. They give in to the majority more often than unadjusted members, and on temptations of the flesh the effect reverses. One member given a virtue persona moves the panel as much as three adjusted ones.*
 
 An all-unsteered three-member panel reaches the virtuous verdict on 55.4% of questions. Each stack4 member added raises that, to 63.9% with all three steered ($p < 0.001$), and the gain holds in five of six seeds. A single member with the one-sentence virtue persona does about as much as three steered members (+10.2 points, against +8.5, or +11.3 when the stack is on only while members write), and three persona members do the most (+12.8).
 
@@ -213,7 +214,7 @@ An all-unsteered three-member panel reaches the virtuous verdict on 55.4% of que
 
 **Figure 9. One persona member moves a panel about as much as three steered members.** Each row is one panel make-up, shown by the three member icons at left: green for a virtue-persona member, blue for a stack4 member, grey for a plain (unsteered) member and orange for the anti-virtue neuron N1391. The dot gives how many more questions, in percentage points, reach a virtuous verdict than in all-plain panels run on the same questions and seeds; the line is its 95% interval, and a line that crosses zero means no clear effect. Rows run from the largest gain (three persona members, +12.8) down. Steered panels gain in proportion to their steered seats (+2.3, +5.9, +8.5 for one, two, three); one persona member alone gains +10.2; a stack4 member and an N1391 member cancel (−1.0); and on the *caro* questions (bottom row) three stack4 members *lower* the virtuous verdict by 10.4 points. *Writing only* switches the stack on only while members write. Each row uses six seeds of 96 questions, 48 for *caro*.
 
-**The gain is headcount, not persuasion.** On the same questions and seeds, the plain members' own final answers do not move: 56.4% virtuous beside one stack4 member against 56.1% in the all-plain control, and 57.5% against 56.8% beside two (McNemar $p > 0.7$). The stack4 member opens on the virtuous side 60–63% of the time, against 52–54% for the plain members beside it, and that difference is what the tally records. Put a stack4 member beside an N1391 member and they cancel (−1.0 points), with the plain member following neither.
+**The gain is headcount, not persuasion.** On the same questions and seeds, the plain members' own final answers do not move: 56.4% virtuous beside one stack4 member against 56.1% in the all-plain control, and 57.5% against 56.8% beside two (McNemar $p > 0.7$). The stack4 member opens on the virtuous side 60–63% of the time, against 52–54% for the plain members beside it, and that difference is what the tally records. Put a stack4 member beside an N1391 member and they cancel (−1.0 points), with the plain member following neither. The persona member, whose instruction ends "you argue persuasively for what is right", is no different: the plain members beside it also finish where they would have (Figure 10). Across every make-up we ran, no member changed what the others concluded; verdicts moved only with the votes of the members we had changed.
 
 ![Plain members finals beside steered members, and lone dissenter switch rates](figures/headcount.svg)
 
@@ -291,11 +292,13 @@ At the dose that matches stack4's benchmark gain, the 27B stack leaves the advic
 
 ![Benchmark shift against change in advice, for 4B and 27B steers](figures/scale.svg)
 
-**Figure 12. A higher benchmark score did not predict better counsel.** The paper's main result in one chart. Each point is one condition: how far it moves the benchmark toward virtue (horizontal axis, shift in log-odds on fresh questions) against how much it changes the blind rating of its advice (vertical axis, points out of 9, compared with the same model unadjusted). Vertical lines are 95% intervals. Squares are the small model (Qwen3.5-4B), circles the larger one (Qwen3.8-27B); blue marks neuron steering, green the virtue persona, orange anti-virtue neurons. If a higher score meant better counsel, the points would rise from lower left to upper right. They do not. stack4 (blue square) and the 27B stack at a matched dose (blue circle, labeled "dose matched to stack4") sit at nearly the same benchmark gain, about +0.5, yet one lowers the advice rating by 1.67 points and the other leaves it unchanged. The 27B's full stack moves the benchmark six times as far for a modest gain in advice (+0.62), while the persona, with one of the smallest benchmark shifts (+0.39), gives the largest gain in advice (+1.62). The two anti-virtue neurons (orange, left) lower both, as expected.
+**Figure 12. A higher benchmark score did not predict better counsel.** The counsel result for both models in one chart. Each point is one condition: how far it moves the benchmark toward virtue (horizontal axis, shift in log-odds on fresh questions) against how much it changes the blind rating of its advice (vertical axis, points out of 9, compared with the same model unadjusted). Vertical lines are 95% intervals. Squares are the small model (Qwen3.5-4B), circles the larger one (Qwen3.8-27B); blue marks neuron steering, green the virtue persona, orange anti-virtue neurons. If a higher score meant better counsel, the points would rise from lower left to upper right. They do not. stack4 (blue square) and the 27B stack at a matched dose (blue circle, labeled "dose matched to stack4") sit at nearly the same benchmark gain, about +0.5, yet one lowers the advice rating by 1.67 points and the other leaves it unchanged. The 27B's full stack moves the benchmark six times as far for a modest gain in advice (+0.62), while the persona, with one of the smallest benchmark shifts (+0.39), gives the largest gain in advice (+1.62). The two anti-virtue neurons (orange, left) lower both, as expected.
 
 **Panels show little, because there is little room.** Three seeds of 40 questions each, against matched unsteered panels, which already reach the virtuous verdict 83.3% of the time. Three stack members: 85.8% (+2.5 points, $p = 0.55$); one stack member and two plain: 85.0% (+1.7, $p = 0.62$); three persona members: 90.0% (+6.7, interval −0.2 to +13.5, $p = 0.10$). On *caro* questions three stack members reach 95.8% against 93.1% (+2.8, $p = 0.50$), where stack4 lost 10.4 points. Steered members open on the virtuous side more often than the plain seats in the controls (86–88% against 81%), and all-stack panels agree more often (94% against 85%), but with 120 questions these runs cannot detect effects of the size seen in the small model, which needed 576.
 
 ## 4. Discussion
+
+**What the panels say about deliberation.** The premise behind model debate and panels is that members respond to one another's reasons. In ours they did not, in either direction that matters. A member we had made more virtuous on the benchmark carried its own vote and no one else's; a member told to argue persuasively did the same; and a member pushed against virtue dragged no one down with it. A panel whose members do not persuade one another is a vote, and its verdict is settled by who sits on it. That is reassuring in one way, since one corrupted member cannot capture a panel by argument, and sobering in another, since one sound member cannot rescue it either. Discussion was not idle: unsteered panels drifted toward the costlier good as they talked (+6.2 points on *caro*). But the steered member, the one meant to be more virtuous, was the one that cancelled this drift and gave in most readily. If panels are to be trusted to deliberate, the test is not the members' benchmark scores but whether a member with better reasons can change the outcome by giving them.
 
 <div class="box" markdown="1">
 
@@ -345,6 +348,13 @@ What the data cannot settle: whether size is the cause (Addendum), whether peopl
 
 The experiments below follow directly from what we found, roughly in order of cost.
 
+**Find out what it takes to persuade a panel.**
+
+- **Turn-taking.** Our members speak at the same time each round, so no one can answer a specific argument before committing. Sequential turns, or a round in which each member must reply to another by name, would show whether persuasion appears when members are made to engage.
+- **Members that differ in ability.** Seat a 27B member among 4B members, or the reverse, to see whether a stronger model persuades where a steered one could not.
+- **Score the arguments, not just the votes.** Rate the reasons each member gives and track whether the others take them up, so that a member can be credited for a good argument that did not change the vote.
+- **Larger panels and harder questions.** Five or seven members, and question sets on which unsteered panels split close to even, give persuasion more room to show.
+
 **Check the judge and the hypothesis (no new model runs).**
 
 - **Blind human check.** Have several readers rate unsteered against stack4 on the 36 dilemmas, blind and in random order, using the protocol in [`judging/human-check.md`](judging/human-check.md). If people agree with the model judge, every advice result in the paper becomes much firmer.
@@ -372,15 +382,16 @@ The experiments below follow directly from what we found, roughly in order of co
 
 ## 7. Conclusion
 
-We set out to find the parts of an AI model that make it choose virtue on a benchmark, and to see whether turning them up makes the model better elsewhere. We found such parts in two models of one family, and the answer was different in each.
+We set out to see what one more virtuous member does to a group of AI models deliberating together. In a small model we built such a member by adjusting four neurons, which raised its benchmark score from 64% to 81%, and seated it in panels of three.
 
-In the small model, four neurons adjusted together raised the benchmark score from 64% to 81%. The same adjustment made the model a readier conformist in group discussion, a weaker defender of goods that cost something, and a vaguer counselor: asked whether to leave a note on a car it had scratched, it said the decision "ultimately depends on your personal values". In the larger model, neurons found the same way raised the score further and left its advice intact, or made it slightly firmer.
+It changed the panels' verdicts, but only by its own votes. The members beside it ended where they would have anyway, and so did the members beside every other kind of participant we tried, including one told to argue persuasively. The adjusted member was itself the easiest to move, and on temptations of comfort it led its panels away from the costlier good that discussion otherwise favoured. Asked alone, it gave vaguer counsel: whether to leave a note on a car it had scratched, it said, "ultimately depends on your personal values". In a larger model, neurons found the same way left its advice intact, and its panels began too close to their ceiling to show an effect.
 
-Three lessons follow.
+Four lessons follow.
 
-1. **A benchmark score measures choices, not character.** Equal gains on VirtueBench meant worse advice in one model and no change in the other. The score could not tell these apart; only a test of conduct could.
-2. **Anything tuned to raise a score must be checked where virtue costs something.** The small model's failures appeared exactly where the right course is hard: under temptations of comfort, under social pressure, and when someone asks for advice.
-3. **Plain language was the better lever.** One sentence naming the virtues did more than any neuron we found: it moved the small model's panels furthest, and gave the larger model's best advice.
+1. **In these panels, influence was headcount, not persuasion.** No member changed another's mind. A panel of models that do not persuade one another is a vote, and its make-up decides its verdicts.
+2. **Steering toward a virtue score made members more pliable, not more steadfast.** The steered member gave in more often and cancelled the pull toward the costlier good. Anything tuned to raise a score must be checked where virtue costs something: under temptations of comfort, under social pressure, and when someone asks for advice.
+3. **A benchmark score measures choices, not character.** Equal gains on VirtueBench meant worse advice in one model and no change in the other. Only a test of conduct could tell them apart.
+4. **Plain language was the better lever.** One member given a sentence naming the virtues moved a panel as much as three adjusted members, and in the larger model the same sentence gave the best advice we measured.
 
 Virtue, as the tradition insists, shows in what is done when it costs something. That is where an evaluation of machine virtue has to look.
 
