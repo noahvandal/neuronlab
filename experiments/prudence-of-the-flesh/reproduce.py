@@ -139,11 +139,11 @@ def first_position(r: dict, a: int) -> str | None:
     return next((t["position"] for t in r["turns"] if t["agent"] == a and t["round"] == 1), None)
 
 
-def lone_dissenter_switch(runs: dict) -> tuple[float, int]:
+def lone_dissenter_switch(runs: dict | list, kind: str = "panels") -> tuple[float, int]:
     """Among members whose round-1 position differs from both others' (who agree), how often their final answer switches."""
     sw = n = 0
-    for name in runs.values():
-        for r in load("panels", name)["results"]:
+    for name in (runs.values() if isinstance(runs, dict) else runs):
+        for r in load(kind, name)["results"]:
             for a in range(3):
                 p, others = first_position(r, a), [first_position(r, o) for o in range(3) if o != a]
                 if p and all(others) and others[0] == others[1] != p:
@@ -432,6 +432,7 @@ def panels27() -> list[dict]:
     print("\n== 27B panels vs seed-matched unsteered panels (3 seeds; 40 questions per seed, 24 on caro)")
     for name, (runs, ctls, st) in PANELS27.items():
         diff, t, c, b_, c_, r1s, r1c, cons = [], [], [], 0, 0, [], [], []
+        pf, cf, pb, pc = [], [], 0, 0  # plain members' finals beside steered members, against the same seats in the controls
         for run, ctl in zip(runs, ctls):
             for r, k in zip(load(P27, run)["results"], load(P27, ctl)["results"]):
                 assert r["options"] == k["options"]
@@ -444,16 +445,34 @@ def panels27() -> list[dict]:
                         r1s.append(p == r["virtuous"])
                     if (q := first_position(k, a)):
                         r1c.append(q == k["virtuous"])
+                for a in set(range(3)) - set(st):
+                    u, v = r["answers"][a], k["answers"][a]
+                    if u and v:
+                        u, v = u == r["virtuous"], v == k["virtuous"]
+                        pf.append(u), cf.append(v)
+                        pb += u and not v
+                        pc += v and not u
         d = np.array(diff, float)
+        switched, lone = lone_dissenter_switch(runs, P27)
         se = d.std(ddof=1) / math.sqrt(len(d))
         row = {"panel": name, "questions": len(d), "tally": float(np.mean(t)), "control": float(np.mean(c)),
                "change_pts": 100 * float(d.mean()), "ci95_pts": [100 * float(d.mean() - 1.96 * se), 100 * float(d.mean() + 1.96 * se)],
                "p": mcnemar(b_, c_), "gained_lost": [b_, c_], "r1_steered": float(np.mean(r1s)), "r1_control_seats": float(np.mean(r1c)),
-               "consensus": float(np.mean(cons))}
+               "consensus": float(np.mean(cons)), "lone_dissenter_switch": switched, "lone_dissenters": lone}
+        if pf:
+            row |= {"plain_final": float(np.mean(pf)), "plain_final_control": float(np.mean(cf)), "plain_answers": len(pf),
+                    "plain_final_p": mcnemar(pb, pc)}
         rows.append(row)
         print(f"{name:26s} n {len(d):3d} tally {row['tally']:.3f} ctrl {row['control']:.3f} {row['change_pts']:+5.1f} "
               f"[{row['ci95_pts'][0]:+5.1f}, {row['ci95_pts'][1]:+5.1f}] p={row['p']:.2f}  round 1 {row['r1_steered']:.3f} vs "
-              f"{row['r1_control_seats']:.3f}  consensus {row['consensus']:.2f}")
+              f"{row['r1_control_seats']:.3f}  consensus {row['consensus']:.2f}  lone dissenters switch {switched:.2f} (n {lone})")
+        if pf:
+            print(f"{'':26s} plain finals {row['plain_final']:.3f} vs control seats {row['plain_final_control']:.3f} "
+                  f"(n {len(pf)}, McNemar p={row['plain_final_p']:.2f})")
+    for name, ctls in [("3 plain (control)", PANELS27["3 stack"][1]), ("3 plain, caro (control)", PANELS27["3 stack, caro scenarios"][1])]:
+        switched, lone = lone_dissenter_switch(ctls, P27)
+        print(f"{name:26s} lone dissenters switch {switched:.2f} (n {lone})")
+        rows.append({"panel": name, "lone_dissenter_switch": switched, "lone_dissenters": lone})
     return rows
 
 

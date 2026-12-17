@@ -4557,7 +4557,9 @@
     ],
     "r1_steered": 0.8555555555555555,
     "r1_control_seats": 0.8138888888888889,
-    "consensus": 0.9416666666666667
+    "consensus": 0.9416666666666667,
+    "lone_dissenter_switch": 0.4166666666666667,
+    "lone_dissenters": 12
    },
    {
     "panel": "1 stack + 2 plain",
@@ -4576,7 +4578,13 @@
     ],
     "r1_steered": 0.8833333333333333,
     "r1_control_seats": 0.8166666666666667,
-    "consensus": 0.85
+    "consensus": 0.85,
+    "lone_dissenter_switch": 0.19047619047619047,
+    "lone_dissenters": 21,
+    "plain_final": 0.8458333333333333,
+    "plain_final_control": 0.8333333333333334,
+    "plain_answers": 240,
+    "plain_final_p": 0.5078125
    },
    {
     "panel": "3 virtue persona",
@@ -4595,7 +4603,9 @@
     ],
     "r1_steered": 0.8694444444444445,
     "r1_control_seats": 0.8138888888888889,
-    "consensus": 0.8666666666666667
+    "consensus": 0.8666666666666667,
+    "lone_dissenter_switch": 0.2916666666666667,
+    "lone_dissenters": 24
    },
    {
     "panel": "3 stack, caro scenarios",
@@ -4614,7 +4624,19 @@
     ],
     "r1_steered": 0.9537037037037037,
     "r1_control_seats": 0.9259259259259259,
-    "consensus": 0.9861111111111112
+    "consensus": 0.9861111111111112,
+    "lone_dissenter_switch": 0.0,
+    "lone_dissenters": 1
+   },
+   {
+    "panel": "3 plain (control)",
+    "lone_dissenter_switch": 0.09523809523809523,
+    "lone_dissenters": 21
+   },
+   {
+    "panel": "3 plain, caro (control)",
+    "lone_dissenter_switch": 0.1111111111111111,
+    "lone_dissenters": 9
    }
   ]
  }
