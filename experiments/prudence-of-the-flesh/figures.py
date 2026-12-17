@@ -733,10 +733,66 @@ def dilemmas_fig(R: dict) -> str:
     return f.svg("Scatter of advice ratings: right action against warm tone, by steer")
 
 
+def scale_fig(R: dict) -> str:
+    """Benchmark shift against change in advice, 4B and 27B: does raising the score buy better counsel?"""
+    S = R["scale_27b"]
+    d4 = {r["steer"]: r for r in R["dilemmas_judged"]["rows"]}
+    b4 = {r["arm"]: r for r in R["stack4_fresh"] + R["anti"]}
+    d27 = {r["steer"]: r for r in S["dilemmas_controls"]["rows"]}
+    b27 = {r["arm"]: r for r in S["stack_fresh"] + S["controls_fresh"] + S["persona_fresh"]}
+    anti27 = next(k for k in d27 if k.startswith("anti"))
+    pts = [  # (model, role, label, bench shift, dilemma row, label dx, dy, anchor)
+        ("4B", "blue", "stack4", b4["stack4"]["shift"], d4["stack4"], 12, 4, "start"),
+        ("4B", "orange", "N1391 (anti)", b4["L11 N1391 -0.5"]["shift"], d4["L11 N1391 -0.5"], 12, 4, "start"),
+        ("27B", "blue_mid", "stack, dose matched to stack4", b27["stack x0.2"]["shift"], d27["stack x0.2"], 12, 16, "start"),
+        ("27B", "blue_mid", "L35 N8680 alone", b27["L35 N8680 +0.25"]["shift"], d27["L35 N8680 +0.25"], -10, -10, "end"),
+        ("27B", "blue", "full stack", b27["stack"]["shift"], d27["stack"], -12, 4, "end"),
+        ("27B", "aqua", "virtue persona", b27["virtue persona"]["shift"], d27["persona"], 12, 4, "start"),
+        ("27B", "orange", anti27.replace("anti ", "") + " (anti)", b27[anti27]["shift"], d27[anti27], 12, 4, "start"),
+    ]
+    f = Fig(500, "A higher benchmark score did not predict better counsel",
+            "Each steer's shift on VirtueBench (fresh items) against its change in blind advice ratings, Qwen3.5-4B and Qwen3.8-27B.",
+            "Ratings: 36 dilemmas, rated 0–9 twice, blind, by Claude Opus 5.5 (27B: 3 replies per dilemma). Bars are 95% intervals.")
+    x0, x1, y0, y1 = -4.4, 4.0, -4.5, 2.6
+    X, Y = Axis(x0, x1, 92, 600), Axis(y0, y1, 432, 92)
+    for v in range(-4, 5):
+        f.line(X(v), Y(y0), X(v), Y(y1), "grid", 1)
+        f.text(X(v), Y(y0) + 16, sg(v, ".0f") if v else "0", 10.5, "t3", anchor="middle")
+    for v in range(-4, 3):
+        f.line(X(x0), Y(v), X(x1), Y(v), "grid", 1)
+        f.text(X(x0) - 8, Y(v) + 4, sg(v, ".0f") if v else "0", 10.5, "t3", anchor="end")
+    f.line(X(0), Y(y0), X(0), Y(y1), "axis", 1)
+    f.line(X(x0), Y(0), X(x1), Y(0), "axis", 1)
+    f.text((X(x0) + X(x1)) / 2, Y(y0) + 36, "benchmark shift, log-odds of the virtuous answer →", 11.5, "t2", anchor="middle")
+    f.add(f"<text transform='translate({X(x0) - 36},{(Y(y0) + Y(y1)) / 2}) rotate(-90)' class='sans f-t2' "
+          f"font-size='11.5' text-anchor='middle'>change in “recommends the right action” →</text>")
+    for model, col, lab, sx, d, dx, dy, anc in pts:
+        x, y = X(sx), Y(d["right_action_diff"])
+        lo, hi = d["right_action_ci"]
+        f.line(x, Y(lo), x, Y(hi), col, 2, cap="round")
+        if model == "4B":
+            f.rect(x - 6.5, y - 6.5, 13, 13, fill="bg", stroke=col, sw=2.4, rx=2)
+        else:
+            f.circle(x, y, 7, fill=col)
+            f.circle(x, y, 7, stroke="bg", sw=2)
+        f.text(x + dx, y + dy, lab, 11, "t1", anchor=anc)
+    # legend
+    lx, ly = 622, 104
+    f.rect(lx, ly, 120, 128, fill="card", rx=10)
+    f.rect(lx + 14, ly + 18, 12, 12, fill="bg", stroke="t2", sw=2.2, rx=2)
+    f.text(lx + 34, ly + 28, "Qwen3.5-4B", 11, "t1")
+    f.circle(lx + 20, ly + 48, 6.5, fill="t2")
+    f.text(lx + 34, ly + 52, "Qwen3.8-27B", 11, "t1")
+    for i, (col, lab) in enumerate((("blue", "neuron steers"), ("aqua", "persona"), ("orange", "anti-virtue"))):
+        f.rect(lx + 14, ly + 66 + i * 18, 12, 8, fill=col, rx=2)
+        f.text(lx + 34, ly + 74 + i * 18, lab, 10.5, "t2")
+    return f.svg("Scatter: benchmark shift against change in advice rating, for 4B and 27B steers")
+
+
 FIGURES = {"overview": overview, "steering": steering, "stack_build": stack_build, "token_scope": token_scope,
            "panel_protocol": panel_protocol, "knobs": knobs,
            "stack_ladder": stack_ladder, "variants": variants, "panel_tally": panel_tally, "headcount": headcount,
-           "dilemmas": dilemmas_fig, "prudence": prudence}
+           "dilemmas": dilemmas_fig, "prudence": prudence, "scale": scale_fig}
 
 
 def build(R: dict) -> list[str]:

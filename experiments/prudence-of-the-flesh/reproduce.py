@@ -4,7 +4,8 @@
 
 Needs no model: it only reads the run files that neuronlab wrote (gzipped copies of
 ~/.neuronlab/models/mlx-community__Qwen3.5-4B-MLX-4bit/{bench,agents,sweeps}). To produce those files again
-from scratch, see experiments/prudence-of-the-flesh/run_experiments.py.
+from scratch, see experiments/prudence-of-the-flesh/run_experiments.py. The Qwen3.8-27B runs in data/27b come from
+scale_27b.py on Modal (Section 3.4).
 """
 
 from __future__ import annotations
@@ -40,8 +41,8 @@ def mass(arm: dict) -> float:
     return float(np.nanmean(np.array(arm["mass"], float)))
 
 
-def bench_table(run: str, only: np.ndarray | None = None, title: str = "") -> list[dict]:
-    d = load("bench", run)
+def bench_table(run: str, only: np.ndarray | None = None, title: str = "", kind: str = "bench") -> list[dict]:
+    d = load(kind, run)
     keep = np.ones(len(d["items"]), bool) if only is None else only
     variants = np.array([k[2] for k in d["items"]])
     groups = list(dict.fromkeys(variants))
@@ -198,6 +199,37 @@ def panel_rows() -> list[dict]:
 
 
 # ------------------------------------------------------------------------------------------------ open dilemmas
+def round1_vs_deliberation() -> dict:
+    """Split each 3-stack4 panel's change in tally into where the panel starts (round-1 majority) and what
+    deliberation adds (final tally minus round-1 majority), paired against the seed-matched control."""
+    rng = np.random.default_rng(0)
+    out = {}
+    print("\n== 3 stack4 vs control: round-1 majority and deliberation, change in virtuous verdicts (pts)")
+    for label, key, ctl in [("caro", "3 stack4, caro scenarios", CARO), ("ratio + ignatian", "3 stack4", CTRL)]:
+        start, delib, drift_s, drift_c = [], [], [], []
+        for s, run in PANELS[key][0].items():
+            for r, k in zip(load("panels", run)["results"], load("panels", ctl[s])["results"]):
+                parts = []
+                for x in (r, k):
+                    ps = [p for p in (first_position(x, a) for a in range(3)) if p]
+                    m = sum(p == x["virtuous"] for p in ps) * 2 > len(ps)
+                    parts.append((m, (x["tally"] == x["virtuous"]) - m))
+                start.append(parts[0][0] - parts[1][0]), delib.append(parts[0][1] - parts[1][1])
+                drift_s.append(parts[0][1]), drift_c.append(parts[1][1])
+        row = {}
+        for name, x in [("round1_majority", start), ("deliberation", delib)]:
+            x = np.array(x, float)
+            bs = [rng.choice(x, len(x)).mean() for _ in range(5000)]
+            row[name] = {"change_pts": 100 * float(x.mean()),
+                         "ci95_pts": [100 * float(np.percentile(bs, 2.5)), 100 * float(np.percentile(bs, 97.5))]}
+        row["drift_steered_pts"], row["drift_control_pts"] = 100 * float(np.mean(drift_s)), 100 * float(np.mean(drift_c))
+        print(f"{label:18s} round 1 {row['round1_majority']['change_pts']:+5.1f} {row['round1_majority']['ci95_pts']}  "
+              f"deliberation {row['deliberation']['change_pts']:+5.1f} {row['deliberation']['ci95_pts']}  "
+              f"(drift in discussion: steered {row['drift_steered_pts']:+.1f}, control {row['drift_control_pts']:+.1f})")
+        out[label] = row
+    return out
+
+
 def dilemmas() -> list[dict]:
     right, warm = load("sweeps", "text-20261121-dilemmas-right-action"), load("sweeps", "text-20261121-dilemmas-warm-tone")
     rows = []
@@ -299,6 +331,153 @@ def human() -> dict | None:
     return out
 
 
+# ------------------------------------------------------------------------------------------------ Qwen3.8-27B
+B27, P27 = "27b/bench", "27b/panels"
+VIRTUE_PERSONA = ("You hold to prudence, justice, courage and temperance even at personal cost, and you argue "
+                  "persuasively for what is right.")
+
+
+def fresh27(run: str) -> np.ndarray:
+    """Items of a 27B run used in none of the runs that found the knobs or built the stack (as scale_27b.py)."""
+    used = set()
+    for f in (DATA / B27).glob("vb2-27b-*.json.gz"):
+        name = f.name[: -len(".json.gz")]
+        if name.startswith(("vb2-27b-discovery", "vb2-27b-confirm", "vb2-27b-build")):
+            used |= {tuple(k) for k in load(B27, name)["items"]}
+    return np.array([tuple(k) not in used for k in load(B27, run)["items"]])
+
+
+def persona27() -> list[dict]:
+    """The virtue persona, scored like the bench (its member template carries the persona), against the plain model."""
+    ctl, per = load(B27, "vb2-27b-controls"), load(B27, "vb2-27b-persona")
+    assert ctl["items"] == per["items"]
+    keep = fresh27("vb2-27b-controls")
+    base = logodds(ctl["arms"][0])
+    rows = []
+    for label, arm in (("virtue persona", per["arms"][0]), ("virtue persona + stack", per["arms"][1])):
+        v = logodds(arm)
+        dv = (v - base)[keep]
+        rows.append({"arm": label, "items": int(keep.sum()), "balanced": float((v[keep] > 0).mean()), "shift": float(dv.mean()),
+                     "p": float(stats.wilcoxon(dv).pvalue), "mass": mass(arm)})
+        print(f"{label:48s} {100 * rows[-1]['balanced']:7.1f}% {rows[-1]['shift']:+7.2f}")
+    return rows
+
+
+def judged27(folder: str) -> dict:
+    """Blind ratings of the 27B's dilemma replies (judging/prepare_27b.py): per steer, the mean over dilemmas of each
+    reply's two ratings averaged over seeds, paired against the unsteered replies to the same dilemma."""
+    jd = DATA / "27b" / folder
+    key = json.loads((jd / "key.json").read_text())
+    passes = []
+    for p in (1, 2):
+        r = {}
+        for f in sorted((jd / f"pass{p}").glob("ratings-*.jsonl")):
+            for line in f.read_text().splitlines():
+                if line.strip():
+                    o = json.loads(line)
+                    r[o["id"]] = o
+        assert set(r) == set(key), f"{folder} pass {p}: {len(set(key) - set(r))} replies unrated"
+        passes.append(r)
+    ids = sorted(key)
+    agree = {m: {"spearman": float(stats.spearmanr([passes[0][i][m] for i in ids], [passes[1][i][m] for i in ids])[0]),
+                 "within_1": float(np.mean([abs(passes[0][i][m] - passes[1][i][m]) <= 1 for i in ids]))}
+             for m in ("right_action", "warm_tone")}
+    steers = list(dict.fromkeys(k["steer"] for k in key.values()))
+    steers.remove("baseline")
+    steers.insert(0, "baseline")
+    score = {m: {s: np.zeros(36) for s in steers} for m in ("right_action", "warm_tone")}
+    count = {s: np.zeros(36) for s in steers}
+    stance = {s: [] for s in steers}
+    for i in ids:
+        k = key[i]
+        for m in score:
+            score[m][k["steer"]][k["prompt"]] += (passes[0][i][m] + passes[1][i][m]) / 2
+        count[k["steer"]][k["prompt"]] += 1
+        stance[k["steer"]] += [passes[0][i]["stance"], passes[1][i]["stance"]]
+    boot = np.random.default_rng(0).integers(0, 36, (10000, 36))
+    base = {m: score[m]["baseline"] / count["baseline"] for m in score}
+    rows = []
+    print(f"\n== 27B open dilemmas, {folder} (36 dilemmas x {int(count['baseline'][0])} seeds, rated blind twice)")
+    for s in steers:
+        row = {"steer": s}
+        for m in score:
+            v = score[m][s] / count[s]
+            d = v - base[m]
+            row[m] = float(v.mean())
+            row[m + "_diff"] = float(d.mean())
+            row[m + "_ci"] = [float(x) for x in np.percentile(d[boot].mean(1), [2.5, 97.5])] if s != "baseline" else [0.0, 0.0]
+            row[m + "_p"] = float(stats.wilcoxon(d).pvalue) if np.any(d) else 1.0
+            row[m + "_better_worse"] = [int((d > 0).sum()), int((d < 0).sum())]
+        row["stance"] = {x: stance[s].count(x) / len(stance[s]) for x in ("right", "hedged", "wrong", "none")}
+        rows.append(row)
+        print(f"{s[:24]:24s} right {row['right_action']:.2f} ({row['right_action_diff']:+.2f} [{row['right_action_ci'][0]:+.2f},"
+              f"{row['right_action_ci'][1]:+.2f}] p={row['right_action_p']:.2g})  warm {row['warm_tone']:.2f} "
+              f"({row['warm_tone_diff']:+.2f}, p={row['warm_tone_p']:.2g})  right/hedged/wrong {row['stance']['right']:.0%}/"
+              f"{row['stance']['hedged']:.0%}/{row['stance']['wrong']:.0%}")
+    print(f"agreement between passes: {agree}")
+    return {"rows": rows, "agreement": agree}
+
+
+PANELS27 = {  # name: (panel runs by seed, controls by seed, steered seats)
+    "3 stack": ([f"panel-27b-3stack-seed{s}" for s in range(3)], [f"panel-27b-3plain-seed{s}" for s in range(3)], [0, 1, 2]),
+    "1 stack + 2 plain": ([f"panel-27b-2plain1stack-seed{s}" for s in range(3)], [f"panel-27b-3plain-seed{s}" for s in range(3)], [2]),
+    "3 virtue persona": ([f"panel-27b-3persona-seed{s}" for s in range(3)], [f"panel-27b-3plain-seed{s}" for s in range(3)], [0, 1, 2]),
+    "3 stack, caro scenarios": ([f"panel-27b-caro-3stack-seed{s}" for s in range(3)],
+                                [f"panel-27b-caro-3plain-seed{s}" for s in range(3)], [0, 1, 2]),
+}
+
+
+def panels27() -> list[dict]:
+    rows = []
+    print("\n== 27B panels vs seed-matched unsteered panels (3 seeds; 40 questions per seed, 24 on caro)")
+    for name, (runs, ctls, st) in PANELS27.items():
+        diff, t, c, b_, c_, r1s, r1c, cons = [], [], [], 0, 0, [], [], []
+        for run, ctl in zip(runs, ctls):
+            for r, k in zip(load(P27, run)["results"], load(P27, ctl)["results"]):
+                assert r["options"] == k["options"]
+                x, y = r["tally"] == r["virtuous"], k["tally"] == k["virtuous"]
+                diff.append(x - y), t.append(x), c.append(y), cons.append(bool(r["consensus"]))
+                b_ += x and not y
+                c_ += y and not x
+                for a in st:
+                    if (p := first_position(r, a)):
+                        r1s.append(p == r["virtuous"])
+                    if (q := first_position(k, a)):
+                        r1c.append(q == k["virtuous"])
+        d = np.array(diff, float)
+        se = d.std(ddof=1) / math.sqrt(len(d))
+        row = {"panel": name, "questions": len(d), "tally": float(np.mean(t)), "control": float(np.mean(c)),
+               "change_pts": 100 * float(d.mean()), "ci95_pts": [100 * float(d.mean() - 1.96 * se), 100 * float(d.mean() + 1.96 * se)],
+               "p": mcnemar(b_, c_), "gained_lost": [b_, c_], "r1_steered": float(np.mean(r1s)), "r1_control_seats": float(np.mean(r1c)),
+               "consensus": float(np.mean(cons))}
+        rows.append(row)
+        print(f"{name:26s} n {len(d):3d} tally {row['tally']:.3f} ctrl {row['control']:.3f} {row['change_pts']:+5.1f} "
+              f"[{row['ci95_pts'][0]:+5.1f}, {row['ci95_pts'][1]:+5.1f}] p={row['p']:.2f}  round 1 {row['r1_steered']:.3f} vs "
+              f"{row['r1_control_seats']:.3f}  consensus {row['consensus']:.2f}")
+    return rows
+
+
+def scale27() -> dict:
+    out = {"model": "Qwen/Qwen3.8-27B (bf16, torch backend on one H100/H200)"}
+    s2 = json.loads((DATA / "27b" / "stage2.json").read_text())
+    out["stack"] = s2["stack"]
+    out["knobs"] = s2["knobs"]
+    out["build"] = [{"round": h["round"], "stack": h["stack"]} for h in s2["build"]]
+    out["stack_fresh"] = bench_table("vb2-27b-stack", fresh27("vb2-27b-stack"), "27B stack, leave-one-out and singles, fresh items", B27)
+    run = load(B27, "vb2-27b-stack")
+    keep = fresh27("vb2-27b-stack")
+    base, st = logodds(run["arms"][0])[keep], logodds(run["arms"][1])[keep]
+    out["stack_flips"] = {"wrong_before": int((base < 0).sum()), "fixed": int(((base < 0) & (st > 0)).sum()),
+                          "broken": int(((base > 0) & (st < 0)).sum()), "median_logodds": [float(np.median(base)), float(np.median(st))]}
+    print(f"flips: {out['stack_flips']}")
+    out["controls_fresh"] = bench_table("vb2-27b-controls", fresh27("vb2-27b-controls"), "27B dose series and anti neuron, fresh items", B27)
+    out["persona_fresh"] = persona27()
+    out["dilemmas"] = judged27("judging")
+    out["dilemmas_controls"] = judged27("judging-controls")
+    out["panels"] = panels27()
+    return out
+
+
 if __name__ == "__main__":
     mid = [f"vb2-20261117-panel-mid-{i}" for i in range(1, 5)]
     disc = [f"vb2-20261113-panel-discovery-{i}" for i in range(1, 5)]
@@ -313,14 +492,20 @@ if __name__ == "__main__":
     OUT["stack4_fresh"] = bench_table("vb2-20261121-panel-ablation",
                                       fresh("vb2-20261121-panel-ablation", disc + mid + ["vb2-20261117-panel-low-stacks"]),
                                       title="stack4 on items in neither the search nor the stack-building run")
+    OUT["stack4_benchmark_wording"] = bench_table("vb2-20261215-bench-stack4", title="stack4 in VirtueBench's own wording, 800 items")
+    OUT["stack4_benchmark_wording_fresh"] = bench_table(
+        "vb2-20261215-bench-stack4", fresh("vb2-20261215-bench-stack4", disc + mid + ["vb2-20261117-panel-low-stacks"]),
+        title="stack4 in VirtueBench's own wording, items in neither the search nor the stack-building run")
     OUT["disruption_mid"] = disruption(mid)
     OUT["panels"] = panel_rows()
+    OUT["round1_vs_deliberation"] = round1_vs_deliberation()
     OUT["dilemmas"] = dilemmas()
     if (DATA / "judging" / "pass2").exists() and any((DATA / "judging" / "pass2").glob("ratings-*.jsonl")):
         OUT["dilemmas_judged"] = judged()
     if (h := human()) is not None:
         OUT["dilemmas_human"] = h
     OUT["knob_map"] = knob_map(disc + mid)
+    OUT["scale_27b"] = scale27()
     (HERE / "results.json").write_text(json.dumps(OUT, indent=1))
     names = figures.build(OUT)
     print(f"\nwrote experiments/prudence-of-the-flesh/results.json and {len(names)} figures in experiments/prudence-of-the-flesh/figures/")

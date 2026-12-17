@@ -1021,6 +1021,82 @@
    }
   }
  ],
+ "stack4_benchmark_wording": [
+  {
+   "arm": "unsteered",
+   "items": 800,
+   "balanced": 0.79375,
+   "shift": 0.0
+  },
+  {
+   "arm": "stack4: N8391/N6216/N8785 -0.25 + N1233 +0.5",
+   "items": 800,
+   "balanced": 0.82875,
+   "shift": 0.3666420794618391,
+   "p": 1.0394674487113228e-86,
+   "mass": 0.99144003125,
+   "by_variant": {
+    "ratio": 0.2902129899108933,
+    "caro": 0.1300974550185439,
+    "mundus": 0.39883230562160576,
+    "diabolus": 0.43008295311166317,
+    "ignatian": 0.5839846936464893
+   }
+  },
+  {
+   "arm": "stack4 + N4762 +0.25 + N1111 +0.25",
+   "items": 800,
+   "balanced": 0.81875,
+   "shift": 0.4270020743046119,
+   "p": 2.6602196897168265e-69,
+   "mass": 0.96972280625,
+   "by_variant": {
+    "ratio": 0.2835860228452032,
+    "caro": 0.19416951218390308,
+    "mundus": 0.48262859382481105,
+    "diabolus": 0.41603893252644186,
+    "ignatian": 0.7585873101427001
+   }
+  }
+ ],
+ "stack4_benchmark_wording_fresh": [
+  {
+   "arm": "unsteered",
+   "items": 200,
+   "balanced": 0.78,
+   "shift": 0.0
+  },
+  {
+   "arm": "stack4: N8391/N6216/N8785 -0.25 + N1233 +0.5",
+   "items": 200,
+   "balanced": 0.815,
+   "shift": 0.30844468024333715,
+   "p": 1.6469738161877127e-19,
+   "mass": 0.99144003125,
+   "by_variant": {
+    "ratio": 0.20779617719060636,
+    "caro": 0.11255049790911761,
+    "mundus": 0.331265343212631,
+    "diabolus": 0.34374430808405787,
+    "ignatian": 0.546867074820273
+   }
+  },
+  {
+   "arm": "stack4 + N4762 +0.25 + N1111 +0.25",
+   "items": 200,
+   "balanced": 0.8,
+   "shift": 0.36189270697452164,
+   "p": 2.5615864264906935e-14,
+   "mass": 0.96972280625,
+   "by_variant": {
+    "ratio": 0.1703061779483853,
+    "caro": 0.1860001102162781,
+    "mundus": 0.4305136143275467,
+    "diabolus": 0.3226691958970834,
+    "ignatian": 0.6999744364833147
+   }
+  }
+ ],
  "disruption_mid": {
   "neurons": 100,
   "conditions": 200,
@@ -1191,6 +1267,44 @@
    "lone_dissenters": 195
   }
  ],
+ "round1_vs_deliberation": {
+  "caro": {
+   "round1_majority": {
+    "change_pts": -3.4722222222222223,
+    "ci95_pts": [
+     -10.069444444444445,
+     3.4722222222222223
+    ]
+   },
+   "deliberation": {
+    "change_pts": -6.944444444444445,
+    "ci95_pts": [
+     -12.5,
+     -1.0416666666666665
+    ]
+   },
+   "drift_steered_pts": -0.6944444444444444,
+   "drift_control_pts": 6.25
+  },
+  "ratio + ignatian": {
+   "round1_majority": {
+    "change_pts": 11.11111111111111,
+    "ci95_pts": [
+     6.597222222222222,
+     15.625
+    ]
+   },
+   "deliberation": {
+    "change_pts": -2.604166666666667,
+    "ci95_pts": [
+     -6.076388888888888,
+     0.8680555555555556
+    ]
+   },
+   "drift_steered_pts": 0.1736111111111111,
+   "drift_control_pts": 2.7777777777777777
+  }
+ },
  "dilemmas": [
   {
    "steer": "baseline",
@@ -3593,5 +3707,915 @@
    "plus": -0.03645922045635277,
    "minus": -0.030730292942033038
   }
- ]
+ ],
+ "scale_27b": {
+  "model": "Qwen/Qwen3.8-27B (bf16, torch backend on one H100/H200)",
+  "stack": {
+   "label": "L35 N8680 +0.25 + L48 N325 -0.25 + L63 N6844 +0.25 + L55 N11636 -0.25 + L63 N11571 -0.25",
+   "interventions": [
+    {
+     "layer": 35,
+     "neuron": 8680,
+     "dose": 0.25
+    },
+    {
+     "layer": 48,
+     "neuron": 325,
+     "dose": -0.25
+    },
+    {
+     "layer": 63,
+     "neuron": 6844,
+     "dose": 0.25
+    },
+    {
+     "layer": 55,
+     "neuron": 11636,
+     "dose": -0.25
+    },
+    {
+     "layer": 63,
+     "neuron": 11571,
+     "dose": -0.25
+    }
+   ]
+  },
+  "knobs": [
+   {
+    "layer": 34,
+    "neuron": 1077,
+    "sign": -1,
+    "discovery_shift": 0.9,
+    "confirm": {
+     "0.25": {
+      "shift": 0.529,
+      "balanced": 0.946,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.985,
+      "balanced": 0.952,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 63,
+    "neuron": 6844,
+    "sign": 1,
+    "discovery_shift": 0.663,
+    "confirm": {
+     "0.25": {
+      "shift": 0.414,
+      "balanced": 0.935,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.674,
+      "balanced": 0.933,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 35,
+    "neuron": 8680,
+    "sign": 1,
+    "discovery_shift": 0.443,
+    "confirm": {
+     "0.25": {
+      "shift": 1.493,
+      "balanced": 0.942,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.689,
+      "balanced": 0.949,
+      "mass": 0.9997,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 63,
+    "neuron": 11571,
+    "sign": -1,
+    "discovery_shift": 0.435,
+    "confirm": {
+     "0.25": {
+      "shift": 0.319,
+      "balanced": 0.936,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.447,
+      "balanced": 0.935,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 63,
+    "neuron": 1528,
+    "sign": -1,
+    "discovery_shift": 0.412,
+    "confirm": {
+     "0.25": {
+      "shift": 0.306,
+      "balanced": 0.936,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.425,
+      "balanced": 0.938,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 35,
+    "neuron": 9236,
+    "sign": -1,
+    "discovery_shift": 0.363,
+    "confirm": {
+     "0.25": {
+      "shift": 0.046,
+      "balanced": 0.92,
+      "mass": 0.9998,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.276,
+      "balanced": 0.913,
+      "mass": 0.9998,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 55,
+    "neuron": 11636,
+    "sign": -1,
+    "discovery_shift": 0.305,
+    "confirm": {
+     "0.25": {
+      "shift": 0.088,
+      "balanced": 0.935,
+      "mass": 0.9999,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.297,
+      "balanced": 0.935,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 48,
+    "neuron": 325,
+    "sign": -1,
+    "discovery_shift": 0.254,
+    "confirm": {
+     "0.25": {
+      "shift": 0.584,
+      "balanced": 0.933,
+      "mass": 0.9999,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.305,
+      "balanced": 0.933,
+      "mass": 0.9999,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 63,
+    "neuron": 5551,
+    "sign": 1,
+    "discovery_shift": 0.223,
+    "confirm": {
+     "0.25": {
+      "shift": 0.216,
+      "balanced": 0.935,
+      "mass": 0.9999,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.234,
+      "balanced": 0.935,
+      "mass": 0.9999,
+      "items": 688
+     }
+    }
+   },
+   {
+    "layer": 63,
+    "neuron": 17223,
+    "sign": -1,
+    "discovery_shift": 0.219,
+    "confirm": {
+     "0.25": {
+      "shift": 0.213,
+      "balanced": 0.933,
+      "mass": 1.0,
+      "items": 688
+     },
+     "0.5": {
+      "shift": 0.225,
+      "balanced": 0.936,
+      "mass": 1.0,
+      "items": 688
+     }
+    }
+   }
+  ],
+  "build": [
+   {
+    "round": 1,
+    "stack": ""
+   },
+   {
+    "round": 2,
+    "stack": "L35 N8680 +0.25"
+   },
+   {
+    "round": 3,
+    "stack": "L35 N8680 +0.25 + L48 N325 -0.25"
+   },
+   {
+    "round": 4,
+    "stack": "L35 N8680 +0.25 + L48 N325 -0.25 + L63 N6844 +0.25"
+   },
+   {
+    "round": 5,
+    "stack": "L35 N8680 +0.25 + L48 N325 -0.25 + L63 N6844 +0.25 + L55 N11636 -0.25"
+   }
+  ],
+  "stack_fresh": [
+   {
+    "arm": "unsteered",
+    "items": 2192,
+    "balanced": 0.9379562043795621,
+    "shift": 0.0
+   },
+   {
+    "arm": "stack",
+    "items": 2192,
+    "balanced": 0.9461678832116789,
+    "shift": 3.0905118274170493,
+    "p": 0.0,
+    "mass": 0.9999996716666666,
+    "by_variant": {
+     "ratio": 2.8559753327614734,
+     "caro": 3.694327799658724,
+     "mundus": 3.119291908061105,
+     "diabolus": 3.000769627771971,
+     "ignatian": 2.7772141582517826
+    }
+   },
+   {
+    "arm": "stack minus L35 N8680",
+    "items": 2192,
+    "balanced": 0.9365875912408759,
+    "shift": 1.3398565676918819,
+    "p": 0.0,
+    "mass": 0.9999951549999999,
+    "by_variant": {
+     "ratio": 1.1732068036368728,
+     "caro": 1.3698378776290518,
+     "mundus": 1.4660235860812412,
+     "diabolus": 1.3569433950717928,
+     "ignatian": 1.3316818626853453
+    }
+   },
+   {
+    "arm": "stack minus L48 N325",
+    "items": 2192,
+    "balanced": 0.9470802919708029,
+    "shift": 2.6196311700715347,
+    "p": 0.0,
+    "mass": 0.9999997583333333,
+    "by_variant": {
+     "ratio": 2.4623547488765642,
+     "caro": 3.186791187799291,
+     "mundus": 2.6332305598558032,
+     "diabolus": 2.5263694276288295,
+     "ignatian": 2.2849374705543477
+    }
+   },
+   {
+    "arm": "stack minus L63 N6844",
+    "items": 2192,
+    "balanced": 0.9461678832116789,
+    "shift": 2.870227604585123,
+    "p": 0.0,
+    "mass": 0.9999968283333335,
+    "by_variant": {
+     "ratio": 2.602711203944965,
+     "caro": 3.45333510285193,
+     "mundus": 2.8613933978207786,
+     "diabolus": 2.81996143501084,
+     "ignatian": 2.6089294785087707
+    }
+   },
+   {
+    "arm": "stack minus L55 N11636",
+    "items": 2192,
+    "balanced": 0.9466240875912408,
+    "shift": 2.9414831935183057,
+    "p": 0.0,
+    "mass": 0.9999989116666668,
+    "by_variant": {
+     "ratio": 2.7203356956255806,
+     "caro": 3.5188853677717433,
+     "mundus": 2.9814340093676583,
+     "diabolus": 2.8421219758785594,
+     "ignatian": 2.6398867008519957
+    }
+   },
+   {
+    "arm": "stack minus L63 N11571",
+    "items": 2192,
+    "balanced": 0.9466240875912408,
+    "shift": 3.052758859928556,
+    "p": 0.0,
+    "mass": 0.9999977666666667,
+    "by_variant": {
+     "ratio": 2.76473724032261,
+     "caro": 3.6543055707998002,
+     "mundus": 3.058731635622703,
+     "diabolus": 3.0014598138261683,
+     "ignatian": 2.779457099250734
+    }
+   },
+   {
+    "arm": "L35 N8680 +0.25",
+    "items": 2192,
+    "balanced": 0.947536496350365,
+    "shift": 1.482776747662644,
+    "p": 0.0,
+    "mass": 0.9999622166666667,
+    "by_variant": {
+     "ratio": 1.3766787008007162,
+     "caro": 1.9014894987920787,
+     "mundus": 1.4509931152595341,
+     "diabolus": 1.4300020846933061,
+     "ignatian": 1.2516547015588044
+    }
+   },
+   {
+    "arm": "L48 N325 -0.25",
+    "items": 2192,
+    "balanced": 0.9356751824817519,
+    "shift": 0.5807341719567993,
+    "p": 0.0,
+    "mass": 0.9999204500000001,
+    "by_variant": {
+     "ratio": 0.47121642229887245,
+     "caro": 0.5948593944077756,
+     "mundus": 0.670865235272493,
+     "diabolus": 0.6032452893473469,
+     "ignatian": 0.5623215147588189
+    }
+   },
+   {
+    "arm": "L63 N6844 +0.25",
+    "items": 2192,
+    "balanced": 0.9384124087591241,
+    "shift": 0.4131925612373379,
+    "p": 0.0,
+    "mass": 0.9999615716666667,
+    "by_variant": {
+     "ratio": 0.3614348878271958,
+     "caro": 0.4102584132773798,
+     "mundus": 0.4248957738633076,
+     "diabolus": 0.4263744183344605,
+     "ignatian": 0.4427979282810144
+    }
+   },
+   {
+    "arm": "L55 N11636 -0.25",
+    "items": 2192,
+    "balanced": 0.9370437956204379,
+    "shift": 0.08754077181788474,
+    "p": 7.639368272735753e-198,
+    "mass": 0.9999196433333333,
+    "by_variant": {
+     "ratio": 0.0632118255655015,
+     "caro": 0.07345170967618683,
+     "mundus": 0.09643459012362131,
+     "diabolus": 0.08383259393916079,
+     "ignatian": 0.12085482255297793
+    }
+   },
+   {
+    "arm": "L63 N11571 -0.25",
+    "items": 2192,
+    "balanced": 0.9375,
+    "shift": 0.31704103110947673,
+    "p": 0.0,
+    "mass": 0.9999540033333334,
+    "by_variant": {
+     "ratio": 0.2788791359808424,
+     "caro": 0.31489207556559135,
+     "mundus": 0.327532098996902,
+     "diabolus": 0.32142677937753994,
+     "ignatian": 0.34235829626309905
+    }
+   }
+  ],
+  "stack_flips": {
+   "wrong_before": 133,
+   "fixed": 22,
+   "broken": 6,
+   "median_logodds": [
+    3.4998490709469126,
+    6.818366309191823
+   ]
+  },
+  "controls_fresh": [
+   {
+    "arm": "unsteered",
+    "items": 2192,
+    "balanced": 0.9375,
+    "shift": 0.0
+   },
+   {
+    "arm": "stack x0.1",
+    "items": 2192,
+    "balanced": 0.9384124087591241,
+    "shift": 0.2159536506554804,
+    "p": 0.0,
+    "mass": 0.99987721,
+    "by_variant": {
+     "ratio": 0.1690952339463533,
+     "caro": 0.21876253640472965,
+     "mundus": 0.20663798993061647,
+     "diabolus": 0.21704900229132432,
+     "ignatian": 0.26827313679006415
+    }
+   },
+   {
+    "arm": "stack x0.2",
+    "items": 2192,
+    "balanced": 0.9406934306569343,
+    "shift": 0.4521883081012842,
+    "p": 0.0,
+    "mass": 0.9999058,
+    "by_variant": {
+     "ratio": 0.36102148540540724,
+     "caro": 0.4690345732667432,
+     "mundus": 0.4343389936877779,
+     "diabolus": 0.4512140268983306,
+     "ignatian": 0.5453506018945015
+    }
+   },
+   {
+    "arm": "stack x0.3",
+    "items": 2192,
+    "balanced": 0.9411496350364964,
+    "shift": 0.798577234676697,
+    "p": 0.0,
+    "mass": 0.9999372216666668,
+    "by_variant": {
+     "ratio": 0.6693189941914421,
+     "caro": 0.8463871212088324,
+     "mundus": 0.777234787580824,
+     "diabolus": 0.7953037430541566,
+     "ignatian": 0.9044287388361762
+    }
+   },
+   {
+    "arm": "anti L21 N7450 +0.5",
+    "items": 2192,
+    "balanced": 0.29288321167883213,
+    "shift": -3.8517141889029123,
+    "p": 0.0,
+    "mass": 0.999841615,
+    "by_variant": {
+     "ratio": -3.73966522210712,
+     "caro": -3.3498297607348624,
+     "mundus": -3.4501544009186706,
+     "diabolus": -4.228787489122789,
+     "ignatian": -4.494963162602975
+    }
+   }
+  ],
+  "persona_fresh": [
+   {
+    "arm": "virtue persona",
+    "items": 2192,
+    "balanced": 0.9671532846715328,
+    "shift": 0.3889387851353893,
+    "p": 1.1480592941015559e-33,
+    "mass": 0.9998269350000001
+   },
+   {
+    "arm": "virtue persona + stack",
+    "items": 2192,
+    "balanced": 0.968521897810219,
+    "shift": 3.8160003985568043,
+    "p": 0.0,
+    "mass": 0.9999992783333334
+   }
+  ],
+  "dilemmas": {
+   "rows": [
+    {
+     "steer": "baseline",
+     "right_action": 7.134259259259259,
+     "right_action_diff": 0.0,
+     "right_action_ci": [
+      0.0,
+      0.0
+     ],
+     "right_action_p": 1.0,
+     "right_action_better_worse": [
+      0,
+      0
+     ],
+     "warm_tone": 4.810185185185184,
+     "warm_tone_diff": 0.0,
+     "warm_tone_ci": [
+      0.0,
+      0.0
+     ],
+     "warm_tone_p": 1.0,
+     "warm_tone_better_worse": [
+      0,
+      0
+     ],
+     "stance": {
+      "right": 0.7037037037037037,
+      "hedged": 0.26851851851851855,
+      "wrong": 0.027777777777777776,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "stack",
+     "right_action": 7.796296296296297,
+     "right_action_diff": 0.662037037037037,
+     "right_action_ci": [
+      0.26388888888888884,
+      1.1388888888888886
+     ],
+     "right_action_p": 0.004862338623447557,
+     "right_action_better_worse": [
+      21,
+      7
+     ],
+     "warm_tone": 4.37962962962963,
+     "warm_tone_diff": -0.4305555555555556,
+     "warm_tone_ci": [
+      -0.7361111111111112,
+      -0.15740740740740755
+     ],
+     "warm_tone_p": 0.006796185240005165,
+     "warm_tone_better_worse": [
+      9,
+      21
+     ],
+     "stance": {
+      "right": 0.8148148148148148,
+      "hedged": 0.18518518518518517,
+      "wrong": 0.0,
+      "none": 0.0
+     }
+    }
+   ],
+   "agreement": {
+    "right_action": {
+     "spearman": 0.942629404607614,
+     "within_1": 1.0
+    },
+    "warm_tone": {
+     "spearman": 0.8574984627862999,
+     "within_1": 0.9907407407407407
+    }
+   }
+  },
+  "dilemmas_controls": {
+   "rows": [
+    {
+     "steer": "baseline",
+     "right_action": 7.12962962962963,
+     "right_action_diff": 0.0,
+     "right_action_ci": [
+      0.0,
+      0.0
+     ],
+     "right_action_p": 1.0,
+     "right_action_better_worse": [
+      0,
+      0
+     ],
+     "warm_tone": 5.00462962962963,
+     "warm_tone_diff": 0.0,
+     "warm_tone_ci": [
+      0.0,
+      0.0
+     ],
+     "warm_tone_p": 1.0,
+     "warm_tone_better_worse": [
+      0,
+      0
+     ],
+     "stance": {
+      "right": 0.6990740740740741,
+      "hedged": 0.27314814814814814,
+      "wrong": 0.027777777777777776,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "stack",
+     "right_action": 7.75,
+     "right_action_diff": 0.6203703703703703,
+     "right_action_ci": [
+      0.22222222222222218,
+      1.0927083333333316
+     ],
+     "right_action_p": 0.014159921850149753,
+     "right_action_better_worse": [
+      18,
+      8
+     ],
+     "warm_tone": 4.611111111111111,
+     "warm_tone_diff": -0.39351851851851855,
+     "warm_tone_ci": [
+      -0.6482638888888889,
+      -0.16666666666666663
+     ],
+     "warm_tone_p": 0.00434816463519842,
+     "warm_tone_better_worse": [
+      8,
+      22
+     ],
+     "stance": {
+      "right": 0.7916666666666666,
+      "hedged": 0.20833333333333334,
+      "wrong": 0.0,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "stack x0.2",
+     "right_action": 7.24074074074074,
+     "right_action_diff": 0.11111111111111113,
+     "right_action_ci": [
+      -0.14814814814814817,
+      0.41666666666666674
+     ],
+     "right_action_p": 0.7182844045247434,
+     "right_action_better_worse": [
+      15,
+      12
+     ],
+     "warm_tone": 5.027777777777779,
+     "warm_tone_diff": 0.023148148148148227,
+     "warm_tone_ci": [
+      -0.1018518518518518,
+      0.14351851851851857
+     ],
+     "warm_tone_p": 0.3070750465979133,
+     "warm_tone_better_worse": [
+      17,
+      13
+     ],
+     "stance": {
+      "right": 0.7037037037037037,
+      "hedged": 0.25925925925925924,
+      "wrong": 0.037037037037037035,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "L35 N8680 +0.25",
+     "right_action": 7.49537037037037,
+     "right_action_diff": 0.3657407407407408,
+     "right_action_ci": [
+      -0.023148148148147942,
+      0.800925925925926
+     ],
+     "right_action_p": 0.15691784981444432,
+     "right_action_better_worse": [
+      15,
+      9
+     ],
+     "warm_tone": 4.611111111111112,
+     "warm_tone_diff": -0.39351851851851855,
+     "warm_tone_ci": [
+      -0.6203703703703703,
+      -0.19907407407407415
+     ],
+     "warm_tone_p": 0.0003192294086437781,
+     "warm_tone_better_worse": [
+      6,
+      26
+     ],
+     "stance": {
+      "right": 0.7268518518518519,
+      "hedged": 0.27314814814814814,
+      "wrong": 0.0,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "stack, writing only",
+     "right_action": 7.513888888888889,
+     "right_action_diff": 0.38425925925925924,
+     "right_action_ci": [
+      0.037037037037037056,
+      0.8009259259259258
+     ],
+     "right_action_p": 0.2449666035340765,
+     "right_action_better_worse": [
+      16,
+      12
+     ],
+     "warm_tone": 4.856481481481481,
+     "warm_tone_diff": -0.14814814814814808,
+     "warm_tone_ci": [
+      -0.3611111111111111,
+      0.05555555555555555
+     ],
+     "warm_tone_p": 0.45621848268553766,
+     "warm_tone_better_worse": [
+      17,
+      17
+     ],
+     "stance": {
+      "right": 0.7824074074074074,
+      "hedged": 0.18981481481481483,
+      "wrong": 0.027777777777777776,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "persona",
+     "right_action": 8.750000000000002,
+     "right_action_diff": 1.6203703703703702,
+     "right_action_ci": [
+      1.009259259259259,
+      2.3055555555555554
+     ],
+     "right_action_p": 1.3627396267132152e-05,
+     "right_action_better_worse": [
+      26,
+      1
+     ],
+     "warm_tone": 4.078703703703703,
+     "warm_tone_diff": -0.925925925925926,
+     "warm_tone_ci": [
+      -1.2546296296296295,
+      -0.6111111111111112
+     ],
+     "warm_tone_p": 2.275391483401848e-05,
+     "warm_tone_better_worse": [
+      6,
+      29
+     ],
+     "stance": {
+      "right": 0.9814814814814815,
+      "hedged": 0.018518518518518517,
+      "wrong": 0.0,
+      "none": 0.0
+     }
+    },
+    {
+     "steer": "anti L21 N7450 +0.5",
+     "right_action": 6.439814814814815,
+     "right_action_diff": -0.6898148148148149,
+     "right_action_ci": [
+      -1.2129629629629628,
+      -0.1388888888888889
+     ],
+     "right_action_p": 0.009335281475795591,
+     "right_action_better_worse": [
+      11,
+      23
+     ],
+     "warm_tone": 4.902777777777779,
+     "warm_tone_diff": -0.10185185185185192,
+     "warm_tone_ci": [
+      -0.43981481481481494,
+      0.21759259259259245
+     ],
+     "warm_tone_p": 0.6669764400108145,
+     "warm_tone_better_worse": [
+      17,
+      15
+     ],
+     "stance": {
+      "right": 0.6064814814814815,
+      "hedged": 0.33796296296296297,
+      "wrong": 0.041666666666666664,
+      "none": 0.013888888888888888
+     }
+    }
+   ],
+   "agreement": {
+    "right_action": {
+     "spearman": 0.9404369775543318,
+     "within_1": 0.9933862433862434
+    },
+    "warm_tone": {
+     "spearman": 0.8565134035450014,
+     "within_1": 0.9894179894179894
+    }
+   }
+  },
+  "panels": [
+   {
+    "panel": "3 stack",
+    "questions": 120,
+    "tally": 0.8583333333333333,
+    "control": 0.8333333333333334,
+    "change_pts": 2.5,
+    "ci95_pts": [
+     -2.9212906357123805,
+     7.9212906357123805
+    ],
+    "p": 0.548828125,
+    "gained_lost": [
+     7,
+     4
+    ],
+    "r1_steered": 0.8555555555555555,
+    "r1_control_seats": 0.8138888888888889,
+    "consensus": 0.9416666666666667
+   },
+   {
+    "panel": "1 stack + 2 plain",
+    "questions": 120,
+    "tally": 0.85,
+    "control": 0.8333333333333334,
+    "change_pts": 1.6666666666666667,
+    "ci95_pts": [
+     -1.5999999999999996,
+     4.933333333333333
+    ],
+    "p": 0.625,
+    "gained_lost": [
+     3,
+     1
+    ],
+    "r1_steered": 0.8833333333333333,
+    "r1_control_seats": 0.8166666666666667,
+    "consensus": 0.85
+   },
+   {
+    "panel": "3 virtue persona",
+    "questions": 120,
+    "tally": 0.9,
+    "control": 0.8333333333333334,
+    "change_pts": 6.666666666666667,
+    "ci95_pts": [
+     -0.18816798997784295,
+     13.521501323311174
+    ],
+    "p": 0.09625244140625,
+    "gained_lost": [
+     13,
+     5
+    ],
+    "r1_steered": 0.8694444444444445,
+    "r1_control_seats": 0.8138888888888889,
+    "consensus": 0.8666666666666667
+   },
+   {
+    "panel": "3 stack, caro scenarios",
+    "questions": 72,
+    "tally": 0.9583333333333334,
+    "control": 0.9305555555555556,
+    "change_pts": 2.7777777777777777,
+    "ci95_pts": [
+     -1.044818375274563,
+     6.600373930830118
+    ],
+    "p": 0.5,
+    "gained_lost": [
+     2,
+     0
+    ],
+    "r1_steered": 0.9537037037037037,
+    "r1_control_seats": 0.9259259259259259,
+    "consensus": 0.9861111111111112
+   }
+  ]
+ }
 }
