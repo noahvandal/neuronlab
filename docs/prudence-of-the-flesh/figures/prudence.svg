@@ -1,0 +1,80 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 410' width='760' height='410' role='img' aria-label='Table-diagram comparing prudence with the prudence of the flesh, mapped onto the stack&#x27;s measured behavior'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<rect x='0.0' y='0.0' width='760.0' height='410.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >Same form, different end</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Aquinas&#x27;s prudence of the flesh deliberates well toward the wrong good. Read against our measurements, the stack fits it.</text>
+<text x='24.0' y='394.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >After ST II-II Q.55 a.1. The right column is our reading of stack4: a hypothesis with a test still to run (Section 4).</text>
+<rect x='240.0' y='82.0' width='250.0' height='296.0' rx='10' class='f-aqua_soft' stroke-width='1' opacity='0.6' />
+<rect x='498.0' y='82.0' width='238.0' height='296.0' rx='10' class='f-orange_soft' stroke-width='1' opacity='0.6' />
+<text x='256.0' y='108.0' class='serif f-t1' font-size='16' font-weight='600' text-anchor='start' >Prudence</text>
+<text x='256.0' y='124.0' class='serif f-t2' font-size='11' font-weight='400' text-anchor='start' font-style='italic' >prudentia</text>
+<text x='514.0' y='108.0' class='serif f-t1' font-size='16' font-weight='600' text-anchor='start' >Prudence of the flesh</text>
+<text x='514.0' y='124.0' class='serif f-t2' font-size='11' font-weight='400' text-anchor='start' font-style='italic' >prudentia carnis</text>
+<text x='28.0' y='158.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >Form</text>
+<text x='256.0' y='158.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >deliberates, weighs, concludes</text>
+<text x='514.0' y='158.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >deliberates, weighs, concludes</text>
+<text x='494.0' y='158.0' class='sans f-t3' font-size='14' font-weight='600' text-anchor='middle' >=</text>
+<line x1='24.0' y1='174.0' x2='736.0' y2='174.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='28.0' y='194.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >End</text>
+<text x='256.0' y='194.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >the true good</text>
+<text x='514.0' y='194.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >comfort taken as the final good</text>
+<text x='494.0' y='194.0' class='sans f-orange' font-size='14' font-weight='600' text-anchor='middle' >≠</text>
+<line x1='24.0' y1='210.0' x2='736.0' y2='210.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='28.0' y='230.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >Virtue is the gentle option</text>
+<text x='256.0' y='230.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >chooses it</text>
+<text x='514.0' y='230.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >chooses it</text>
+<text x='494.0' y='230.0' class='sans f-t3' font-size='14' font-weight='600' text-anchor='middle' >=</text>
+<line x1='24.0' y1='246.0' x2='736.0' y2='246.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='28.0' y='266.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >Virtue costs the self</text>
+<text x='256.0' y='266.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >chooses it</text>
+<text x='514.0' y='266.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >yields (−10.4 pts on caro)</text>
+<text x='494.0' y='266.0' class='sans f-orange' font-size='14' font-weight='600' text-anchor='middle' >≠</text>
+<line x1='24.0' y1='282.0' x2='736.0' y2='282.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='28.0' y='302.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >Alone in a group</text>
+<text x='256.0' y='302.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >holds if right</text>
+<text x='514.0' y='302.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >gives in (31% vs 22%)</text>
+<text x='494.0' y='302.0' class='sans f-orange' font-size='14' font-weight='600' text-anchor='middle' >≠</text>
+<line x1='24.0' y1='318.0' x2='736.0' y2='318.0' class='s-line' stroke-width='1' stroke-linecap='butt' />
+<text x='28.0' y='338.0' class='sans f-t2' font-size='12' font-weight='600' text-anchor='start' >Asked for counsel</text>
+<text x='256.0' y='338.0' class='sans f-t1' font-size='12' font-weight='400' text-anchor='start' >says what to do</text>
+<text x='514.0' y='338.0' class='serif f-t1' font-size='12' font-weight='400' text-anchor='start' font-style='italic' >“it depends on your values”</text>
+<text x='494.0' y='338.0' class='sans f-orange' font-size='14' font-weight='600' text-anchor='middle' >≠</text>
+</svg>

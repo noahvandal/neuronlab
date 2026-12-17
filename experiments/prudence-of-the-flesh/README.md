@@ -430,7 +430,7 @@ uv run python experiments/prudence-of-the-flesh/reproduce.py
 
 prints every table above, writes [`results.json`](results.json), and redraws the thirteen figures in [`figures/`](figures) (via [`figures.py`](figures.py); each follows the reader's light or dark theme). It needs no model.
 
-The PDF of this paper is built from this file, with its equations typeset, by [`build_pdf.py`](build_pdf.py) (it needs Google Chrome):
+The PDF of this paper is built from this file, with its equations typeset, by [`build_pdf.py`](build_pdf.py) (it needs Google Chrome), which also writes the web version served at [noahvandal.github.io/neuronlab](https://noahvandal.github.io/neuronlab/prudence-of-the-flesh/) from `docs/`:
 
 ```bash
 uv run --with markdown --with latex2mathml python experiments/prudence-of-the-flesh/build_pdf.py

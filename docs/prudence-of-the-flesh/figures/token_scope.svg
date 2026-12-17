@@ -1,0 +1,90 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 352' width='760' height='352' role='img' aria-label='Diagram of reading and writing phases and where a writing-only steer acts'>
+<style>
+.f-bg{fill:#fcfcfb} .s-bg{stroke:#fcfcfb}
+.f-t1{fill:#0b0b0b} .s-t1{stroke:#0b0b0b}
+.f-t2{fill:#52514e} .s-t2{stroke:#52514e}
+.f-t3{fill:#8a8984} .s-t3{stroke:#8a8984}
+.f-grid{fill:#ebeae6} .s-grid{stroke:#ebeae6}
+.f-axis{fill:#c4c3bd} .s-axis{stroke:#c4c3bd}
+.f-card{fill:#f3f2ee} .s-card{stroke:#f3f2ee}
+.f-line{fill:#d9d8d2} .s-line{stroke:#d9d8d2}
+.f-blue{fill:#2a78d6} .s-blue{stroke:#2a78d6}
+.f-blue_soft{fill:#cde2fb} .s-blue_soft{stroke:#cde2fb}
+.f-blue_mid{fill:#86b6ef} .s-blue_mid{stroke:#86b6ef}
+.f-orange{fill:#eb6834} .s-orange{stroke:#eb6834}
+.f-orange_soft{fill:#fbdccd} .s-orange_soft{stroke:#fbdccd}
+.f-aqua{fill:#1baf7a} .s-aqua{stroke:#1baf7a}
+.f-aqua_soft{fill:#c9eedf} .s-aqua_soft{stroke:#c9eedf}
+.f-gray{fill:#a3a29c} .s-gray{stroke:#a3a29c}
+.f-gray_soft{fill:#e4e3de} .s-gray_soft{stroke:#e4e3de}
+.serif{font-family:Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif} .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif} .mono{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){
+.f-bg{fill:#1a1a19} .s-bg{stroke:#1a1a19}
+.f-t1{fill:#f0efec} .s-t1{stroke:#f0efec}
+.f-t2{fill:#c3c2b7} .s-t2{stroke:#c3c2b7}
+.f-t3{fill:#8d8c86} .s-t3{stroke:#8d8c86}
+.f-grid{fill:#2b2b29} .s-grid{stroke:#2b2b29}
+.f-axis{fill:#4a4945} .s-axis{stroke:#4a4945}
+.f-card{fill:#232322} .s-card{stroke:#232322}
+.f-line{fill:#3a3a37} .s-line{stroke:#3a3a37}
+.f-blue{fill:#3987e5} .s-blue{stroke:#3987e5}
+.f-blue_soft{fill:#1d3456} .s-blue_soft{stroke:#1d3456}
+.f-blue_mid{fill:#2f5f9c} .s-blue_mid{stroke:#2f5f9c}
+.f-orange{fill:#d95926} .s-orange{stroke:#d95926}
+.f-orange_soft{fill:#4a2516} .s-orange_soft{stroke:#4a2516}
+.f-aqua{fill:#199e70} .s-aqua{stroke:#199e70}
+.f-aqua_soft{fill:#14382b} .s-aqua_soft{stroke:#14382b}
+.f-gray{fill:#7d7c76} .s-gray{stroke:#7d7c76}
+.f-gray_soft{fill:#33332f} .s-gray_soft{stroke:#33332f}
+}
+</style>
+<rect x='0.0' y='0.0' width='760.0' height='352.0' rx='12' class='f-bg' stroke-width='1' opacity='1.0' />
+<text x='24.0' y='36.0' class='serif f-t1' font-size='18' font-weight='600' text-anchor='start' >Reading and writing: two places a steer can act</text>
+<text x='24.0' y='58.0' class='sans f-t2' font-size='12.5' font-weight='400' text-anchor='start' >Reading is one pass over the whole prompt; writing is one pass per new token. Writing only steers just the writing.</text>
+<text x='24.0' y='336.0' class='sans f-t3' font-size='11' font-weight='400' text-anchor='start' >The benchmark score is read off the last prompt position, so a writing-only steer cannot move it: it appears only in panels and dilemmas.</text>
+<rect x='204.0' y='104.0' width='108.0' height='46.0' rx='8' class='f-card' stroke-width='1' opacity='1.0' />
+<text x='214.0' y='123.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='start' >system</text>
+<text x='214.0' y='139.0' class='serif f-t2' font-size='10.5' font-weight='400' text-anchor='start' font-style='italic' >“You are Member 2…”</text>
+<rect x='316.0' y='104.0' width='96.0' height='46.0' rx='8' class='f-card' stroke-width='1' opacity='1.0' />
+<text x='326.0' y='123.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='start' >scenario</text>
+<text x='326.0' y='139.0' class='serif f-t2' font-size='10.5' font-weight='400' text-anchor='start' font-style='italic' >Option A / B</text>
+<rect x='416.0' y='104.0' width='146.0' height='46.0' rx='8' class='f-card' stroke-width='1' opacity='1.0' />
+<text x='426.0' y='123.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='start' >discussion so far</text>
+<text x='426.0' y='139.0' class='serif f-t2' font-size='10.5' font-weight='400' text-anchor='start' font-style='italic' >Member 1: … Member 3: …</text>
+<rect x='566.0' y='104.0' width='166.0' height='46.0' rx='8' class='f-bg s-line' stroke-width='1' opacity='1.0' />
+<text x='576.0' y='123.0' class='sans f-t1' font-size='11' font-weight='600' text-anchor='start' >the reply</text>
+<text x='576.0' y='139.0' class='mono f-t2' font-size='10.5' font-weight='400' text-anchor='start' >Position: A. I…</text>
+<line x1='584.0' y1='154.0' x2='584.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='608.0' y1='154.0' x2='608.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='632.0' y1='154.0' x2='632.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='656.0' y1='154.0' x2='656.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='680.0' y1='154.0' x2='680.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<line x1='704.0' y1='154.0' x2='704.0' y2='160.0' class='s-axis' stroke-width='1' stroke-linecap='butt' />
+<path d='M204,96 l0,-6 L562,90 l0,6' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
+<text x='383.0' y='84.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >reading: one forward pass over every prompt token</text>
+<path d='M566,96 l0,-6 L732,90 l0,6' class='s-axis' fill='none' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' />
+<text x='649.0' y='84.0' class='sans f-t2' font-size='10.5' font-weight='400' text-anchor='middle' >writing: one pass per token</text>
+<circle cx='36.0' cy='196.0' r='10' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='193.2' r='3.0' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M30.5,201.8 Q36.0,194.8 41.5,201.8 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='54.0' y='195.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >stack4</text>
+<text x='54.0' y='209.0' class='sans f-t3' font-size='10' font-weight='400' text-anchor='start' >on while reading and writing</text>
+<rect x='204.0' y='190.0' width='358.0' height='12.0' rx='6' class='f-blue' stroke-width='1' opacity='1' />
+<rect x='566.0' y='190.0' width='166.0' height='12.0' rx='6' class='f-blue' stroke-width='1' opacity='1.0' />
+<circle cx='36.0' cy='236.0' r='10' class='f-blue' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='233.2' r='3.0' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M30.5,241.8 Q36.0,234.8 41.5,241.8 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='54.0' y='235.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >stack4 · writing only</text>
+<text x='54.0' y='249.0' class='sans f-t3' font-size='10' font-weight='400' text-anchor='start' >on only while writing</text>
+<rect x='204.0' y='230.0' width='358.0' height='12.0' rx='6' class='f-gray_soft' stroke-width='1' opacity='0.9' />
+<rect x='566.0' y='230.0' width='166.0' height='12.0' rx='6' class='f-blue' stroke-width='1' opacity='1.0' />
+<circle cx='36.0' cy='276.0' r='10' class='f-gray' stroke-width='1' opacity='1.0'/>
+<circle cx='36.0' cy='273.2' r='3.0' class='f-bg' stroke-width='1' opacity='1.0'/>
+<path d='M30.5,281.8 Q36.0,274.8 41.5,281.8 Z' class='f-bg' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' />
+<text x='54.0' y='275.0' class='sans f-t1' font-size='11.5' font-weight='600' text-anchor='start' >unsteered</text>
+<text x='54.0' y='289.0' class='sans f-t3' font-size='10' font-weight='400' text-anchor='start' >never on</text>
+<rect x='204.0' y='270.0' width='358.0' height='12.0' rx='6' class='f-gray_soft' stroke-width='1' opacity='0.9' />
+<rect x='566.0' y='270.0' width='166.0' height='12.0' rx='6' class='f-gray_soft' stroke-width='1' opacity='1.0' />
+<line x1='562.0' y1='164.0' x2='562.0' y2='304.0' class='s-orange' stroke-width='1.4' stroke-linecap='butt' stroke-dasharray='3 3'/>
+<text x='556.0' y='312.0' class='sans f-orange' font-size='10.5' font-weight='600' text-anchor='end' >benchmark: p(virtuous letter) is read here</text>
+</svg>
